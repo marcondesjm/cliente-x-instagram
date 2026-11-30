@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { isApprovedEditorialPost, requiresEditorialApproval } from '../../../lib/editorial-approval.js';
 import { chromium } from 'playwright';
 import { assertBibleVisualStandard, visualReadyPacks, requiresBibleIllustrations } from '../../../lib/bible-visual-standard.js';
 import { canPublishAccount } from '../../../lib/publication-access.js';
@@ -160,10 +161,11 @@ function loadScheduledPosts(configDir, accountName) {
   return { path, groups, group };
 }
 
-function dueScheduledPost(configDir, accountName, now = new Date()) {
+function dueScheduledPost(configDir, accountName, now = new Date(), approvalRequired = false) {
   const state = loadScheduledPosts(configDir, accountName);
   const post = state.group.posts
-    .filter((item) => item.status === 'pending' && Date.parse(item.scheduledFor) <= now.getTime())
+    .filter((item) => item.status === 'pending' && Date.parse(item.scheduledFor) <= now.getTime()
+      && (!(approvalRequired || item.review) || isApprovedEditorialPost(accountName, item)))
     .sort((a, b) => Date.parse(a.scheduledFor) - Date.parse(b.scheduledFor))[0];
   return { ...state, post };
 }
@@ -5352,6 +5354,13 @@ async function main() {
     const billingStatus = account.clientProfile.billing?.status || account.clientProfile.status || 'onboarding';
     throw new Error(`Publicacao bloqueada para ${account.account}: cliente ${billingStatus}. Regularize ou ative o contrato antes de publicar.`);
   }
+  const approvalRequired = requiresEditorialApproval(account);
+  if (approvalRequired && !args.renderOnly && !args.validateCopy && !args.planDay && !args.dryRun) {
+    if (env.INSTAGRAM_TEMPLATE_PACK_JSON?.trim() || !dueScheduledPost(args.configDir, account.account, new Date(), true).post) {
+      console.log(JSON.stringify({ ok: true, skipped: true, message: 'Nenhuma publicação com aprovação válida para este horário.' }));
+      return;
+    }
+  }
   const supabasePacks = account.contentProfile?.curatedOnly ? [] : await loadSupabasePacks(env, args.account);
   const packs = mergePacks(supabasePacks, localPacks);
   validatePacks(packs);
@@ -6017,8 +6026,8 @@ async function main() {
   }
 
   if (!args.renderOnly && !dashboardPack) {
-    scheduledPost = dueScheduledPost(args.configDir, account.account).post;
-    if (!scheduledPost) scheduledPost = dueWeeklyProgramPost(args.configDir, account.account, account).post;
+    scheduledPost = dueScheduledPost(args.configDir, account.account, new Date(), approvalRequired).post;
+    if (!scheduledPost && !approvalRequired) scheduledPost = dueWeeklyProgramPost(args.configDir, account.account, account).post;
     if (scheduledPost) {
       process.env.INSTAGRAM_TEMPLATE_ACTIVE_SCHEDULED_POST_ID = scheduledPost.id;
       if (scheduledPost.pack) {
@@ -6034,7 +6043,7 @@ async function main() {
         : `scheduled-${scheduledPost.packIndex}`;
       publishMode = ['story-only', 'feed-only', 'reel-only', 'reel-and-story'].includes(scheduledPost.mode) ? scheduledPost.mode : 'feed-and-story';
       console.log(`Post agendado selecionado: ${scheduledPost.id} pack ${scheduledPost.packIndex} (${scheduledPost.scheduledFor}).`);
-    } else if (args.scheduledOnly) {
+    } else if (args.scheduledOnly || approvalRequired) {
       console.log(JSON.stringify({
         ok: true,
         skipped: true,
@@ -6325,9 +6334,12 @@ async function main() {
     const projectPath = resolve(projectRoot, path.replace(/^\/+/, ''));
     return existsSync(projectPath);
   });
-  const enhancement = preparePackForPublication(pack, today, generationSlotIndex, account, publishMode, { allowIhc: methodAllowed });
+  const clientApproved = isApprovedEditorialPost(account.account, scheduledPost);
+  const enhancement = clientApproved
+    ? { pack, intelligence: { strategy: 'aprovacao-editorial', sourceCopyPreserved: true } }
+    : preparePackForPublication(pack, today, generationSlotIndex, account, publishMode, { allowIhc: methodAllowed });
   pack = enhancement.pack;
-  pack.caption = fitInstagramCaption(account.account === 'cliente-x' ? ensureBusinessHashtags(pack.caption, pack.authorialTopic || pack.id) : pack.caption, pack);
+  if (!clientApproved) pack.caption = fitInstagramCaption(account.account === 'cliente-x' ? ensureBusinessHashtags(pack.caption, pack.authorialTopic || pack.id) : pack.caption, pack);
   const licensedPaths = [...pack.slides, ...(pack.storySlide ? [pack.storySlide] : [])].map(s => String(s.imagePath || '').replace(/^\//, '')).filter(p => p.startsWith(MEDIA_PREFIX));
   if (licensedPaths.length) {
     const manifest = readJson(resolve(ROOT, MEDIA_CONFIG));
@@ -6336,7 +6348,11 @@ async function main() {
       const entry = manifest.items.find(e => e.imagePath === path);
       if (sha256(readFileSync(resolve(ROOT, path))) !== entry.designHash) throw new Error('Peça licenciada alterada após o cadastro.');
     }
-    pack.caption = withMediaCredits(pack.caption, credits);
+    const creditedCaption = withMediaCredits(pack.caption, credits);
+    if (clientApproved && creditedCaption !== pack.caption) {
+      throw new Error('Inclua os créditos obrigatórios na legenda e solicite nova aprovação.');
+    }
+    pack.caption = creditedCaption;
     if (pack.caption.length > INSTAGRAM_CAPTION_MAX_LENGTH) throw new Error('Legenda com créditos excede o limite; revise antes de publicar.');
   }
   assertCarouselPublishingLimit(pack, publishMode, args);
