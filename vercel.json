@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/editorial-review",
+      "destination": "/api/scheduled-posts?editorialReview=1"
+    },
+    {
       "source": "/aprovar",
       "destination": "/docs/aprovar.html"
     },
