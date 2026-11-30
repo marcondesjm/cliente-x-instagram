@@ -25,6 +25,7 @@
             <div id="thumbnails"></div>
             <button id="next" type="button" aria-label="Próximo">→</button>
           </nav>
+          <button id="zoomMedia" type="button" hidden>Ampliar mídia</button>
           <button id="play" type="button" hidden>Reproduzir storyboard</button>
           <p id="previewNote"></p>
         </section>
@@ -47,5 +48,9 @@
       </div>
     </section>
   </main>
+  <dialog id="mediaDialog" aria-label="Mídia ampliada">
+    <form method="dialog"><button type="submit">Fechar</button></form>
+    <img id="expandedMedia" alt="Mídia da publicação">
+  </dialog>
 </body>
 </html>
