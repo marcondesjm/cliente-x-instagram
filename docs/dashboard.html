@@ -2362,6 +2362,7 @@
             </label>
             <button class="primary" id="queuePost" type="button">Agendar pack</button>
             <button id="requestEditorialReview" type="button">Criar link de aprovação</button>
+            <button id="claudeEditorialReview" type="button" hidden>Revisar texto com Claude</button>
           </div>
           <div class="editor-actions">
             <button id="publishNow" type="button">Publicar agora</button>
@@ -2374,6 +2375,10 @@
             <button id="copyEditorialReviewLink" type="button">Copiar link</button>
             <a id="openEditorialReview" target="_blank" rel="noopener noreferrer">Abrir prévia</a>
           </div>
+          <details id="claudeEditorialResult" hidden>
+            <summary>Sugestões editoriais do Claude</summary>
+            <p id="claudeEditorialText" style="white-space: pre-wrap; overflow-wrap: anywhere" aria-live="polite"></p>
+          </details>
           <div class="queue-list" id="queueList"></div>
         </div>
 
@@ -5902,6 +5907,12 @@
     }
 
     function renderQueue() {
+      document.getElementById('claudeEditorialReview').hidden = appState.sessionRole !== 'owner';
+      const result = document.getElementById('claudeEditorialResult');
+      if (result.dataset.account !== appState.selectedAccount) {
+        result.hidden = true;
+        document.getElementById('claudeEditorialText').textContent = '';
+      }
       const needsReview = appState.account?.clientProfile?.approvalMode === 'approval';
       document.getElementById('queuePost').disabled = needsReview;
       document.getElementById('publishNow').disabled = needsReview;
@@ -8392,6 +8403,27 @@
         details.hidden = expanded;
       });
       document.getElementById('queuePost').addEventListener('click', () => scheduleSelectedPost(false));
+      document.getElementById('claudeEditorialReview').addEventListener('click', async event => {
+        const button = event.currentTarget;
+        const account = appState.selectedAccount;
+        const result = document.getElementById('claudeEditorialResult');
+        const output = document.getElementById('claudeEditorialText');
+        syncEditorToState();
+        button.disabled = true;
+        result.dataset.account = account;
+        result.hidden = false;
+        result.open = true;
+        output.textContent = 'Revisando o texto do conteúdo selecionado…';
+        try {
+          const response = await api('/api/scheduled-posts', {
+            method: 'POST',
+            body: JSON.stringify({ action: 'review-with-claude', account, pack: currentPack(), mode: document.getElementById('manualMode').value })
+          });
+          if (account === appState.selectedAccount) output.textContent = response.suggestions;
+        } catch (error) {
+          if (account === appState.selectedAccount) output.textContent = error.message;
+        } finally { button.disabled = false; }
+      });
       document.getElementById('requestEditorialReview').addEventListener('click', async (event) => {
         event.currentTarget.disabled = true;
         try { await scheduleSelectedPost(false, true); }
