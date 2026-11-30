@@ -109,6 +109,27 @@ export default async function handler(req, res) {
       json(res, 403, { error: 'Seu usuario nao tem acesso a esta conta.' });
       return;
     }
+    if (req.method === 'GET' && req.query?.gatewayImageProbe === '1') {
+      if (!isOwner(session)) return json(res, 403, { error: 'Acesso restrito ao proprietário.' });
+      const key = process.env.CLAUDE_SS_API_KEY;
+      if (!key) return json(res, 503, { error: 'Chave do gateway não configurada.' });
+      const probes = [['catalog', '/v1/models', 'GET'], ['images', '/v1/images/generations', 'POST'], ['control', '/v1/check-route-availability', 'POST']];
+      const result = await Promise.all(probes.map(async ([id, path, method]) => {
+        try {
+          const response = await fetch('https://claude-ss.ia.br' + path, {
+            method, redirect: 'error', signal: AbortSignal.timeout(10000),
+            headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' },
+            ...(method === 'POST' ? { body: '{}' } : {})
+          });
+          const payload = await response.json().catch(() => ({}));
+          const message = String(payload.error?.message || payload.message || '').slice(0, 256);
+          return { id, status: response.status, message: message.replaceAll(key, '[redigido]').replace(/kp_user_[A-Za-z0-9_-]+/g, '[redigido]') };
+        } catch (error) {
+          return { id, error: error.name === 'TimeoutError' ? 'timeout' : 'connection' };
+        }
+      }));
+      return json(res, 200, { result });
+    }
     if (req.method === 'GET') {
       const { groups } = await readQueueFile();
       const posts = groups.find(item => item.account === account)?.posts || [];
