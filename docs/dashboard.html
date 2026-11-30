@@ -2336,6 +2336,18 @@
                 </div>
                 <p><code>{{marca}}</code> · <code>{{perfil}}</code> · <code>{{cidade}}</code> · <code>{{telefone}}</code></p>
               </details>
+              <details id="claudeDraftPanel" style="margin-top: 10px;" hidden>
+                <summary>Criar rascunho com Claude</summary>
+                <label>Tema e objetivo <textarea id="claudeDraftTopic" rows="3" maxlength="1500" placeholder="Ex.: Apresentar a criação de sites para salões de beleza, com convite para pedir orçamento."></textarea></label>
+                <label>Formato do rascunho
+                  <select id="claudeDraftFormat">
+                    <option value="feed-only">Carrossel no Feed</option>
+                    <option value="reel-only">Roteiro de Reel</option>
+                  </select>
+                </label>
+                <button id="createClaudeDraft" type="button">Gerar legenda e slides</button>
+                <p id="claudeDraftStatus" aria-live="polite"></p>
+              </details>
               <div class="editor-actions">
                 <button id="createImpactCarousel" type="button">Novo carrossel de impacto</button>
                 <button class="primary" id="savePack" type="button">Salvar conteúdo</button>
@@ -6163,7 +6175,47 @@
       appState.packs[appState.selectedPack] = readEditorPack();
     }
 
+    async function createClaudeEditorialDraft(event) {
+      const button = event.currentTarget;
+      const topic = document.getElementById('claudeDraftTopic').value.trim();
+      const mode = document.getElementById('claudeDraftFormat').value;
+      const status = document.getElementById('claudeDraftStatus');
+      const account = appState.selectedAccount;
+      const viewVersion = accountViewVersion;
+      if (!topic) {
+        status.textContent = 'Informe o tema e o objetivo.';
+        document.getElementById('claudeDraftTopic').focus();
+        return;
+      }
+      button.disabled = true;
+      status.textContent = 'Gerando o rascunho…';
+      try {
+        const { draft } = await api('/api/scheduled-posts', {
+          method: 'POST',
+          body: JSON.stringify({ action: 'draft-with-claude', account, brief: { topic, mode } })
+        });
+        if (viewVersion !== accountViewVersion) return;
+        if (!draft?.caption || draft.slides?.length !== 4) throw new Error('Rascunho incompleto.');
+        syncEditorToState();
+        appState.packs.push(draft);
+        appState.selectedPack = appState.packs.length - 1;
+        appState.selectedSlide = 0;
+        renderEditor();
+        document.getElementById('manualMode').value = draft.draftMode;
+        status.textContent = 'Rascunho aberto no editor. Revise os textos e salve o conteúdo para guardar.';
+      } catch (error) {
+        if (viewVersion === accountViewVersion) status.textContent = error.message;
+      } finally { button.disabled = false; }
+    }
+
     function renderEditor() {
+      const draftPanel = document.getElementById('claudeDraftPanel');
+      draftPanel.hidden = appState.sessionRole !== 'owner';
+      if (draftPanel.dataset.account !== appState.selectedAccount) {
+        draftPanel.dataset.account = appState.selectedAccount;
+        document.getElementById('claudeDraftTopic').value = '';
+        document.getElementById('claudeDraftStatus').textContent = '';
+      }
       const packSelect = document.getElementById('packSelect');
       const slideSelect = document.getElementById('slideSelect');
       const slideFields = document.getElementById('slideFields');
@@ -8403,6 +8455,7 @@
       });
       document.getElementById('resolveCaptionVariables').addEventListener('click', fillCaptionVariables);
       document.getElementById('savePack').addEventListener('click', saveSelectedPack);
+      document.getElementById('createClaudeDraft').addEventListener('click', createClaudeEditorialDraft);
       document.getElementById('createImpactCarousel').addEventListener('click', createImpactCarouselDraft);
       document.getElementById('addTime').addEventListener('click', addScheduleTime);
       document.getElementById('saveSchedule').addEventListener('click', saveSchedule);
