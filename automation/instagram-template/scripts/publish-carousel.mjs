@@ -3675,8 +3675,8 @@ async function assertMjmLayout(page, label) {
     const header = document.querySelector('.mjm-editorial header img');
     const footer = document.querySelector('.mjm-editorial footer');
     return header.complete && header.naturalWidth > 0
-      && document.fonts.check('500 42px "Bricolage Grotesque"')
-      && document.fonts.check('italic 400 42px "Instrument Serif"')
+      && ['400', '700'].every(weight => [...document.fonts].some(face =>
+        face.family.replaceAll('"', '') === 'Open Sans' && face.weight === weight && face.status === 'loaded'))
       && article.lastElementChild.getBoundingClientRect().bottom <= article.getBoundingClientRect().bottom
       && footer.getBoundingClientRect().bottom <= innerHeight;
   });
