@@ -2318,11 +2318,24 @@
               <div class="message" id="editorMessage">Inicie com `npm run dashboard` para salvar conteúdo, editar horários, validar e renderizar pelo painel.</div>
             </div>
             <div>
+              <label>Título interno <input id="editorialInternalTitle" maxlength="100" placeholder="Ex.: Campanha de dezembro"></label>
+              <label>Categorias (até 3, separadas por vírgula) <input id="editorialCategories" maxlength="120" placeholder="Ex.: Institucional, Oferta"></label>
               <div class="slide-list" id="slideFields"></div>
               <label style="margin-top: 10px;">
                 Descrição do post / legenda
                 <textarea id="captionInput" rows="7"></textarea>
               </label>
+              <details style="margin-top: 10px;">
+                <summary>Modelos de legenda deste projeto</summary>
+                <label>Hashtags reutilizáveis <input id="editorialHashtags" maxlength="450"></label>
+                <label>Assinatura <input id="editorialSignature" maxlength="240"></label>
+                <div class="editor-actions">
+                  <button id="saveCaptionTemplate" type="button">Salvar modelo neste navegador</button>
+                  <button id="appendCaptionTemplate" type="button">Inserir assinatura e hashtags</button>
+                  <button id="resolveCaptionVariables" type="button">Preencher variáveis na legenda</button>
+                </div>
+                <p><code>{{marca}}</code> · <code>{{perfil}}</code> · <code>{{cidade}}</code> · <code>{{telefone}}</code></p>
+              </details>
               <div class="editor-actions">
                 <button id="createImpactCarousel" type="button">Novo carrossel de impacto</button>
                 <button class="primary" id="savePack" type="button">Salvar conteúdo</button>
@@ -5942,7 +5955,8 @@
           <div class="queue-row">
             <div class="run-time">${dateFormatter.format(when)}</div>
             <div>
-              <div class="queue-title">${escapeHtml(post.title || `Pack ${post.packIndex}`)}</div>
+              <div class="queue-title">${escapeHtml(post.internalTitle || post.title || `Pack ${post.packIndex}`)}</div>
+              ${Array.isArray(post.categories) && post.categories.length ? `<div class="queue-meta">${escapeHtml(post.categories.join(' · '))}</div>` : ''}
               <div class="queue-meta">slot ${post.packIndex} · ${{'story-only':'story','feed-only':'feed','reel-only':'Reel','reel-and-story':'Reel + story'}[post.mode] || 'feed + story'}</div>
               ${post.review?.comment ? `<div class="queue-meta">${escapeHtml(post.review.comment)}</div>` : ''}
             </div>
@@ -6068,6 +6082,40 @@
       return appState.packs[appState.selectedPack] || { slides: [], caption: '' };
     }
 
+    function editorialCategories(value) {
+      return [...new Set(value.split(',').map(item => item.trim().slice(0, 40)).filter(Boolean))].slice(0, 3);
+    }
+
+    function captionTemplateKey() {
+      return `mjm-caption-template:${appState.selectedAccount}`;
+    }
+
+    function loadCaptionTemplate() {
+      let template = {};
+      try { template = JSON.parse(localStorage.getItem(captionTemplateKey()) || '{}') || {}; } catch {}
+      document.getElementById('editorialHashtags').value = template.hashtags || '';
+      document.getElementById('editorialSignature').value = template.signature || '';
+    }
+
+    function fillCaptionVariables() {
+      const account = appState.account || {};
+      const values = {
+        marca: account.brandName,
+        perfil: account.expectedUsername && '@' + account.expectedUsername.replace(/^@/, ''),
+        cidade: account.clientProfile?.city || account.contentProfile?.city,
+        telefone: account.clientProfile?.whatsapp || account.clientProfile?.phone
+      };
+      const missing = new Set();
+      const field = document.getElementById('captionInput');
+      field.value = field.value.replace(/\{\{\s*(marca|perfil|cidade|telefone)\s*\}\}/gi, (token, key) => {
+        const value = values[key.toLowerCase()];
+        if (!value) missing.add(key.toLowerCase());
+        return value || token;
+      });
+      syncEditorToState();
+      setMessage(missing.size ? `Dados ausentes no perfil: ${[...missing].join(', ')}.` : 'Variáveis preenchidas na legenda.', missing.size ? 'warn' : 'good');
+    }
+
     function readEditorPack() {
       const slides = Array.from(document.querySelectorAll('.slide-card')).map((card) => ({
         eyebrow: card.querySelector('[data-field="eyebrow"]').value,
@@ -6080,7 +6128,9 @@
       return {
         ...currentPack(),
         slides,
-        caption: document.getElementById('captionInput').value
+        caption: document.getElementById('captionInput').value,
+        internalTitle: document.getElementById('editorialInternalTitle').value.trim().slice(0, 100),
+        categories: editorialCategories(document.getElementById('editorialCategories').value)
       };
     }
 
@@ -6119,7 +6169,7 @@
       const slideFields = document.getElementById('slideFields');
       const pack = currentPack();
       packSelect.innerHTML = appState.packs.map((item, index) => {
-        const title = item.slides?.[0]?.title || `Conteúdo ${index}`;
+        const title = item.internalTitle || item.slides?.[0]?.title || `Conteúdo ${index}`;
         return `<option value="${index}">Slot ${index} · ${escapeHtml(title)}</option>`;
       }).join('');
       packSelect.value = String(appState.selectedPack);
@@ -6161,6 +6211,9 @@
           </label>
         </div>
       `).join('');
+      document.getElementById('editorialInternalTitle').value = pack.internalTitle || '';
+      document.getElementById('editorialCategories').value = (Array.isArray(pack.categories) ? pack.categories : []).join(', ');
+      loadCaptionTemplate();
       document.getElementById('captionInput').value = pack.caption || '';
       updatePreview();
     }
@@ -8330,6 +8383,25 @@
         if (button) clearSlideImage(Number(button.dataset.clearImage));
       });
       document.getElementById('captionInput').addEventListener('input', syncEditorToState);
+      document.getElementById('editorialInternalTitle').addEventListener('input', syncEditorToState);
+      document.getElementById('editorialCategories').addEventListener('input', syncEditorToState);
+      document.getElementById('saveCaptionTemplate').addEventListener('click', () => {
+        try {
+          localStorage.setItem(captionTemplateKey(), JSON.stringify({
+            hashtags: document.getElementById('editorialHashtags').value.trim(),
+            signature: document.getElementById('editorialSignature').value.trim()
+          }));
+          setMessage('Modelo de legenda salvo neste navegador.', 'good');
+        } catch { setMessage('Não foi possível salvar neste navegador.', 'warn'); }
+      });
+      document.getElementById('appendCaptionTemplate').addEventListener('click', () => {
+        const caption = document.getElementById('captionInput');
+        const blocks = ['editorialSignature', 'editorialHashtags'].map(id => document.getElementById(id).value.trim());
+        const newBlocks = blocks.filter(block => block && !caption.value.split(/\n\s*\n/).includes(block));
+        caption.value = [caption.value.trim(), ...newBlocks].filter(Boolean).join('\n\n');
+        syncEditorToState();
+      });
+      document.getElementById('resolveCaptionVariables').addEventListener('click', fillCaptionVariables);
       document.getElementById('savePack').addEventListener('click', saveSelectedPack);
       document.getElementById('createImpactCarousel').addEventListener('click', createImpactCarouselDraft);
       document.getElementById('addTime').addEventListener('click', addScheduleTime);
