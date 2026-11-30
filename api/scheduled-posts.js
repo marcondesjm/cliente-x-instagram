@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { canAccessAccount, isOwner, requireAdmin } from '../lib/auth.js';
-import { reviewEditorialCopy } from '../lib/claude-editorial-review.js';
+import { generateEditorialDraft, reviewEditorialCopy } from '../lib/claude-editorial-review.js';
 import { accountFromBody, accountFromQuery, requireConfiguredAccount } from '../lib/accounts.js';
 import { adminEditorialQueue, applyEditorialDecision, createEditorialReview, findEditorialReview, publicEditorialReview, requiresEditorialApproval } from '../lib/editorial-approval.js';
 import { readPublicationAccounts, readQueueFile, writeQueueFile } from '../lib/editorial-queue.js';
@@ -114,9 +114,12 @@ export default async function handler(req, res) {
       const posts = groups.find(item => item.account === account)?.posts || [];
       return json(res, 200, { scheduledPosts: adminEditorialQueue(posts) });
     }
-    if (body.action === 'review-with-claude') {
-      if (!isOwner(session)) return json(res, 403, { error: 'A revisão com Claude está disponível para o proprietário.' });
+    if (['review-with-claude', 'draft-with-claude'].includes(body.action)) {
+      if (!isOwner(session)) return json(res, 403, { error: 'Os recursos do Claude estão disponíveis para o proprietário.' });
       try {
+        if (body.action === 'draft-with-claude') {
+          return json(res, 200, { draft: await generateEditorialDraft(body.brief) });
+        }
         const suggestions = await reviewEditorialCopy(body.pack, typeof body.mode === 'string' ? body.mode : '');
         return json(res, 200, { suggestions });
       } catch (error) {
