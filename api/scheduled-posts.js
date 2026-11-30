@@ -1,11 +1,11 @@
+import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { canAccessAccount, requireAdmin } from '../lib/auth.js';
-import { accountFromBody } from '../lib/accounts.js';
+import { accountFromBody, accountFromQuery, requireConfiguredAccount } from '../lib/accounts.js';
+import { adminEditorialQueue, createEditorialReview, requiresEditorialApproval } from '../lib/editorial-approval.js';
+import { readPublicationAccounts, readQueueFile, writeQueueFile } from '../lib/editorial-queue.js';
 
-const OWNER = 'marcondesjm';
-const REPO = 'cliente-x-instagram';
-const FILE_PATH = 'automation/instagram-template/config/scheduled-posts.json';
 const LOCAL_CONTENT_PATH = join(process.cwd(), 'automation', 'instagram-template', 'config', 'content-packs.json');
 
 function json(res, status, body) {
@@ -28,15 +28,13 @@ function readBody(req) {
   });
 }
 
-function githubToken() {
-  const token = process.env.GITHUB_TOKEN || process.env.GITHUB_PAT;
-  if (!token) throw new Error('GITHUB_TOKEN ausente na Vercel.');
-  return token;
-}
-
 function brtDateTimeToIso(date, time) {
   if (!String(date || '').match(/^\d{4}-\d{2}-\d{2}$/)) throw new Error('Data invalida. Use AAAA-MM-DD.');
   if (!String(time || '').match(/^([01]\d|2[0-3]):([0-5]\d)$/)) throw new Error('Horario invalido. Use HH:MM.');
+  const parsedDate = new Date(`${date}T00:00:00Z`);
+  if (!Number.isFinite(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) {
+    throw new Error('Informe uma data válida.');
+  }
   return `${date}T${time}:00-03:00`;
 }
 
@@ -57,56 +55,26 @@ function localPacks(account) {
   return groups.find((item) => item.account === account)?.packs || [];
 }
 
-async function githubJson(path, options = {}) {
-  const response = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/${path}`, {
-    ...options,
-    headers: {
-      accept: 'application/vnd.github+json',
-      authorization: `Bearer ${githubToken()}`,
-      'content-type': 'application/json',
-      'x-github-api-version': '2022-11-28',
-      ...(options.headers || {})
-    }
-  });
-  const text = await response.text();
-  const payload = text ? JSON.parse(text) : {};
-  if (!response.ok) throw new Error(`GitHub HTTP ${response.status}: ${payload.message || text}`);
-  return payload;
-}
-
-async function readQueueFile() {
-  const file = await githubJson(`contents/${FILE_PATH}?ref=main`);
-  const content = Buffer.from(file.content, 'base64').toString('utf8');
-  return { sha: file.sha, groups: JSON.parse(content.replace(/^\uFEFF/, '')) };
-}
-
-async function writeQueueFile(groups, sha) {
-  await githubJson(`contents/${FILE_PATH}`, {
-    method: 'PUT',
-    body: JSON.stringify({
-      message: 'Update scheduled Instagram posts',
-      branch: 'main',
-      sha,
-      content: Buffer.from(`${JSON.stringify(groups, null, 2)}\n`, 'utf8').toString('base64')
-    })
-  });
-}
-
 export default async function handler(req, res) {
   const session = requireAdmin(req, res);
   if (!session) return;
 
-  if (req.method !== 'POST') {
+  if (!['GET', 'POST'].includes(req.method)) {
     json(res, 405, { error: 'Metodo nao permitido.' });
     return;
   }
 
   try {
-    const body = await readBody(req);
-    const account = accountFromBody(body);
+    const body = req.method === 'POST' ? (req.body ?? await readBody(req)) : {};
+    const account = req.method === 'GET' ? accountFromQuery(req) : accountFromBody(body);
     if (!canAccessAccount(session, account)) {
       json(res, 403, { error: 'Seu usuario nao tem acesso a esta conta.' });
       return;
+    }
+    if (req.method === 'GET') {
+      const { groups } = await readQueueFile();
+      const posts = groups.find(item => item.account === account)?.posts || [];
+      return json(res, 200, { scheduledPosts: adminEditorialQueue(posts) });
     }
     const packIndex = Number(body.packIndex);
     const packs = localPacks(account);
@@ -116,6 +84,22 @@ export default async function handler(req, res) {
     const pack = body.pack || packs[packIndex];
     validatePack(pack);
 
+    const configuredAccount = requireConfiguredAccount(await readPublicationAccounts(), account);
+    const reviewRequested = body.requestReview === true;
+    if (requiresEditorialApproval(configuredAccount) && !reviewRequested) {
+      return json(res, 409, { error: 'Esta conta exige aprovação. Envie o post para revisão.' });
+    }
+    const scheduledFor = body.publishNow ? new Date().toISOString() : brtDateTimeToIso(body.date, body.time);
+    if (reviewRequested && (body.publishNow || body.mode !== 'feed-only' || !body.pack || !Number.isFinite(Date.parse(scheduledFor)) || Date.parse(scheduledFor) <= Date.now())) {
+      return json(res, 400, { error: 'Para revisar, envie o conteúdo do editor com uma data futura e selecione Só feed.' });
+    }
+    if (reviewRequested && (
+      pack.slides.length > 10 || pack.caption.length > 2200 ||
+      [pack.caption, ...pack.slides.flatMap(slide => [slide.title, slide.eyebrow, slide.body])]
+        .some(value => typeof value === 'string' && value.includes('�'))
+    )) {
+      return json(res, 400, { error: 'Revise a acentuação e use até 10 slides e 2.200 caracteres na legenda.' });
+    }
     const { sha, groups } = await readQueueFile();
     let group = groups.find((item) => item.account === account);
     if (!group) {
@@ -125,20 +109,26 @@ export default async function handler(req, res) {
     if (!Array.isArray(group.posts)) group.posts = [];
 
     const post = {
-      id: `manual-${Date.now()}`,
-      status: 'pending',
+      id: `manual-${randomUUID()}`,
+      status: reviewRequested ? 'awaiting-review' : 'pending',
       packIndex,
       pack,
-      scheduledFor: body.publishNow ? new Date().toISOString() : brtDateTimeToIso(body.date, body.time),
+      scheduledFor,
       mode: ['story-only', 'feed-only', 'reel-only', 'reel-and-story'].includes(body.mode) ? body.mode : 'feed-and-story',
       title: pack?.slides?.[0]?.title || `Pack ${packIndex}`,
       createdAt: new Date().toISOString()
     };
+    const approval = reviewRequested ? createEditorialReview(account, post) : null;
+    if (approval) {
+      post.review = approval.review;
+      post.title = 'Post em revisão';
+      delete post.pack;
+    }
     group.posts.push(post);
     await writeQueueFile(groups, sha);
 
-    json(res, 200, { ok: true, scheduledPosts: group.posts, post, message: 'Agendamento salvo no GitHub.' });
+    json(res, 200, { ok: true, scheduledPosts: adminEditorialQueue(group.posts), post: adminEditorialQueue([post])[0], reviewToken: approval?.token, message: approval ? 'Link de revisão criado.' : 'Agendamento salvo no GitHub.' });
   } catch (error) {
-    json(res, 500, { error: error.message });
+    json(res, error.status === 409 ? 409 : 500, { error: error.status === 409 ? 'A fila mudou. Tente novamente.' : error.message });
   }
 }
