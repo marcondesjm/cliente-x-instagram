@@ -37,6 +37,27 @@ function stopPlayback() {
   byId('play').textContent = 'Reproduzir storyboard';
 }
 
+const sectorPhotography = [
+  [/jur[ií]dic|advogad|advocacia/i, 'legal.jpg'],
+  [/cl[ií]nic|consult[oó]rio|fisioterapia|paciente/i, 'clinic.jpg'],
+  [/im[oó]ve|imobili|corretor/i, 'real-estate.jpg'],
+  [/finan[cç]|cont[aá]b|or[cç]amento/i, 'finance.jpg'],
+  [/loja|e-?commerce|varejo/i, 'ecommerce.jpg'],
+  [/restaurante|cafeteria|card[aá]pio/i, 'restaurant.jpg'],
+  [/turismo|hotel|viagem/i, 'tourism.jpg'],
+  [/sal[aã]o|est[eé]tica|beleza/i, 'beauty.jpg']
+];
+
+function illustrativePhoto(review, index) {
+  if (review.slides[index]?.finalImage) return null;
+  const subject = [review.title, review.slides[0]?.title].filter(Boolean).join(' ');
+  const sector = sectorPhotography.find(([pattern]) => pattern.test(subject))?.[1];
+  if (index === 0 && sector) return `/docs/uploads/sector-photos/${sector}`;
+  if (index === 0 || index === 3) return '/docs/uploads/automation-leave-office.jpg';
+  if (index === 1) return '/docs/uploads/sector-photos/operations-review.png';
+  return null;
+}
+
 function showSlide(index) {
   const total = content.slides.length;
   activeSlide = (index + total) % total;
@@ -47,16 +68,17 @@ function showSlide(index) {
   if (slide.finalImage) card.classList.add('final-image');
   let source;
   try { source = previewImage(slide.image); } catch { source = null; }
-  if (source) {
+  const illustration = !source && illustrativePhoto(content, activeSlide);
+  if (source || illustration) {
     const image = document.createElement('img');
-    image.className = 'artwork-image';
+    image.className = illustration ? 'artwork-illustration' : 'artwork-image';
     image.alt = slide.finalImage ? slide.title || 'Arte da publicação' : '';
-    image.src = source;
+    image.src = source || illustration;
     image.addEventListener('error', () => {
       image.remove();
-      card.classList.remove('has-image', 'final-image');
+      card.classList.remove('has-image', 'final-image', 'has-illustration');
     });
-    card.classList.add('has-image');
+    card.classList.add(illustration ? 'has-illustration' : 'has-image');
     card.append(image);
   }
   const masthead = document.createElement('div');
@@ -66,7 +88,7 @@ function showSlide(index) {
   logo.alt = '';
   masthead.append(logo);
   appendText(masthead, 'span', String(activeSlide + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0'));
-  card.append(masthead);
+  card.prepend(masthead);
   const copy = document.createElement('div');
   copy.className = 'artwork-copy';
   if (slide.eyebrow) appendText(copy, 'small', slide.eyebrow);
@@ -114,8 +136,11 @@ function renderReview(review) {
   byId('format').textContent = format;
   byId('slides').classList.toggle('vertical', reel);
   byId('play').hidden = !reel || review.slides.length < 2;
+  const illustrative = review.slides.some((slide, index) => !slide.image && illustrativePhoto(review, index));
   byId('previewNote').textContent = reel ? 'Storyboard das cenas. O vídeo final é renderizado na publicação.'
-    : review.slides.every(slide => slide.finalImage) ? '' : 'Prévia de composição. A arte final é renderizada na publicação.';
+    : review.slides.every(slide => slide.finalImage) ? '' : illustrative
+      ? 'Fotos ilustrativas na prévia. A arte final é renderizada na publicação.'
+      : 'Prévia de composição. A arte final é renderizada na publicação.';
   if (review.slides.length) showSlide(0);
   byId('decisionForm').hidden = !review.canDecide;
   byId('decision').hidden = review.canDecide;
