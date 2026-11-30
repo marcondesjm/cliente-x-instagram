@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import scheduledPosts from '../api/scheduled-posts.js';
-import review from '../api/editorial-review.js';
 import cancel from '../api/scheduled-posts/[id]/cancel.js';
 import { createSessionCookie } from '../lib/auth.js';
 import { isApprovedEditorialPost } from '../lib/editorial-approval.js';
@@ -62,8 +61,9 @@ test('editorial approval protects drafts, binds decisions to revisions, and pres
     assert.ok(!JSON.stringify(groups).includes(secret));
   }
 
-  const read = token => invoke(review, { body: { token } });
-  const decide = (token, decision, comment) => invoke(review, { body: { token, decision, comment } });
+  const review = body => invoke(scheduledPosts, { body, query: { editorialReview: '1' } });
+  const read = token => review({ token });
+  const decide = (token, decision, comment) => review({ token, decision, comment });
   assert.equal((await read('A'.repeat(43))).code, 404);
   assert.equal((await read(first.reviewToken)).payload.caption, pack.caption);
   assert.equal((await decide(first.reviewToken, 'changes-requested', '')).code, 400);
