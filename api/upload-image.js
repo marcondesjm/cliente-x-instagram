@@ -1,4 +1,7 @@
-import { requireAdmin } from '../lib/auth.js';
+import { readDriveImage } from '../lib/drive-image.js';
+import { canAccessAccount, requireAdmin } from '../lib/auth.js';
+
+import { accountFromBody } from '../lib/accounts.js';
 
 const OWNER = 'marcondesjm';
 const REPO = 'cliente-x-instagram';
@@ -77,7 +80,8 @@ async function saveImageToGithub({ name, mime, base64 }) {
 }
 
 export default async function handler(req, res) {
-  if (!requireAdmin(req, res)) return;
+  const session = requireAdmin(req, res);
+  if (!session) return;
 
   if (req.method !== 'POST') {
     json(res, 405, { error: 'Metodo nao permitido.' });
@@ -85,18 +89,23 @@ export default async function handler(req, res) {
   }
 
   try {
-    const body = await readBody(req);
+    const body = req.body ?? await readBody(req);
+    if (typeof body.driveUrl === 'string') {
+      if (!canAccessAccount(session, accountFromBody(body))) return json(res, 403, { error: 'Sem acesso a esta conta.' });
+      return json(res, 200, await readDriveImage(body.driveUrl));
+    }
     const match = String(body.dataUrl || '').match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
     if (!match) throw new Error('Imagem invalida. Use JPG, PNG ou WEBP.');
+    const image = { mime: match[1], base64: match[2] };
 
     const key = process.env.IMGBB_API_KEY;
     if (!key) {
-      json(res, 200, await saveImageToGithub({ name: body.name, mime: match[1], base64: match[2] }));
+      json(res, 200, await saveImageToGithub({ name: body.name, ...image }));
       return;
     }
 
     const form = new FormData();
-    form.append('image', match[2]);
+    form.append('image', image.base64);
     form.append('name', String(body.name || 'instagram-slide').replace(/\.[^.]+$/, '').slice(0, 80));
 
     const response = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(key)}`, {
@@ -108,7 +117,7 @@ export default async function handler(req, res) {
       const message = payload?.error?.message || `ImgBB HTTP ${response.status}`;
       if (/rate limit/i.test(message)) {
         json(res, 200, {
-          ...(await saveImageToGithub({ name: body.name, mime: match[1], base64: match[2] })),
+          ...(await saveImageToGithub({ name: body.name, ...image })),
           warning: 'ImgBB atingiu o limite; imagem salva no projeto.'
         });
         return;
@@ -118,6 +127,6 @@ export default async function handler(req, res) {
 
     json(res, 200, { imageUrl: payload.data.url, storage: 'imgbb' });
   } catch (error) {
-    json(res, 500, { error: error.message });
+    json(res, error.status || 500, { error: error.name === 'TimeoutError' ? 'O Google Drive demorou para responder. Tente novamente.' : error.message });
   }
 }
