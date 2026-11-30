@@ -59,6 +59,14 @@ function showSlide(index) {
     card.classList.add('has-image');
     card.append(image);
   }
+  const masthead = document.createElement('div');
+  masthead.className = 'artwork-masthead';
+  const logo = document.createElement('img');
+  logo.src = '/lib/assets/mjm-digital/logo.png';
+  logo.alt = '';
+  masthead.append(logo);
+  appendText(masthead, 'span', String(activeSlide + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0'));
+  card.append(masthead);
   const copy = document.createElement('div');
   copy.className = 'artwork-copy';
   if (slide.eyebrow) appendText(copy, 'small', slide.eyebrow);

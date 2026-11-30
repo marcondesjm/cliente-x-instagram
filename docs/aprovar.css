@@ -47,3 +47,49 @@ button:disabled { opacity: .55; cursor: wait; }
 :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
 #message[data-error] { color: #ffb5a9; }
 @media (max-width: 700px) { .review-layout { grid-template-columns: minmax(0, 1fr); } }
+
+/* Editorial layout for cards composed from copy and optional photography. */
+.preview, .box { border-radius: 12px; }
+.artwork {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: stretch;
+  border-radius: 3px;
+  border: 0;
+  background: #eeeae0;
+  color: #14281f;
+}
+.artwork-masthead {
+  width: auto;
+  margin: clamp(17px, 3vw, 31px) clamp(18px, 4vw, 38px) 0;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #49705d;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font: 700 .69rem/1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .12em;
+}
+.artwork-masthead img { width: 65px; filter: brightness(0) saturate(100%) invert(15%) sepia(20%) saturate(1424%) hue-rotate(99deg); }
+.artwork-copy { align-self: center; padding: clamp(16px, 3.5vw, 38px); }
+.artwork-copy small { color: #2b6248; letter-spacing: .13em; font-size: .68rem; }
+.artwork-copy h2 {
+  margin: 13px 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.45rem, 3.65vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -.045em;
+}
+.artwork-copy p { max-width: 35ch; color: #35463d; font-size: clamp(.79rem, 2vw, .94rem); line-height: 1.48; }
+.has-image:not(.final-image) { color: #f6f1e6; background: #13231b; }
+.has-image:not(.final-image)::after { background: linear-gradient(180deg,#091811bd 0%,transparent 27%,#091811c2 63%,#091811 100%); }
+.has-image .artwork-masthead { border-color: #efe9d989; }
+.has-image .artwork-masthead img { filter: none; }
+.has-image .artwork-copy { align-self: end; }
+.has-image .artwork-copy small { color: #d2ff00; }
+.has-image .artwork-copy p { color: #e6ebdf; }
+.final-image.has-image .artwork-masthead { display: none; }
+.vertical .artwork-copy h2 { font-size: clamp(1.55rem, 4vw, 2.35rem); }
