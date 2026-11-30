@@ -1,0 +1,88 @@
+#appShell .mjm-panel-logo { display: none; }
+#appShell[data-mjm-brand] {
+  --mjm-navy: #041137;
+  --mjm-lime: #D2FF00;
+  --mjm-white: #F4F8FF;
+  --mjm-electric: #2364F5;
+  --bg: var(--mjm-white);
+  --panel-2: #edf3ff;
+  --text: var(--mjm-navy);
+  --muted: #53637d;
+  --line: #d4e0f5;
+  --accent: #174bbd;
+  --accent-2: var(--mjm-electric);
+  --accent-strong: #143987;
+  font-family: "MJM Open Sans", system-ui, sans-serif;
+}
+#appShell[data-mjm-brand] > header {
+  color: var(--mjm-white);
+  background: radial-gradient(circle at center, #2364f549 1px, transparent 1.5px) 0 0 / 26px 26px,
+    linear-gradient(110deg, var(--mjm-navy), #102958);
+  border-color: #263c70;
+  border-radius: 16px;
+}
+#appShell[data-mjm-brand] .brand-block {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 18px;
+}
+#appShell[data-mjm-brand] .mjm-panel-logo[src] {
+  display: block;
+  grid-row: 1 / span 5;
+  align-self: center;
+  width: clamp(70px, 9vw, 126px);
+  height: auto;
+}
+#appShell[data-mjm-brand] > header :is(.eyebrow, .header-version) { color: var(--mjm-lime); }
+#appShell[data-mjm-brand] > header :is(.subline, .account-switcher label) { color: #e3ecff; }
+#appShell[data-mjm-brand] .dashboard-nav {
+  background: var(--mjm-navy);
+  border-color: #263c70;
+}
+#appShell[data-mjm-brand] .dashboard-nav button {
+  color: var(--mjm-white);
+  background: transparent;
+  border-color: transparent;
+  font-family: inherit;
+}
+#appShell[data-mjm-brand] .dashboard-nav button:hover {
+  background: #183269;
+  border-color: #3961a8;
+}
+#appShell[data-mjm-brand] .dashboard-nav button.active,
+#appShell[data-mjm-brand] button.primary {
+  background: var(--mjm-lime);
+  border-color: var(--mjm-lime);
+  color: var(--mjm-navy);
+}
+#appShell[data-mjm-brand] .dashboard-nav button:focus-visible {
+  outline: 2px solid var(--mjm-white);
+  outline-offset: 2px;
+}
+#appShell[data-mjm-brand] :is(button, input, select, textarea) { font-family: inherit; }
+#appShell[data-mjm-brand] .calendar-head h2 { font-family: inherit; }
+#appShell[data-mjm-brand] .brand-identity-sample {
+  display: grid;
+  gap: 14px;
+  padding: clamp(20px, 4vw, 42px);
+  background: radial-gradient(ellipse at right bottom, #17438b, var(--mjm-navy) 60%);
+  color: var(--mjm-white);
+  border: 1px solid #263c70;
+  border-radius: 14px;
+}
+#appShell[data-mjm-brand] .brand-identity-sample img { width: min(150px, 100%); height: auto; }
+#appShell[data-mjm-brand] .brand-identity-sample p { color: inherit; margin: 0; }
+#appShell[data-mjm-brand] .brand-identity-title {
+  font-size: clamp(1.85rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+#appShell[data-mjm-brand] .brand-identity-title em {
+  display: block;
+  color: var(--mjm-lime);
+  font-style: normal;
+}
+@media (max-width: 540px) {
+  #appShell[data-mjm-brand] .brand-block { column-gap: 12px; }
+  #appShell[data-mjm-brand] .mjm-panel-logo[src] { width: 64px; }
+}

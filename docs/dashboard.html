@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashboard Instagram | Cliente X</title>
+  <title>MJM Digital Creative | Painel de conteúdo</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317211c'/%3E%3Cpath d='M18 42V22h6l8 10 8-10h6v20h-7V33l-7 9-7-9v9z' fill='%237cffb2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/docs/mjm-creative-panel.css">
+  <script type="module" src="/docs/mjm-creative-panel.js"></script>
   <style>
     :root {
       --bg: #f6f7f5;
@@ -1734,53 +1736,9 @@
     .calendar-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:78px;padding:8px 2px;background:white;color:#27354a;border:1px solid #e4e2f4;border-radius:14px;cursor:pointer}.calendar-day small{font-size:11px}.calendar-day.planned{background:#effcf3;border-color:#a5ebbc}.calendar-day.published{background:#eef6ff;border-color:#96b9ee}.calendar-day.selected{outline:2px solid #8d46ca;outline-offset:-2px}.calendar-detail{margin-top:20px;font-size:14px;line-height:1.7}.calendar-detail ul{padding-left:20px}.calendar-detail a,#calendarBibleSources a{color:#63409b}#calendarBibleSources{margin-top:18px;font-size:13px;line-height:1.7}
     @media(max-width:600px){.editorial-calendar{padding:12px}.calendar-grid{gap:4px}.calendar-day{min-height:68px;border-radius:9px}.calendar-day small{font-size:9px}.calendar-head h2{font-size:20px}}
 
-    @font-face {
-      font-family: "Bricolage Grotesque";
-      src: url("/lib/assets/mjm-digital/BricolageGrotesque.woff2") format("woff2");
-      font-weight: 400 800;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Instrument Serif";
-      src: url("/lib/assets/mjm-digital/InstrumentSerif-Italic.woff2") format("woff2");
-      font-style: italic;
-      font-display: swap;
-    }
-    #appShell[data-mjm-brand] {
-      --mjm-petrol: #08201A;
-      --mjm-lime: #D2FF00;
-      --mjm-silver: #C9CBCB;
-      --mjm-muted-green: #253530;
-      --mjm-mineral: #F4F4ED;
-    }
-    #appShell[data-mjm-brand] > header { background: var(--mjm-mineral); }
-    #appShell[data-mjm-brand] .dashboard-nav {
-      background: var(--mjm-petrol);
-      border-color: var(--mjm-muted-green);
-    }
-    #appShell[data-mjm-brand] .dashboard-nav button { color: var(--mjm-silver); }
-    #appShell[data-mjm-brand] .dashboard-nav button.active,
-    #appShell[data-mjm-brand] button.primary {
-      background: var(--mjm-lime);
-      border-color: var(--mjm-petrol);
-      color: var(--mjm-petrol);
-    }
-    #appShell[data-mjm-brand] .dashboard-nav button:focus-visible {
-      outline: 2px solid var(--mjm-silver);
-      outline-offset: 2px;
-    }
     #brandIdentityPanel[hidden], #brandIdentityTab[hidden] { display: none; }
     #brandIdentityPanel { display: grid; gap: 24px; }
     #brandIdentityPanel .panel-head { flex-wrap: wrap; }
-    .brand-identity-sample {
-      display: grid; gap: 14px; padding: clamp(20px, 4vw, 42px);
-      background: var(--mjm-petrol); color: var(--mjm-silver); border: 1px solid var(--mjm-muted-green); border-radius: 14px;
-      font: 400 1rem/1.45 "Bricolage Grotesque", system-ui, sans-serif;
-    }
-    .brand-identity-sample img { width: min(150px, 100%); height: auto; }
-    .brand-identity-sample p { color: inherit; margin: 0; }
-    .brand-identity-sample .brand-identity-title { font-size: clamp(1.85rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.05; }
-    .brand-identity-sample em { display: block; color: var(--mjm-lime); font: italic 400 1em/1.08 "Instrument Serif", Georgia, serif; }
     .brand-identity-palette {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
       gap: 10px; padding: 0; margin: 12px 0 0; list-style: none;
@@ -1824,6 +1782,7 @@
   <div class="shell auth-locked" id="appShell">
     <header>
       <div class="brand-block">
+        <img class="mjm-panel-logo" data-mjm-creative-logo alt="MJM Digital Creative" width="126" height="104">
         <div class="eyebrow">Instagram Automation</div>
         <h1 id="accountBrandHeading">Marcondes Machado</h1>
         <div class="subline" id="accountSubline">@marcondes.machado.oficial · IA aplicada a empresas</div>
@@ -1871,31 +1830,27 @@
       <section class="grid">
         <section class="panel" id="brandIdentityPanel" aria-labelledby="brandIdentityTitle" hidden>
           <div class="panel-head">
-            <h2 id="brandIdentityTitle">Identidade visual da MJM Digital</h2>
-            <a class="button" href="/docs/mjm-digital/Guia_de_Identidade_Visual_MJM_Digital.pdf" target="_blank" rel="noopener">Guia original da marca (PDF)</a>
+            <h2 id="brandIdentityTitle">Identidade visual da MJM Digital Creative</h2>
           </div>
           <div class="brand-identity-sample">
-            <img src="/lib/assets/mjm-digital/logo.png" alt="MJM Digital" width="150">
+            <img data-mjm-creative-logo alt="MJM Digital Creative" width="150">
             <p class="brand-identity-title">Criação de sites <em>para sua empresa</em></p>
             <p>Apresente seus serviços e facilite o contato com a sua empresa.</p>
           </div>
           <div>
             <h3>Paleta de cores</h3>
             <ul class="brand-identity-palette">
-              <li class="brand-identity-color" style="--swatch:var(--mjm-petrol);--swatch-text:var(--mjm-silver)"><strong>Verde-petróleo escuro</strong><code>#08201A</code><span>Fundo principal da marca</span></li>
-              <li class="brand-identity-color" style="--swatch:var(--mjm-lime);--swatch-text:var(--mjm-petrol)"><strong>Lima elétrico</strong><code>#D2FF00</code><span>Letra J, destaques e botões</span></li>
-              <li class="brand-identity-color" style="--swatch:var(--mjm-silver);--swatch-text:var(--mjm-petrol)"><strong>Cinza-prata</strong><code>#C9CBCB</code><span>Texto sobre fundo escuro</span></li>
-              <li class="brand-identity-color" style="--swatch:var(--mjm-muted-green);--swatch-text:var(--mjm-silver)"><strong>Verde acinzentado</strong><code>#253530</code><span>Cartões e áreas secundárias</span></li>
-              <li class="brand-identity-color" style="--swatch:var(--mjm-mineral);--swatch-text:var(--mjm-petrol)"><strong>Branco mineral</strong><code>#F4F4ED</code><span>Fundos claros da interface</span></li>
+              <li class="brand-identity-color" style="--swatch:var(--mjm-navy);--swatch-text:var(--mjm-white)"><strong>Azul-marinho</strong><code>#041137</code><span>Fundo principal da marca</span></li>
+              <li class="brand-identity-color" style="--swatch:var(--mjm-lime);--swatch-text:var(--mjm-navy)"><strong>Verde-lima</strong><code>#D2FF00</code><span>Destaques e ações principais</span></li>
+              <li class="brand-identity-color" style="--swatch:var(--mjm-white);--swatch-text:var(--mjm-navy)"><strong>Branco frio</strong><code>#F4F8FF</code><span>Texto sobre fundo escuro</span></li>
+              <li class="brand-identity-color" style="--swatch:var(--mjm-electric);--swatch-text:var(--mjm-white)"><strong>Azul elétrico</strong><code>#2364F5</code><span>Acentos gráficos</span></li>
             </ul>
           </div>
           <div>
             <h3>Tipografia</h3>
             <dl class="brand-identity-type">
-              <div><dt><strong>Títulos</strong></dt><dd>Bricolage Grotesque 800</dd></div>
-              <div><dt><strong>Subtítulos e botões</strong></dt><dd>Bricolage Grotesque 600</dd></div>
-              <div><dt><strong>Texto corrido</strong></dt><dd>Bricolage Grotesque 400</dd></div>
-              <div><dt><strong>Destaques</strong></dt><dd>Instrument Serif Italic 400</dd></div>
+              <div><dt><strong>Títulos e botões</strong></dt><dd>Open Sans Bold</dd></div>
+              <div><dt><strong>Texto corrido</strong></dt><dd>Open Sans Regular</dd></div>
             </dl>
           </div>
         </section>
