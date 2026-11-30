@@ -3,6 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { isApprovedEditorialPost, requiresEditorialApproval } from '../lib/editorial-approval.js';
 import { reconcileScheduledDuplicates } from '../lib/scheduled-content-guard.js';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -15,6 +16,8 @@ function readJson(path) {
 }
 
 const groups = existsSync(QUEUE_PATH) ? readJson(QUEUE_PATH) : [];
+const accounts = readJson(join(ROOT, 'automation', 'instagram-template', 'config', 'accounts.json'));
+const approvalRequired = requiresEditorialApproval(accounts.find(item => item.account === ACCOUNT) || {});
 const group = groups.find((item) => item.account === ACCOUNT);
 const historyPath = join(ROOT, 'automation/instagram-template/config/publication-history.json');
 const errorsPath = join(ROOT, 'automation/instagram-template/config/watchdog-errors.json');
@@ -30,7 +33,8 @@ if (process.env.GITHUB_OUTPUT) {
   fs.appendFileSync(process.env.GITHUB_OUTPUT, `state_changed=${changed ? 'true' : 'false'}\n`);
 }
 const due = (group?.posts || [])
-  .filter((post) => post.status === 'pending' && Date.parse(post.scheduledFor) <= Date.now())
+  .filter((post) => post.status === 'pending' && Date.parse(post.scheduledFor) <= Date.now()
+    && (!(approvalRequired || post.review) || isApprovedEditorialPost(ACCOUNT, post)))
   .sort((a, b) => Date.parse(a.scheduledFor) - Date.parse(b.scheduledFor))[0];
 
 function saoPauloParts(date = new Date()) {
@@ -68,7 +72,7 @@ function dueWeeklyProgram() {
     .sort((a, b) => String(a.time).localeCompare(String(b.time)))[0] || null;
 }
 
-const weeklyDue = dueWeeklyProgram();
+const weeklyDue = approvalRequired ? null : dueWeeklyProgram();
 
 if (process.env.GITHUB_ENV && (due || weeklyDue)) {
   const fs = await import('node:fs');
