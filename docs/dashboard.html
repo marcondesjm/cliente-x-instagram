@@ -6245,6 +6245,12 @@
             Enviar imagem do computador
             <input type="file" data-image-upload="${index}" accept="image/png,image/jpeg,image/webp">
           </label>
+          <details>
+            <summary>Importar imagem do Google Drive</summary>
+            <label>Link de compartilhamento <input type="url" data-drive-url placeholder="https://drive.google.com/file/d/…/view"></label>
+            <button type="button" data-drive-import="${index}">Importar para este slide</button>
+            <p>JPG, PNG ou WebP de até 8 MB. Mantenha o link do Drive compartilhado para a imagem continuar disponível.</p>
+          </details>
           ${index === 0 ? `<label><span><input type="checkbox" data-field="imageIsFinalArtwork" ${slide.imageIsFinalArtwork ? 'checked' : ''}> A imagem já é uma capa pronta com texto (preservar arte)</span></label>` : ''}
           <input type="hidden" data-slide="${index}" data-field="imagePath" value="${escapeHtml(slide.imagePath || '')}">
           <div class="two-fields">
@@ -6705,6 +6711,39 @@
       } finally {
         input.value = '';
       }
+    }
+
+    async function importSlideFromDrive(button) {
+      const input = button.closest('details').querySelector('[data-drive-url]');
+      const driveUrl = input.value.trim();
+      if (!driveUrl) {
+        setMessage('Cole o link da imagem no Google Drive.', 'warn');
+        input.focus();
+        return;
+      }
+      const account = appState.selectedAccount;
+      const packIndex = appState.selectedPack;
+      const slideIndex = Number(button.dataset.driveImport);
+      const viewVersion = accountViewVersion;
+      button.disabled = true;
+      setMessage('Importando imagem do Google Drive...', 'warn');
+      try {
+        const payload = await api('/api/upload-image', {
+          method: 'POST',
+          body: JSON.stringify({ driveUrl, account, name: 'google-drive-slide.jpg' })
+        });
+        if (account !== appState.selectedAccount || viewVersion !== accountViewVersion) return;
+        syncEditorToState();
+        const slide = appState.packs[packIndex]?.slides?.[slideIndex];
+        if (!slide) return;
+        slide.imagePath = payload.imagePath || '';
+        slide.imageUrl = payload.imageUrl || '';
+        slide.imageIsFinalArtwork = false;
+        if (packIndex === appState.selectedPack) renderEditor();
+        setMessage('Imagem do Drive anexada ao slide. Clique em Salvar conteúdo para guardar.', 'good');
+      } catch (error) {
+        if (viewVersion === accountViewVersion) setMessage(error.message, 'bad');
+      } finally { button.disabled = false; }
     }
 
     function clearSlideImage(index) {
@@ -8431,6 +8470,8 @@
         if (input) uploadSlideImage(input);
       });
       document.getElementById('slideFields').addEventListener('click', (event) => {
+        const driveButton = event.target.closest('[data-drive-import]');
+        if (driveButton) return importSlideFromDrive(driveButton);
         const button = event.target.closest('[data-clear-image]');
         if (button) clearSlideImage(Number(button.dataset.clearImage));
       });
