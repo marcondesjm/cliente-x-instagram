@@ -27,43 +27,88 @@ function previewImage(value) {
   return url.protocol === 'https:' ? url.href : null;
 }
 
+let activeSlide = 0;
+let playback;
+let content;
+
+function stopPlayback() {
+  clearInterval(playback);
+  playback = undefined;
+  byId('play').textContent = 'Reproduzir storyboard';
+}
+
+function showSlide(index) {
+  const total = content.slides.length;
+  activeSlide = (index + total) % total;
+  const slide = content.slides[activeSlide];
+  const reel = content.mode?.startsWith('reel-');
+  const card = document.createElement('article');
+  card.className = 'artwork';
+  if (slide.finalImage) card.classList.add('final-image');
+  let source;
+  try { source = previewImage(slide.image); } catch { source = null; }
+  if (source) {
+    const image = document.createElement('img');
+    image.className = 'artwork-image';
+    image.alt = slide.finalImage ? slide.title || 'Arte da publicação' : '';
+    image.src = source;
+    image.addEventListener('error', () => {
+      image.remove();
+      card.classList.remove('has-image', 'final-image');
+    });
+    card.classList.add('has-image');
+    card.append(image);
+  }
+  const copy = document.createElement('div');
+  copy.className = 'artwork-copy';
+  if (slide.eyebrow) appendText(copy, 'small', slide.eyebrow);
+  if (slide.title) appendText(copy, 'h2', slide.title);
+  if (slide.body) appendText(copy, 'p', slide.body);
+  card.append(copy);
+  byId('slides').replaceChildren(card);
+  const label = reel ? 'Cena' : 'Slide';
+  byId('position').textContent = total > 1 ? `${label} ${activeSlide + 1} de ${total}` : '';
+  byId('thumbnails').replaceChildren(...content.slides.map((_, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = String(i + 1);
+    button.setAttribute('aria-label', `${label} ${i + 1}`);
+    if (i === activeSlide) button.setAttribute('aria-current', 'true');
+    return button;
+  }));
+  byId('thumbnails').onclick = event => {
+    const target = event.target.closest('button');
+    if (target) { stopPlayback(); showSlide(Number(target.textContent) - 1); }
+  };
+  byId('previous').hidden = byId('next').hidden = total < 2;
+}
+
+byId('previous').onclick = () => { stopPlayback(); showSlide(activeSlide - 1); };
+byId('next').onclick = () => { stopPlayback(); showSlide(activeSlide + 1); };
+byId('play').onclick = () => {
+  if (playback) return stopPlayback();
+  showSlide(0);
+  byId('play').textContent = 'Pausar storyboard';
+  playback = setInterval(() => {
+    if (activeSlide === content.slides.length - 1) return stopPlayback();
+    showSlide(activeSlide + 1);
+  }, 2800);
+};
+
 function renderReview(review) {
+  content = review;
+  stopPlayback();
+  const reel = review.mode?.startsWith('reel-');
+  const format = reel ? 'Reel' : review.slides.length > 1 ? 'Carrossel no Feed' : 'Feed';
   byId('title').textContent = review.title;
   byId('caption').textContent = review.caption;
-  byId('timing').textContent = `Feed · ${formatter.format(new Date(review.scheduledFor))} (Brasília)`;
-  byId('slides').replaceChildren();
-  review.slides.forEach((slide, index) => {
-    const card = document.createElement('article');
-    card.className = 'slide';
-    appendText(card, 'small', `Slide ${index + 1} de ${review.slides.length}`);
-    if (slide.eyebrow) appendText(card, 'p', slide.eyebrow);
-    if (slide.title) appendText(card, 'h3', slide.title);
-    let source;
-    try { source = previewImage(slide.image); } catch { source = null; }
-    if (source) {
-      const button = appendText(card, 'button', '');
-      button.type = 'button';
-      button.className = 'zoom';
-      button.setAttribute('aria-label', `Ampliar imagem do slide ${index + 1}`);
-      const img = appendText(button, 'img', '');
-      img.alt = slide.title || `Imagem do slide ${index + 1}`;
-      img.src = source;
-      img.loading = 'lazy';
-      img.addEventListener('error', () => {
-        button.remove();
-        appendText(card, 'p', 'Imagem indisponível na prévia.');
-      }, { once: true });
-      button.addEventListener('click', () => {
-        byId('largeImage').src = source;
-        byId('largeImage').alt = img.alt;
-        byId('imageDialog').showModal();
-      });
-    } else if (slide.image) {
-      appendText(card, 'p', 'Imagem indisponível na prévia.');
-    }
-    if (slide.body) appendText(card, 'p', slide.body);
-    byId('slides').append(card);
-  });
+  byId('timing').textContent = `${formatter.format(new Date(review.scheduledFor))} (Brasília)`;
+  byId('format').textContent = format;
+  byId('slides').classList.toggle('vertical', reel);
+  byId('play').hidden = !reel || review.slides.length < 2;
+  byId('previewNote').textContent = reel ? 'Storyboard das cenas. O vídeo final é renderizado na publicação.'
+    : review.slides.every(slide => slide.finalImage) ? '' : 'Prévia de composição. A arte final é renderizada na publicação.';
+  if (review.slides.length) showSlide(0);
   byId('decisionForm').hidden = !review.canDecide;
   byId('decision').hidden = review.canDecide;
   byId('decision').textContent = review.canDecide ? '' : [
