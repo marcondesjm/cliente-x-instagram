@@ -127,8 +127,8 @@ export default async function handler(req, res) {
       return json(res, 409, { error: 'Esta conta exige aprovação. Envie o post para revisão.' });
     }
     const scheduledFor = body.publishNow ? new Date().toISOString() : brtDateTimeToIso(body.date, body.time);
-    if (reviewRequested && (body.publishNow || body.mode !== 'feed-only' || !body.pack || !Number.isFinite(Date.parse(scheduledFor)) || Date.parse(scheduledFor) <= Date.now())) {
-      return json(res, 400, { error: 'Para revisar, envie o conteúdo do editor com uma data futura e selecione Só feed.' });
+    if (reviewRequested && (body.publishNow || !['feed-only', 'reel-only'].includes(body.mode) || !body.pack || !Number.isFinite(Date.parse(scheduledFor)) || Date.parse(scheduledFor) <= Date.now())) {
+      return json(res, 400, { error: 'Para revisar, envie o conteúdo do editor com uma data futura e selecione Só feed ou Só Reel automático.' });
     }
     if (reviewRequested && (
       pack.slides.length > 10 || pack.caption.length > 2200 ||
