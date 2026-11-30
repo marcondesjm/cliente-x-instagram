@@ -32,7 +32,7 @@ test('Facebook connection never requests the unsupported account_type field', as
 test('concurrent duplicate webhook events send one Direct; own comment sends none', async () => {
   const old = globalThis.fetch;
   process.env.GITHUB_TOKEN = 'mock'; process.env.INSTAGRAM_APP_SECRET = 'test-signature';
-  process.env.TEST_ID = '123'; process.env.TEST_INSTAGRAM_ACCESS_TOKEN = 'mock-instagram';
+  process.env.TEST_ID = '123'; process.env.TEST_INSTAGRAM_ACCESS_TOKEN = 'IG-mock-instagram';
   const account = { account: 'cliente-x', expectedUsername: 'marcondes', userIdEnv: 'TEST_ID', accessTokenEnv: 'TEST_INSTAGRAM_ACCESS_TOKEN' };
   const groups = [{ account: 'cliente-x', automations: [{ id: 'guide', name: 'Guide', enabled: true, keyword: 'IA', matchMode: 'exact', materialUrl: 'https://example.com/guide', message: 'Here: {link}', publicReply: 'Sent' }], deliveries: [] }];
   let data = structuredClone(groups), sha = 1, sends = 0;

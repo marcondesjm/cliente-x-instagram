@@ -1794,6 +1794,7 @@
     .brand-identity-type { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 12px 0 0; }
     .brand-identity-type div { display: grid; gap: 4px; }
     .brand-identity-type dd { margin: 0; }
+    #editorialReviewLinkBox[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -2360,11 +2361,18 @@
               </select>
             </label>
             <button class="primary" id="queuePost" type="button">Agendar pack</button>
+            <button id="requestEditorialReview" type="button">Criar link de aprovação</button>
           </div>
           <div class="editor-actions">
             <button id="publishNow" type="button">Publicar agora</button>
             <button id="runScheduled" type="button">Rodar fila</button>
+            <button id="refreshEditorialQueue" type="button">Atualizar aprovações</button>
             <button id="pushScheduled" type="button">Enviar agenda</button>
+          </div>
+          <div id="editorialReviewLinkBox" class="queue-actions" hidden>
+            <label>Link de aprovação <input id="editorialReviewLink" type="url" readonly></label>
+            <button id="copyEditorialReviewLink" type="button">Copiar link</button>
+            <a id="openEditorialReview" target="_blank" rel="noopener noreferrer">Abrir prévia</a>
           </div>
           <div class="queue-list" id="queueList"></div>
         </div>
@@ -5884,13 +5892,33 @@
       }
     }
 
+    function editorialQueueStatus(post) {
+      if (post.status === 'awaiting-review') {
+        return Date.parse(post.review?.expiresAt) <= Date.now() ? 'Link expirado' : 'Em aprovação';
+      }
+      if (post.status === 'changes-requested') return 'Ajustes solicitados';
+      if (post.status === 'pending') return post.review?.decision === 'approved' ? 'Aprovado e agendado' : 'Agendado';
+      return { published: 'Publicado', failed: 'Falhou', cancelled: 'Cancelado' }[post.status] || post.status;
+    }
+
     function renderQueue() {
+      const needsReview = appState.account?.clientProfile?.approvalMode === 'approval';
+      document.getElementById('queuePost').disabled = needsReview;
+      document.getElementById('publishNow').disabled = needsReview;
+      document.getElementById('requestEditorialReview').title = 'Revisão de carrossel no Feed. Selecione Só feed e uma data futura.';
+      const linkBox = document.getElementById('editorialReviewLinkBox');
+      if (linkBox.dataset.account !== appState.selectedAccount) {
+        linkBox.hidden = true;
+        document.getElementById('editorialReviewLink').value = '';
+        document.getElementById('openEditorialReview').removeAttribute('href');
+      }
       const list = document.getElementById('queueList');
       const status = document.getElementById('queueStatus');
       const posts = appState.scheduledPosts || [];
       const pending = posts.filter((post) => post.status === 'pending').length;
-      status.textContent = `${pending} pendente${pending === 1 ? '' : 's'}`;
-      status.className = `status-pill ${pending ? 'warn' : 'good'}`;
+      const reviewing = posts.filter(post => editorialQueueStatus(post) === 'Em aprovação').length;
+      status.textContent = `${pending} agendado(s) · ${reviewing} em aprovação`;
+      status.className = `status-pill ${pending || reviewing ? 'warn' : 'good'}`;
       if (!posts.length) {
         list.innerHTML = '<div class="empty">Nenhum post manual agendado.</div>';
         return;
@@ -5898,23 +5926,25 @@
       list.innerHTML = posts.slice().reverse().map((post) => {
         const when = new Date(post.scheduledFor);
         const statusClass = queueStatusClass(post.status);
-        const canCancel = post.status === 'pending';
+        const canCancel = ['pending', 'awaiting-review', 'changes-requested'].includes(post.status);
         return `
           <div class="queue-row">
             <div class="run-time">${dateFormatter.format(when)}</div>
             <div>
               <div class="queue-title">${escapeHtml(post.title || `Pack ${post.packIndex}`)}</div>
               <div class="queue-meta">slot ${post.packIndex} · ${{'story-only':'story','feed-only':'feed','reel-only':'Reel','reel-and-story':'Reel + story'}[post.mode] || 'feed + story'}</div>
+              ${post.review?.comment ? `<div class="queue-meta">${escapeHtml(post.review.comment)}</div>` : ''}
             </div>
-            ${canCancel
-              ? `<button type="button" data-cancel-post="${escapeHtml(post.id)}">Cancelar</button>`
-              : `<span class="status-pill ${statusClass}">${escapeHtml(post.status)}</span>`}
+            <div>
+              <span class="status-pill ${statusClass}">${escapeHtml(editorialQueueStatus(post))}</span>
+              ${canCancel ? `<button type="button" data-cancel-post="${escapeHtml(post.id)}">Cancelar</button>` : ''}
+            </div>
           </div>
         `;
       }).join('');
     }
 
-    async function scheduleSelectedPost(publishNow = false) {
+    async function scheduleSelectedPost(publishNow = false, requestReview = false) {
       syncEditorToState();
       const body = {
         packIndex: appState.selectedPack,
@@ -5924,16 +5954,34 @@
         mode: document.getElementById('manualMode').value,
         contentMode: currentPack().visualDirection === 'impact-carousel' ? 'impact-carousel' : '',
         publishNow,
+        requestReview,
         account: appState.selectedAccount
       };
+      if (requestReview && body.mode !== 'feed-only') {
+        document.getElementById('manualMode').focus();
+        setMessage('Selecione Só feed para criar um link de aprovação do carrossel.', 'warn');
+        return;
+      }
       setMessage(publishNow ? 'Enviando solicitação de publicação; aguardando execução e confirmação da Meta…' : 'Salvando agendamento...', 'warn');
       try {
         const payload = await api(publishNow ? '/api/publish-now' : '/api/scheduled-posts', {
           method: 'POST',
           body: JSON.stringify(body)
         });
+        if (body.account !== appState.selectedAccount) return;
         appState.scheduledPosts = payload.scheduledPosts || appState.scheduledPosts;
+        if (payload.reviewToken) {
+          const link = new URL('/aprovar', location.origin);
+          link.hash = payload.reviewToken;
+          const box = document.getElementById('editorialReviewLinkBox');
+          box.dataset.account = body.account;
+          box.dataset.post = payload.post.id;
+          document.getElementById('editorialReviewLink').value = link.href;
+          document.getElementById('openEditorialReview').href = link.href;
+          box.hidden = false;
+        }
         renderQueue();
+        renderEditorialCalendar();
         refreshDailyPlanFromLocalState();
         setMessage(payload.message || (publishNow ? 'Notícia oficial do Radar enviada para o GitHub Actions.' : 'Agendamento salvo no GitHub.'), 'good');
       } catch (error) {
@@ -5942,11 +5990,20 @@
     }
 
     async function cancelScheduledPost(id) {
+      const account = appState.selectedAccount;
       setMessage('Cancelando post agendado...', 'warn');
       try {
         const payload = await api(withAccount(`/api/scheduled-posts/${encodeURIComponent(id)}/cancel`), { method: 'POST' });
+        if (account !== appState.selectedAccount) return;
         appState.scheduledPosts = payload.scheduledPosts || [];
+        const linkBox = document.getElementById('editorialReviewLinkBox');
+        if (linkBox.dataset.post === id) {
+          linkBox.hidden = true;
+          document.getElementById('editorialReviewLink').value = '';
+          document.getElementById('openEditorialReview').removeAttribute('href');
+        }
         renderQueue();
+        renderEditorialCalendar();
         refreshDailyPlanFromLocalState();
         setMessage('Post cancelado.', 'good');
       } catch (error) {
@@ -6693,17 +6750,19 @@
       const first = new Date(Date.UTC(year,month-1,1)).getUTCDay();
       const manual = appState.scheduledPosts || [];
       const history = appState.calendarPublications || [];
-      const getManual = date => manual.filter(post => post.status === 'pending' && post.scheduledFor && new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(post.scheduledFor)).filter(part => ['year','month','day'].includes(part.type)).sort((a,b)=>['year','month','day'].indexOf(a.type)-['year','month','day'].indexOf(b.type)).map(part=>part.value).join('-') === date);
+      const getManual = date => manual.filter(post => ['pending', 'awaiting-review', 'changes-requested', 'failed'].includes(post.status) && post.scheduledFor && new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(post.scheduledFor)).filter(part => ['year','month','day'].includes(part.type)).sort((a,b)=>['year','month','day'].indexOf(a.type)-['year','month','day'].indexOf(b.type)).map(part=>part.value).join('-') === date);
       grid.innerHTML = ['DOM','SEG','TER','QUA','QUI','SEX','SÁB'].map(day => `<div class="calendar-weekday">${day}</div>`).join('') + '<div></div>'.repeat(first);
       for (let day=1; day<=days; day++) {
         const date = `${calendarMonthKey}-${String(day).padStart(2,'0')}`;
         const pubs = history.filter(item => item.date === date);
-        const planned = getManual(date).length;
+        const dayPosts = getManual(date);
+        const planned = dayPosts.filter(post => post.status === 'pending').length;
+        const reviews = dayPosts.length - planned;
         const expected = date >= calendarToday ? (appState.scheduleBrt || []).length : 0;
         const button = document.createElement('button');
-        button.type='button'; button.className = 'calendar-day' + (pubs.length ? ' published' : planned || expected ? ' planned' : '') + (date === calendarSelectedDate ? ' selected' : '');
-        button.setAttribute('aria-label', `${day}: ${pubs.length} publicados, ${planned || expected} previstos`);
-        button.innerHTML = `<span>${day}</span><small>${pubs.length ? `${pubs.length} publicados` : planned ? `${planned} agendados` : expected ? `${expected} previstos` : '—'}</small>`;
+        button.type='button'; button.className = 'calendar-day' + (pubs.length ? ' published' : planned || reviews || expected ? ' planned' : '') + (date === calendarSelectedDate ? ' selected' : '');
+        button.setAttribute('aria-label', `${day}: ${pubs.length} publicados, ${planned || expected} previstos, ${reviews} em revisão ou com falha`);
+        button.innerHTML = `<span>${day}</span><small>${pubs.length ? `${pubs.length} publicados` : planned ? `${planned} agendados` : reviews ? `${reviews} para conferir` : expected ? `${expected} previstos` : '—'}</small>`;
         button.onclick = () => { calendarSelectedDate=date; renderEditorialCalendar(); };
         grid.appendChild(button);
       }
@@ -6714,7 +6773,7 @@
       const note=document.createElement('p');note.textContent=(calendarSelectedDate >= calendarToday ? `Grade prevista: ${(appState.scheduleBrt || []).join(' · ')} (Brasília). ` : '') + (appState.account?.clientProfile?.status === 'onboarding' ? 'A conexão da conta ainda está pendente. ' : '') + 'A grade indica horários; a pauta definitiva depende do conteúdo disponível. Publicado exige registro real de mídia.';detail.appendChild(note);
       const list=document.createElement('ul');
       for(const item of publications){const row=document.createElement('li');row.textContent=item.title+' · Feed '+item.mediaId+(item.storyMediaId ? ' · Story '+item.storyMediaId : ''); if(/^https:\/\/(www\.)?instagram\.com\//.test(item.permalink)){const link=document.createElement('a');link.href=item.permalink;link.target='_blank';link.rel='noopener noreferrer';link.textContent=' Abrir publicação';row.appendChild(link);}list.appendChild(row);}
-      for(const item of getManual(calendarSelectedDate)){const row=document.createElement('li');row.textContent=`Agendado: ${item.time || ''} ${item.title || item.packTitle || 'Conteúdo manual'}`;list.appendChild(row);}
+      for(const item of getManual(calendarSelectedDate)){const row=document.createElement('li');row.textContent=`${editorialQueueStatus(item)} · ${dateFormatter.format(new Date(item.scheduledFor))} · ${item.title || 'Conteúdo manual'}`;list.appendChild(row);}
       if(!publications.length){const row=document.createElement('li');row.textContent='Nenhuma publicação confirmada neste dia.';list.appendChild(row);}detail.appendChild(list);
       const sources=document.getElementById('calendarBibleSources');sources.replaceChildren();
       if(appState.biblicalResearch?.entries?.length){const summary=document.createElement('p');summary.textContent=`Pesquisa bíblica: ${appState.biblicalResearch.entries.length} temas encontrados. São sugestões para desenvolver, ainda sem publicação. Última consulta: ${new Date(appState.biblicalResearch.checkedAt).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})}.`;sources.appendChild(summary);const details=document.createElement('details');const heading=document.createElement('summary');heading.textContent='Ver temas bíblicos encontrados';details.appendChild(heading);const list=document.createElement('ul');for(const item of appState.biblicalResearch.entries){const row=document.createElement('li');row.textContent=item.title;list.appendChild(row);}details.appendChild(list);sources.appendChild(details);}
@@ -8333,7 +8392,40 @@
         details.hidden = expanded;
       });
       document.getElementById('queuePost').addEventListener('click', () => scheduleSelectedPost(false));
+      document.getElementById('requestEditorialReview').addEventListener('click', async (event) => {
+        event.currentTarget.disabled = true;
+        try { await scheduleSelectedPost(false, true); }
+        finally { document.getElementById('requestEditorialReview').disabled = false; }
+      });
+      document.getElementById('copyEditorialReviewLink').addEventListener('click', async () => {
+        const input = document.getElementById('editorialReviewLink');
+        try {
+          await navigator.clipboard.writeText(input.value);
+          setMessage('Link de aprovação copiado.', 'good');
+        } catch {
+          input.select();
+          setMessage('Selecione e copie o link de aprovação.', 'warn');
+        }
+      });
       document.getElementById('publishNow').addEventListener('click', () => scheduleSelectedPost(true));
+      document.getElementById('refreshEditorialQueue').addEventListener('click', async (event) => {
+        const button = event.currentTarget;
+        const account = appState.selectedAccount;
+        button.disabled = true;
+        try {
+          const { scheduledPosts } = await api(withAccount('/api/scheduled-posts'));
+          if (account !== appState.selectedAccount) return;
+          appState.scheduledPosts = scheduledPosts;
+          renderQueue();
+          renderEditorialCalendar();
+          refreshDailyPlanFromLocalState();
+          setMessage('Aprovações atualizadas.', 'good');
+        } catch (error) {
+          setMessage(error.message, 'bad');
+        } finally {
+          button.disabled = false;
+        }
+      });
       document.getElementById('runScheduled').addEventListener('click', (event) => {
         runQueueAction('/api/publish-scheduled', event.currentTarget, 'Rodando fila');
       });

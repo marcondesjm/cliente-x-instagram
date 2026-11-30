@@ -1,13 +1,14 @@
-import { canAccessAccount, requireAdmin } from '../lib/auth.js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { requiresEditorialApproval } from '../lib/editorial-approval.js';
+import { readPublicationAccounts } from '../lib/editorial-queue.js';
+import { canAccessAccount, requireAdmin } from '../lib/auth.js';
 import { accountFromBody, requireConfiguredAccount } from '../lib/accounts.js';
 import { editorialSourcesForAccount, researchFreshEditorialPacks } from '../lib/editorial-research.js';
 
 const OWNER = 'marcondesjm';
 const REPO = 'cliente-x-instagram';
 const WORKFLOW = 'instagram-feed-cliente-x.yml';
-const ACCOUNTS_PATH = join(process.cwd(), 'automation', 'instagram-template', 'config', 'accounts.json');
 const PUBLICATION_HISTORY_PATH = join(process.cwd(), 'automation', 'instagram-template', 'config', 'publication-history.json');
 
 function publishedResearch(accountKey) {
@@ -124,8 +125,11 @@ export default async function handler(req, res) {
       json(res, 403, { error: 'Seu usuario nao tem acesso a esta conta.' });
       return;
     }
-    const accounts = JSON.parse(readFileSync(ACCOUNTS_PATH, 'utf8').replace(/^\uFEFF/, ''));
+    const accounts = await readPublicationAccounts();
     const configuredAccount = requireConfiguredAccount(accounts, account);
+    if (requiresEditorialApproval(configuredAccount)) {
+      return json(res, 409, { error: 'Esta conta exige aprovação. Envie o post para revisão.' });
+    }
     const isOwnImpactCarousel = body.contentMode === 'impact-carousel'
       && body.pack?.visualDirection === 'impact-carousel';
     const radarPack = isOwnImpactCarousel ? null : await currentRadarPack(configuredAccount);
