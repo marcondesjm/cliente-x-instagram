@@ -27,7 +27,10 @@ test('editorial approval protects drafts, binds decisions to revisions, and pres
   let version = 0;
   const accounts = [{ account: 'cliente-x' }, { account: 'review-client', clientProfile: { approvalMode: 'approval' } }];
   t.mock.method(globalThis, 'fetch', async (url, options) => {
-    if (url.includes('accounts.json')) return Response.json({ content: Buffer.from(JSON.stringify(accounts)).toString('base64') });
+    if (url.includes('accounts.json')) return Response.json({ encoding: 'none', sha: 'accounts-blob' });
+    if (url.endsWith('/git/blobs/accounts-blob')) {
+      return Response.json({ content: Buffer.from(JSON.stringify(accounts)).toString('base64') });
+    }
     assert.match(url, /scheduled-posts\.json/);
     if (options.method !== 'PUT') {
       return Response.json({ sha: String(version), content: Buffer.from(JSON.stringify(groups)).toString('base64') });
