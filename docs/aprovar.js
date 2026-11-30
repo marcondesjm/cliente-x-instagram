@@ -73,6 +73,13 @@ function showSlide(index) {
   let source;
   try { source = previewImage(slide.image); } catch { source = null; }
   const illustration = !source && illustrativePhoto(content, activeSlide);
+  const zoom = byId('zoomMedia');
+  zoom.hidden = !(source || illustration);
+  zoom.onclick = () => {
+    stopPlayback();
+    byId('expandedMedia').src = source || illustration;
+    byId('mediaDialog').showModal();
+  };
   if (source || illustration) {
     const image = document.createElement('img');
     image.className = illustration ? 'artwork-illustration' : 'artwork-image';
@@ -81,6 +88,7 @@ function showSlide(index) {
     image.src = source || illustration;
     image.addEventListener('error', () => {
       image.remove();
+      if (card.isConnected) zoom.hidden = true;
       card.classList.remove('has-image', 'final-image', 'has-illustration');
     });
     card.classList.add(illustration ? 'has-illustration' : 'has-image');
