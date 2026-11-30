@@ -1,3 +1,4 @@
+import { adminEditorialQueue } from '../lib/editorial-approval.js';
 import pinterestHandler from '../lib/pinterest-api.js';
 import licensedMediaHandler from '../lib/licensed-media-api.js';
 import {watchdogQuotaWait} from '../lib/watchdog-quota-wait.js';
@@ -3238,7 +3239,7 @@ export default async function handler(req, res) {
   const packs = group?.packs || [];
   const readyPacks = visualReadyPacks(packs, account);
   const scheduleBrt = account?.scheduleUtc?.map(cronToBrtTime) || [];
-  const scheduledPosts = scheduledGroup?.posts || [];
+  const scheduledPosts = adminEditorialQueue(scheduledGroup?.posts || []);
   const weeklyPrograms = weeklyProgramGroup?.programs || [];
   let plan = [];
   try {
