@@ -38,7 +38,6 @@ function stopPlayback() {
 }
 
 const sectorPhotography = [
-  [/jur[ií]dic|advogad|advocacia/i, 'legal.jpg'],
   [/cl[ií]nic|consult[oó]rio|fisioterapia|paciente/i, 'clinic.jpg'],
   [/im[oó]ve|imobili|corretor/i, 'real-estate.jpg'],
   [/finan[cç]|cont[aá]b|or[cç]amento/i, 'finance.jpg'],
@@ -51,6 +50,11 @@ const sectorPhotography = [
 function illustrativePhoto(review, index) {
   if (review.slides[index]?.finalImage) return null;
   const subject = [review.title, review.slides[0]?.title].filter(Boolean).join(' ');
+  if (/jur[ií]dic|advogad|advocacia/i.test(subject)) {
+    // Pexels: legal consultation, phone intake, and a document review meeting.
+    const id = { 0: 8152740, 1: 8111883, 3: 4427549 }[index];
+    return id ? `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=900` : null;
+  }
   const sector = sectorPhotography.find(([pattern]) => pattern.test(subject))?.[1];
   if (index === 0 && sector) return `/docs/uploads/sector-photos/${sector}`;
   if (index === 0 || index === 3) return '/docs/uploads/automation-leave-office.jpg';
@@ -73,6 +77,7 @@ function showSlide(index) {
     const image = document.createElement('img');
     image.className = illustration ? 'artwork-illustration' : 'artwork-image';
     image.alt = slide.finalImage ? slide.title || 'Arte da publicação' : '';
+    image.referrerPolicy = 'no-referrer';
     image.src = source || illustration;
     image.addEventListener('error', () => {
       image.remove();
