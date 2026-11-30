@@ -5905,7 +5905,7 @@
       const needsReview = appState.account?.clientProfile?.approvalMode === 'approval';
       document.getElementById('queuePost').disabled = needsReview;
       document.getElementById('publishNow').disabled = needsReview;
-      document.getElementById('requestEditorialReview').title = 'Revisão de carrossel no Feed. Selecione Só feed e uma data futura.';
+      document.getElementById('requestEditorialReview').title = 'Selecione Só feed ou Só Reel automático e uma data futura.';
       const linkBox = document.getElementById('editorialReviewLinkBox');
       if (linkBox.dataset.account !== appState.selectedAccount) {
         linkBox.hidden = true;
@@ -5957,9 +5957,9 @@
         requestReview,
         account: appState.selectedAccount
       };
-      if (requestReview && body.mode !== 'feed-only') {
+      if (requestReview && !['feed-only', 'reel-only'].includes(body.mode)) {
         document.getElementById('manualMode').focus();
-        setMessage('Selecione Só feed para criar um link de aprovação do carrossel.', 'warn');
+        setMessage('Selecione Só feed ou Só Reel automático para criar o link de aprovação.', 'warn');
         return;
       }
       setMessage(publishNow ? 'Enviando solicitação de publicação; aguardando execução e confirmação da Meta…' : 'Salvando agendamento...', 'warn');
