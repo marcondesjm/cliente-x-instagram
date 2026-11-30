@@ -162,6 +162,9 @@ export default async function handler(req, res) {
       pack,
       scheduledFor,
       mode: ['story-only', 'feed-only', 'reel-only', 'reel-and-story'].includes(body.mode) ? body.mode : 'feed-and-story',
+      internalTitle: typeof pack.internalTitle === 'string' ? pack.internalTitle.trim().slice(0, 100) : '',
+      categories: Array.isArray(pack.categories) ? [...new Set(pack.categories
+        .filter(category => typeof category === 'string').map(category => category.trim().slice(0, 40)).filter(Boolean))].slice(0, 3) : [],
       title: pack?.slides?.[0]?.title || `Pack ${packIndex}`,
       createdAt: new Date().toISOString()
     };
@@ -169,6 +172,8 @@ export default async function handler(req, res) {
     if (approval) {
       post.review = approval.review;
       post.title = 'Post em revisão';
+      delete post.internalTitle;
+      delete post.categories;
       delete post.pack;
     }
     group.posts.push(post);
