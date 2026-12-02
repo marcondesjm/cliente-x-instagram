@@ -4519,6 +4519,8 @@ function recordPublicationHistory(configDir, accountKey, pack, result) {
       storyMediaId: result.storyMediaId || null,
       firstCommentId: result.firstCommentId || null,
       firstCommentError: result.firstCommentError || null,
+      engagementCommentId: result.engagementCommentId || null,
+      engagementCommentError: result.engagementCommentError || null,
       permalink: result.permalink || null,
       reelDurationSeconds: result.reelMode ? result.reelDurationSeconds || null : null,
       publishedFormat: result.storyOnly ? null : (result.reelMode ? 'REEL' : 'CAROUSEL'),
@@ -6633,6 +6635,19 @@ async function main() {
       console.error(`Primeiro comentário não publicado: ${firstCommentError}`);
     }
   }
+  let engagementComment = null;
+  let engagementCommentError = null;
+  if (account.account === 'cliente-x' && firstComment?.id) {
+    try {
+      engagementComment = await graphPost(`/${media.id}/comments`, {
+        message: 'Se você pudesse resolver uma coisa no seu negócio hoje com IA, o que seria? 👇',
+        access_token: token
+      });
+    } catch (error) {
+      engagementCommentError = error instanceof Error ? error.message : String(error);
+      console.error(`Comentário de engajamento não publicado: ${engagementCommentError}`);
+    }
+  }
   let storyMedia = null;
   let storyDetails = null;
   if (!feedOnly && !reelOnly) {
@@ -6651,7 +6666,9 @@ async function main() {
     storyMediaId: storyMedia?.id || null,
     story: storyDetails,
     firstCommentId: firstComment?.id || null,
-    firstCommentError
+    firstCommentError,
+    engagementCommentId: engagementComment?.id || null,
+    engagementCommentError
   };
   recordPublicationHistory(args.configDir, account.account, historyPack, { ...result, storyHistoryPack: storyPack });
   if (scheduledPost) {
