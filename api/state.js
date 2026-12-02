@@ -2192,7 +2192,7 @@ export function ownDirectComment(value = {}, account = {}, accountId = '') {
 }
 
 const BUSINESS_INBOX_COPY = Object.freeze({
-  "intro": "Olá! Sou o assistente da MJM Digital. Responda com o número da opção:",
+  "intro": "Sou o assistente da MJM Digital. Responda com o número da opção:",
   "retry": "Não consegui identificar sua escolha. Responda com 1, 2, 3 ou 4.",
   "label1": "Site ou landing page",
   "label2": "Automação com IA",
@@ -2232,8 +2232,9 @@ const businessDirectChoices = {
 
 export function businessDirectReply(value, stage = '') {
   const choice = normalizeDirectMatchText(value);
-  if (/^(menu|opcoes|voltar ao menu|oi|ola|opa|bom dia|boa tarde|boa noite)( tudo bem)?$/.test(choice)) return businessDirectMenu;
+  if (/^(menu|opcoes|voltar ao menu)$/.test(choice)) return businessDirectMenu;
   if (stage === 'handoff') return null;
+  if (!stage && /^(oi|ola|opa|bom dia|boa tarde|boa noite)( tudo bem)?$/.test(choice)) return businessDirectMenu;
   const option = stage === 'services' && !/^\s*[-+]/.test(value)
     ? choice.match(/^(?:opcao )?([1-4])$/)?.[1]
     : null;
@@ -2270,7 +2271,7 @@ export function businessDirectReply(value, stage = '') {
 
 function businessDirectFallback(text, stage) {
   if (!text.trim()) return null;
-  return stage === 'services' ? businessDirectRetryMenu : businessDirectMenu;
+  return stage ? null : businessDirectMenu;
 }
 
 export function businessWhatsappReply(details) {
@@ -2282,7 +2283,7 @@ export function businessWhatsappReply(details) {
 const BUSINESS_CLAUDE_REPLIES = { sites: 'site', automation: 'automation' };
 
 async function businessClaudeReply(value, stage, request = fetch) {
-  if (stage === 'details' || stage === 'handoff') return null;
+  if (stage) return null;
   const terms = normalizeDirectMatchText(value).match(/\b(empresa|negocio|divulgar|clientes|vendas|leads|captar|formulario|online|loja|projeto|digital|atender|responder|mensagens|tarefas|processos|agenda|whatsapp|integracao|integrar|crm)\b/g);
   if (!terms?.length) return null;
   const fallback = businessDirectMenu;
@@ -2326,6 +2327,27 @@ function businessDirectEvent(event, accountId, now = Date.now()) {
   return { id, sender, text: event.message.text, timestamp };
 }
 
+function businessDirectEcho(event, accountId, now = Date.now()) {
+  const message = event?.message;
+  const recipient = String(event?.recipient?.id || '');
+  const timestamp = Number(event?.timestamp);
+  if (String(event?.sender?.id || '') !== accountId || !recipient || recipient === accountId ||
+      !message?.mid || message.is_deleted || !Number.isFinite(timestamp) ||
+      timestamp > now + 60_000 || now - timestamp >= 24 * 60 * 60 * 1000) return null;
+  return { id: String(message.mid), recipient, timestamp, text: message.text };
+}
+
+function businessConversationKey(accountId, participantId) {
+  return createHmac('sha256', process.env.INSTAGRAM_APP_SECRET)
+    .update(JSON.stringify([accountId, participantId])).digest('hex');
+}
+
+function directReplyFingerprint(text) {
+  return typeof text === 'string'
+    ? createHmac('sha256', process.env.INSTAGRAM_APP_SECRET).update(text).digest('hex')
+    : null;
+}
+
 function directDeliveryKey(item) {
   return item.inboundMessageId ? `message:${item.inboundMessageId}` : `comment:${item.commentId}`;
 }
@@ -2351,14 +2373,44 @@ export async function handleInstagramWebhook(body, raw, signature, req) {
 
     const inboxSettings = businessInboxSettings(group);
     if (account.account === 'cliente-x' && inboxSettings.enabled) {
-      for (const event of Array.isArray(entry.messaging) ? entry.messaging : []) {
+      const accountId = String(entry.id);
+      const events = Array.isArray(entry.messaging) ? entry.messaging : [];
+      for (const event of events) {
+        const echo = businessDirectEcho(event, accountId);
+        if (!echo || group.deliveries.some(item => item.messageId === echo.id || item.inboundMessageId === echo.id)) continue;
+        const conversationKey = businessConversationKey(accountId, echo.recipient);
+        const fingerprint = directReplyFingerprint(echo.text);
+        // Meta can deliver an echo before the send result has been persisted.
+        const pendingAutomation = fingerprint && group.deliveries.some(item =>
+          item.status === 'pending' && item.replyFingerprint === fingerprint &&
+          (!item.conversationKey || item.conversationKey === conversationKey) &&
+          Math.abs(echo.timestamp - Date.parse(item.receivedAt)) < 60_000);
+        if (pendingAutomation) continue;
+
+        group.deliveries.push({
+          inboundMessageId: echo.id,
+          inboundAt: echo.timestamp,
+          conversationKey,
+          conversationStage: 'manual',
+          automationName: 'Atendimento manual',
+          receivedAt: new Date().toISOString(),
+          status: 'manual'
+        });
+        const reservation = await writeGithubConfig(DIRECT_AUTOMATIONS_FILE_PATH, automationsFile.data, automationsFile.sha, 'Pause Instagram inbox automation after manual reply');
+        automationsFile.sha = reservation.content.sha;
+      }
+
+      for (const event of events) {
         const inbound = businessDirectEvent(event, String(entry.id));
         if (!inbound || group.deliveries.some(item => item.inboundMessageId === inbound.id)) continue;
-        const conversationKey = createHmac('sha256', process.env.INSTAGRAM_APP_SECRET)
-          .update(JSON.stringify([String(entry.id), inbound.sender])).digest('hex');
-        const previous = group.deliveries.findLast(item => item.conversationKey === conversationKey &&
+        const conversationKey = businessConversationKey(accountId, inbound.sender);
+        const manuallyPaused = group.deliveries.some(item => item.conversationKey === conversationKey &&
+          item.status === 'manual' && Date.now() - item.inboundAt < 24 * 60 * 60 * 1000);
+        if (manuallyPaused) continue;
+        const previous = group.deliveries.filter(item => item.conversationKey === conversationKey &&
           item.status === 'sent' && item.inboundAt <= inbound.timestamp &&
-          inbound.timestamp - item.inboundAt < 24 * 60 * 60 * 1000);
+          inbound.timestamp - item.inboundAt < 24 * 60 * 60 * 1000)
+          .reduce((latest, item) => !latest || item.inboundAt >= latest.inboundAt ? item : latest, null);
         const stage = previous?.conversationStage;
         const replyPlan = businessDirectReply(inbound.text, stage) || (inboxSettings.claude ? await businessClaudeReply(inbound.text, stage) : null);
         const selectedReply = replyPlan || businessDirectFallback(inbound.text, stage);
@@ -2372,6 +2424,7 @@ export async function handleInstagramWebhook(body, raw, signature, req) {
           inboundAt: inbound.timestamp,
           conversationKey,
           conversationStage: selectedReply.next,
+          replyFingerprint: directReplyFingerprint(replyText),
           automationName: 'Atendimento MJM Digital',
           receivedAt: new Date().toISOString(),
           status: 'pending',
@@ -2411,8 +2464,10 @@ export async function handleInstagramWebhook(body, raw, signature, req) {
       const automation = automations.find((item) => (!item.mediaId || item.mediaId === mediaId) && keywordMatches(value.text, item));
       if (!automation) continue;
 
+      const replyText = directMessageText(automation, req);
       const delivery = {
         commentId,
+        replyFingerprint: directReplyFingerprint(replyText),
         mediaId,
         username: String(value.from?.username || ''),
         commentText: String(value.text || '').trim().slice(0, 120),
@@ -2430,7 +2485,7 @@ export async function handleInstagramWebhook(body, raw, signature, req) {
       try {
         const privateReply = await instagramRequest(`${encodeURIComponent(entry.id)}/messages`, token, {
           recipient: { comment_id: commentId },
-          message: { text: directMessageText(automation, req) }
+          message: { text: replyText }
         });
         delivery.status = 'sent';
         delivery.messageId = privateReply.message_id || null;
