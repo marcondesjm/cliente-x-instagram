@@ -6616,24 +6616,28 @@ async function main() {
     }
     details ||= await graphGet(`/${media.id}`, { fields: 'id,permalink,timestamp', access_token: token });
   }
-  let storyMedia = null;
-  let storyDetails = null;
-  if (!feedOnly && !reelOnly) {
-    storyMedia = await publishMediaContainer(userId, story.id, token);
-    storyDetails = await graphGet(`/${storyMedia.id}`, { fields: 'id,timestamp', access_token: token });
-  }
   let firstComment = null;
   let firstCommentError = null;
-  if (media?.id && String(pack.firstComment || '').trim()) {
+  const editorialComment = String(pack.firstComment || '').trim();
+  const firstCommentMessage = account.account === 'cliente-x'
+    ? ['Confira todos os nossos serviços em mjm-digital.vercel.app', editorialComment].filter(Boolean).join('\n\n')
+    : editorialComment;
+  if (media?.id && firstCommentMessage) {
     try {
       firstComment = await graphPost(`/${media.id}/comments`, {
-        message: String(pack.firstComment).trim(),
+        message: firstCommentMessage,
         access_token: token
       });
     } catch (error) {
       firstCommentError = error instanceof Error ? error.message : String(error);
       console.error(`Primeiro comentário não publicado: ${firstCommentError}`);
     }
+  }
+  let storyMedia = null;
+  let storyDetails = null;
+  if (!feedOnly && !reelOnly) {
+    storyMedia = await publishMediaContainer(userId, story.id, token);
+    storyDetails = await graphGet(`/${storyMedia.id}`, { fields: 'id,timestamp', access_token: token });
   }
   const result = {
     ...baseResult,
