@@ -2230,9 +2230,12 @@ const businessDirectChoices = {
   '4': 'atendente'
 };
 
+const businessDirectMenuCommand = /^(menu|opcoes|voltar ao menu)$/;
+const businessManualPauseMs = 15 * 60 * 1000;
+
 export function businessDirectReply(value, stage = '') {
   const choice = normalizeDirectMatchText(value);
-  if (/^(menu|opcoes|voltar ao menu)$/.test(choice)) return businessDirectMenu;
+  if (businessDirectMenuCommand.test(choice)) return businessDirectMenu;
   if (stage === 'handoff') return null;
   if (!stage && /^(oi|ola|opa|bom dia|boa tarde|boa noite)( tudo bem)?$/.test(choice)) return businessDirectMenu;
   const option = stage === 'services' && !/^\s*[-+]/.test(value)
@@ -2404,14 +2407,19 @@ export async function handleInstagramWebhook(body, raw, signature, req) {
         const inbound = businessDirectEvent(event, String(entry.id));
         if (!inbound || group.deliveries.some(item => item.inboundMessageId === inbound.id)) continue;
         const conversationKey = businessConversationKey(accountId, inbound.sender);
-        const manuallyPaused = group.deliveries.some(item => item.conversationKey === conversationKey &&
-          item.status === 'manual' && Date.now() - item.inboundAt < 24 * 60 * 60 * 1000);
-        if (manuallyPaused) continue;
+        const lastManualAt = group.deliveries.reduce((latest, item) =>
+          item.conversationKey === conversationKey && item.status === 'manual' && item.inboundAt <= inbound.timestamp
+            ? Math.max(latest, item.inboundAt)
+            : latest, 0);
         const previous = group.deliveries.filter(item => item.conversationKey === conversationKey &&
           item.status === 'sent' && item.inboundAt <= inbound.timestamp &&
           inbound.timestamp - item.inboundAt < 24 * 60 * 60 * 1000)
           .reduce((latest, item) => !latest || item.inboundAt >= latest.inboundAt ? item : latest, null);
-        const stage = previous?.conversationStage;
+        const resumedAfterManualReply = previous && previous.inboundAt > lastManualAt;
+        const manualReplyIsLatest = lastManualAt > 0 && !resumedAfterManualReply;
+        if (manualReplyIsLatest && inbound.timestamp - lastManualAt < businessManualPauseMs &&
+            !businessDirectMenuCommand.test(normalizeDirectMatchText(inbound.text))) continue;
+        const stage = manualReplyIsLatest ? undefined : previous?.conversationStage;
         const replyPlan = businessDirectReply(inbound.text, stage) || (inboxSettings.claude ? await businessClaudeReply(inbound.text, stage) : null);
         const selectedReply = replyPlan || businessDirectFallback(inbound.text, stage);
         if (!selectedReply) continue;
