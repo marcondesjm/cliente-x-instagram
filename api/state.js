@@ -2239,7 +2239,7 @@ export function businessDirectReply(value, stage = '') {
   if (stage === 'handoff') return null;
   if (!stage && /^(oi|ola|opa|bom dia|boa tarde|boa noite)( tudo bem)?$/.test(choice)) return businessDirectMenu;
   const option = stage === 'services' && !/^\s*[-+]/.test(value)
-    ? choice.match(/^(?:opcao )?([1-4])$/)?.[1]
+    ? choice.match(/^(?:opcao )?0?([1-4])\b/)?.[1]
     : null;
   if (stage === 'services' && !option && /^(?:opcao )?\d/.test(choice)) return businessDirectRetryMenu;
   const text = option ? normalizeDirectMatchText(businessDirectChoices[option]) : choice;
