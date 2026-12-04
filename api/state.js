@@ -2383,12 +2383,15 @@ export async function handleInstagramWebhook(body, raw, signature, req) {
         if (!echo || group.deliveries.some(item => item.messageId === echo.id || item.inboundMessageId === echo.id)) continue;
         const conversationKey = businessConversationKey(accountId, echo.recipient);
         const fingerprint = directReplyFingerprint(echo.text);
-        // Meta can deliver an echo before the send result has been persisted.
-        const pendingAutomation = fingerprint && group.deliveries.some(item =>
-          item.status === 'pending' && item.replyFingerprint === fingerprint &&
+        // The echo id uses another format than the send API message_id, so
+        // match the bot's own sends by reply fingerprint too (pending or
+        // already sent) — otherwise the echo is recorded as a manual reply
+        // and the bot pauses for 15 minutes after its own message.
+        const ownEcho = fingerprint && group.deliveries.some(item =>
+          (item.status === 'pending' || item.status === 'sent') && item.replyFingerprint === fingerprint &&
           (!item.conversationKey || item.conversationKey === conversationKey) &&
-          Math.abs(echo.timestamp - Date.parse(item.receivedAt)) < 60_000);
-        if (pendingAutomation) continue;
+          Math.abs(echo.timestamp - Date.parse(item.completedAt || item.receivedAt)) < 60_000);
+        if (ownEcho) continue;
 
         group.deliveries.push({
           inboundMessageId: echo.id,
