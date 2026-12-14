@@ -37151,23 +37151,79 @@
                 "follows": "(#100) The Media Insights API does not support the follows metric for this media product type.",
                 "profile_visits": "(#100) The Media Insights API does not support the profile_visits metric for this media product type."
               }
+            },
+            {
+              "windowHours": 72,
+              "collectedAt": "2026-12-14T01:20:57.420Z",
+              "ageHours": 72.87,
+              "metrics": {
+                "reach": 6,
+                "saved": 0,
+                "shares": 0,
+                "totalInteractions": 2,
+                "views": 6,
+                "watchTime": 24257,
+                "durationSeconds": 44.15,
+                "averageWatchTime": 4851,
+                "skipRate": 60,
+                "reposts": 0,
+                "follows": null,
+                "profileVisits": null,
+                "likes": 0,
+                "comments": 2
+              },
+              "performance": {
+                "modelVersion": "nerion-adaptive-v1.4.0",
+                "score": 9.22,
+                "rates": {
+                  "share": 0,
+                  "save": 0,
+                  "comment": 0.33333,
+                  "like": 0,
+                  "interaction": 0.33333,
+                  "follow": 0,
+                  "repost": 0,
+                  "profileVisit": 0,
+                  "skip": 0.6,
+                  "retention": 0.10988,
+                  "viewsPerReach": 1
+                },
+                "objectiveScores": {
+                  "discovery": 15.12,
+                  "utility": 0,
+                  "conversation": 100,
+                  "conversion": 100,
+                  "retention": 18.24
+                },
+                "distribution": {
+                  "views": 6,
+                  "reach": 6,
+                  "confidence": 0.24,
+                  "low": true,
+                  "band": "critical"
+                }
+              },
+              "unavailableMetrics": {
+                "follows": "(#100) The Media Insights API does not support the follows metric for this media product type.",
+                "profile_visits": "(#100) The Media Insights API does not support the profile_visits metric for this media product type."
+              }
             }
           ],
           "claudeExperiment": null,
           "mediaType": "VIDEO",
           "mediaProductType": "REELS",
           "viewGrowth": {
-            "from": "2026-12-13T14:26:40.610Z",
-            "to": "2026-12-13T23:49:37.677Z",
+            "from": "2026-12-13T23:49:37.677Z",
+            "to": "2026-12-14T01:20:57.420Z",
             "previousViews": 6,
             "currentViews": 6,
             "delta": 0,
             "percent": 0
           },
           "latestObservation": {
-            "windowHours": null,
-            "collectedAt": "2026-12-13T23:49:37.677Z",
-            "ageHours": 71.34,
+            "windowHours": 72,
+            "collectedAt": "2026-12-14T01:20:57.420Z",
+            "ageHours": 72.87,
             "metrics": {
               "reach": 6,
               "saved": 0,
@@ -39852,6 +39908,51 @@
               "profile_visits": "(#100) The Media Insights API does not support the profile_visits metric for this media product type."
             }
           }
+        },
+        {
+          "mediaId": "17914669629581335",
+          "permalink": "https://www.instagram.com/p/Dg6GN5DCVmG/",
+          "publishedAt": "2026-12-13T23:50:02.277Z",
+          "editorialSeries": null,
+          "education": null,
+          "source": "Olhar Digital",
+          "theme": "ensino prático de IA para atendimento, vendas e operação de negócios",
+          "coverTitle": "Microsoft alerta: haverá grande ataque de IA em 60 dias",
+          "topics": [
+            "vendas"
+          ],
+          "audience": "vendas",
+          "hook": "dado",
+          "selectionMode": "exploit",
+          "learningContext": {
+            "format": "FEED",
+            "daypart": "midday",
+            "objective": "utility",
+            "primarySignal": "salvamentos",
+            "growthMode": true,
+            "selectionMode": "exploit",
+            "experimentAxis": "performance",
+            "contextKey": "FEED|midday|utility",
+            "decisionReasons": [
+              "imagem-editorial",
+              "titulo-legivel",
+              "dado-concreto",
+              "relevancia-empresarial",
+              "aderencia-ao-perfil",
+              "densidade-factual",
+              "contexto-aprofundado",
+              "situacao-empresarial-reconhecivel",
+              "fadiga-editorial-recente",
+              "pauta-recente"
+            ],
+            "fatiguePenalty": 9,
+            "modelVersion": "nerion-adaptive-v1.4.0"
+          },
+          "objective": "utility",
+          "daypart": "evening",
+          "durationSeconds": null,
+          "observations": [],
+          "claudeExperiment": null
         }
       ],
       "models": {
@@ -39862,7 +39963,7 @@
               "samples": 4,
               "totalReach": 356,
               "eligible": true,
-              "averageScore": 17.31836205863899,
+              "averageScore": 17.318362058638993,
               "learnedScore": 33.6591810293195,
               "confidence": 0.5
             },
@@ -39878,7 +39979,7 @@
               "samples": 2,
               "totalReach": 89,
               "eligible": false,
-              "averageScore": 11.388378558739324,
+              "averageScore": 11.388378558739321,
               "learnedScore": 50,
               "confidence": 0
             }
@@ -39905,21 +40006,21 @@
               "score": 41.23,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18100782704394729": {
               "score": 75,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17913336933579740": {
               "score": 41.23,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18045109007828056": {
@@ -39930,31 +40031,31 @@
               "maturityWeight": 1
             },
             "18135298159778964": {
-              "score": 59.7,
+              "score": 60.66,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18121941709993314": {
               "score": 41.23,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18108999091986062": {
-              "score": 65.92,
+              "score": 66.88,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18135409900794424": {
-              "score": 57.15,
+              "score": 58.11,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17994608054864701": {
@@ -39967,8 +40068,8 @@
             "17957136954296787": {
               "score": 75,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18058283789811150": {
@@ -39981,8 +40082,8 @@
             "18653101966023013": {
               "score": 75,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17954970261345177": {
@@ -39993,17 +40094,17 @@
               "maturityWeight": 1
             },
             "18114092354349898": {
-              "score": 57.15,
+              "score": 58.11,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17913126546570328": {
               "score": 41.23,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17914239969579661": {
@@ -40016,8 +40117,8 @@
             "17996626574855759": {
               "score": 75,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18121509352786561": {
@@ -40030,8 +40131,8 @@
             "18110937074255910": {
               "score": 75,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18193429363410754": {
@@ -40044,8 +40145,8 @@
             "18224332435345182": {
               "score": 75,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18442830040198284": {
@@ -40056,10 +40157,10 @@
               "maturityWeight": 1
             },
             "18434802808149121": {
-              "score": 52.65,
+              "score": 53.62,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18035059703681695": {
@@ -40070,10 +40171,10 @@
               "maturityWeight": 1
             },
             "18134226685829700": {
-              "score": 54.26,
+              "score": 55.22,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18137305564741026": {
@@ -40084,10 +40185,10 @@
               "maturityWeight": 1
             },
             "18100836743555723": {
-              "score": 54.26,
+              "score": 55.22,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18162569230501932": {
@@ -40098,10 +40199,10 @@
               "maturityWeight": 1
             },
             "18120705149601921": {
-              "score": 59.7,
+              "score": 60.66,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18455167360125441": {
@@ -40115,14 +40216,14 @@
               "score": 26.23,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18078038153586840": {
-              "score": 57.15,
+              "score": 58.11,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18125524630965778": {
@@ -40136,14 +40237,14 @@
               "score": 46.05,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18123632786074203": {
               "score": 46.05,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17919227559555169": {
@@ -40157,7 +40258,7 @@
               "score": 41.23,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18172240660415913": {
@@ -40171,7 +40272,7 @@
               "score": 31.05,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17918430213355479": {
@@ -40182,17 +40283,17 @@
               "maturityWeight": 1
             },
             "18362635129171363": {
-              "score": 58.46,
+              "score": 59.42,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18101201492128019": {
-              "score": 57.15,
+              "score": 58.11,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17918135652507414": {
@@ -40206,7 +40307,7 @@
               "score": 31.05,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17889269052502878": {
@@ -40217,10 +40318,10 @@
               "maturityWeight": 1
             },
             "18097287446323844": {
-              "score": 58.46,
+              "score": 59.42,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18131426011898292": {
@@ -40234,14 +40335,14 @@
               "score": 48.12,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18107915276630059": {
-              "score": 65.92,
+              "score": 66.88,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18122789704978358": {
@@ -40252,10 +40353,10 @@
               "maturityWeight": 1
             },
             "18122119315970659": {
-              "score": 58.46,
+              "score": 59.42,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18225884377344112": {
@@ -40266,10 +40367,10 @@
               "maturityWeight": 1
             },
             "18049574309834013": {
-              "score": 50.92,
+              "score": 51.88,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18104361419071656": {
@@ -40283,7 +40384,7 @@
               "score": 35,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17936097522429483": {
@@ -40297,7 +40398,7 @@
               "score": 48.12,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17975500890174703": {
@@ -40310,15 +40411,15 @@
             "18121557485323099": {
               "score": 75,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18112085444363805": {
-              "score": 57.15,
+              "score": 58.11,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18126851695726314": {
@@ -40329,10 +40430,10 @@
               "maturityWeight": 1
             },
             "18143339494712228": {
-              "score": 55.75,
+              "score": 56.71,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17969528958233215": {
@@ -40346,7 +40447,7 @@
               "score": 35,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18356140810282778": {
@@ -40360,14 +40461,14 @@
               "score": 48.12,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18131621104881031": {
               "score": 46.05,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18441607669150382": {
@@ -40378,10 +40479,10 @@
               "maturityWeight": 1
             },
             "18189777574422125": {
-              "score": 64.04,
+              "score": 65,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18579340045072739": {
@@ -40395,7 +40496,7 @@
               "score": 38.34,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18098946524153222": {
@@ -40409,14 +40510,14 @@
               "score": 31.05,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18031720772923674": {
-              "score": 54.26,
+              "score": 55.22,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17917507041284300": {
@@ -40427,10 +40528,10 @@
               "maturityWeight": 1
             },
             "18050683331838629": {
-              "score": 52.65,
+              "score": 53.62,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18113205539239911": {
@@ -40444,7 +40545,7 @@
               "score": 31.05,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18025358165943232": {
@@ -40455,10 +40556,10 @@
               "maturityWeight": 1
             },
             "18133969495865362": {
-              "score": 52.65,
+              "score": 53.62,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17874472125625664": {
@@ -40469,10 +40570,10 @@
               "maturityWeight": 1
             },
             "17992853232120576": {
-              "score": 54.26,
+              "score": 55.22,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18114140438353435": {
@@ -40486,7 +40587,7 @@
               "score": 48.12,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17927007489220961": {
@@ -40497,10 +40598,10 @@
               "maturityWeight": 1
             },
             "18061736603569901": {
-              "score": 52.65,
+              "score": 53.62,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17868036327692304": {
@@ -40511,10 +40612,10 @@
               "maturityWeight": 1
             },
             "18119751560594061": {
-              "score": 72.81,
+              "score": 73.77,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18090437303323386": {
@@ -40528,14 +40629,14 @@
               "score": 38.34,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18102877406552605": {
-              "score": 63.03,
+              "score": 63.99,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18151708990575681": {
@@ -40548,8 +40649,8 @@
             "17890645347691398": {
               "score": 75,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18211980871374976": {
@@ -40563,7 +40664,7 @@
               "score": 31.05,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18116654776890717": {
@@ -40574,10 +40675,10 @@
               "maturityWeight": 1
             },
             "18122257427276620": {
-              "score": 61.98,
+              "score": 62.94,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18474499255189183": {
@@ -40588,10 +40689,10 @@
               "maturityWeight": 1
             },
             "17998806000114723": {
-              "score": 52.65,
+              "score": 53.62,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17958852210037957": {
@@ -40605,7 +40706,7 @@
               "score": 43.77,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18112801796260778": {
@@ -40619,7 +40720,7 @@
               "score": 48.12,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18152872801566144": {
@@ -40633,14 +40734,14 @@
               "score": 31.05,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18105027221436202": {
               "score": 46.05,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17923673028578412": {
@@ -40651,10 +40752,10 @@
               "maturityWeight": 1
             },
             "17995507337860462": {
-              "score": 59.7,
+              "score": 60.66,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18121903807814761": {
@@ -40668,7 +40769,7 @@
               "score": 31.05,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17877165615695623": {
@@ -40682,7 +40783,7 @@
               "score": 35,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18150919177580324": {
@@ -40696,14 +40797,14 @@
               "score": 41.23,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17960863911329473": {
-              "score": 50.92,
+              "score": 51.88,
               "windowHours": 72,
-              "medianViews": 10.5,
-              "peers": 72,
+              "medianViews": 10,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18112084826204956": {
@@ -40717,7 +40818,7 @@
               "score": 48.12,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18041223407893152": {
@@ -40731,7 +40832,7 @@
               "score": 38.34,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18083406392391042": {
@@ -40745,7 +40846,7 @@
               "score": 41.23,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18035019743857461": {
@@ -40759,14 +40860,14 @@
               "score": 48.12,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18121049759582211": {
               "score": 35,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "17882098473567816": {
@@ -40780,7 +40881,7 @@
               "score": 41.23,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18104922224421791": {
@@ -40794,7 +40895,7 @@
               "score": 41.23,
               "windowHours": 72,
               "medianViews": 11,
-              "peers": 72,
+              "peers": 73,
               "maturityWeight": 1
             },
             "18093285764271641": {
@@ -40805,9 +40906,9 @@
               "maturityWeight": 1
             },
             "17917797195282631": {
-              "score": 44.56,
-              "windowHours": 24,
-              "medianViews": 8,
+              "score": 38.34,
+              "windowHours": 72,
+              "medianViews": 11,
               "peers": 73,
               "maturityWeight": 1
             },
@@ -40876,10 +40977,10 @@
               "viewsConfidence": 0,
               "matureSamples": 27,
               "lowDistributionSamples": 0,
-              "recencyWeight": 18.208,
+              "recencyWeight": 18.17,
               "confidence": 1,
-              "averageScore": 57.28,
-              "learnedScore": 57.28
+              "averageScore": 57.52,
+              "learnedScore": 57.52
             },
             "startups": {
               "samples": 5,
@@ -40888,7 +40989,7 @@
               "viewsConfidence": 0,
               "matureSamples": 5,
               "lowDistributionSamples": 0,
-              "recencyWeight": 3.037,
+              "recencyWeight": 3.03,
               "confidence": 0.225,
               "averageScore": 50.37,
               "learnedScore": 50.08
@@ -40900,10 +41001,10 @@
               "viewsConfidence": 0,
               "matureSamples": 7,
               "lowDistributionSamples": 0,
-              "recencyWeight": 4.746,
+              "recencyWeight": 4.736,
               "confidence": 0.325,
-              "averageScore": 46.12,
-              "learnedScore": 48.74
+              "averageScore": 46.23,
+              "learnedScore": 48.78
             },
             "canaltech": {
               "samples": 17,
@@ -40912,10 +41013,10 @@
               "viewsConfidence": 0,
               "matureSamples": 17,
               "lowDistributionSamples": 0,
-              "recencyWeight": 11.048,
+              "recencyWeight": 11.025,
               "confidence": 1,
-              "averageScore": 46.31,
-              "learnedScore": 46.31
+              "averageScore": 46.62,
+              "learnedScore": 46.62
             },
             "forbes tech brasil": {
               "samples": 2,
@@ -40924,7 +41025,7 @@
               "viewsConfidence": 0,
               "matureSamples": 2,
               "lowDistributionSamples": 0,
-              "recencyWeight": 1.29,
+              "recencyWeight": 1.288,
               "confidence": 0.274,
               "averageScore": 62.87,
               "learnedScore": 53.53
@@ -40936,10 +41037,10 @@
               "viewsConfidence": 0,
               "matureSamples": 6,
               "lowDistributionSamples": 0,
-              "recencyWeight": 4.167,
+              "recencyWeight": 4.158,
               "confidence": 0.225,
-              "averageScore": 44.45,
-              "learnedScore": 48.75
+              "averageScore": 44.62,
+              "learnedScore": 48.79
             },
             "convergência digital": {
               "samples": 18,
@@ -40948,10 +41049,10 @@
               "viewsConfidence": 0,
               "matureSamples": 18,
               "lowDistributionSamples": 0,
-              "recencyWeight": 11.096,
+              "recencyWeight": 11.072,
               "confidence": 0.795,
-              "averageScore": 48.33,
-              "learnedScore": 48.67
+              "averageScore": 48.63,
+              "learnedScore": 48.91
             },
             "teletime": {
               "samples": 4,
@@ -40960,7 +41061,7 @@
               "viewsConfidence": 0,
               "matureSamples": 4,
               "lowDistributionSamples": 0,
-              "recencyWeight": 2.778,
+              "recencyWeight": 2.772,
               "confidence": 0.084,
               "averageScore": 40.67,
               "learnedScore": 49.22
@@ -40972,10 +41073,10 @@
               "viewsConfidence": 0,
               "matureSamples": 3,
               "lowDistributionSamples": 0,
-              "recencyWeight": 1.63,
+              "recencyWeight": 1.626,
               "confidence": 0.393,
-              "averageScore": 58.48,
-              "learnedScore": 53.33
+              "averageScore": 59.16,
+              "learnedScore": 53.6
             },
             "ti inside": {
               "samples": 12,
@@ -40984,10 +41085,10 @@
               "viewsConfidence": 0,
               "matureSamples": 12,
               "lowDistributionSamples": 0,
-              "recencyWeight": 8.555,
+              "recencyWeight": 8.537,
               "confidence": 0.605,
-              "averageScore": 49.08,
-              "learnedScore": 49.44
+              "averageScore": 48.58,
+              "learnedScore": 49.14
             },
             "observador tecnologia": {
               "samples": 4,
@@ -40996,10 +41097,10 @@
               "viewsConfidence": 0,
               "matureSamples": 4,
               "lowDistributionSamples": 0,
-              "recencyWeight": 2.464,
+              "recencyWeight": 2.459,
               "confidence": 0.156,
-              "averageScore": 48.72,
-              "learnedScore": 49.8
+              "averageScore": 48.94,
+              "learnedScore": 49.83
             },
             "eco portugal": {
               "samples": 8,
@@ -41008,7 +41109,7 @@
               "viewsConfidence": 0,
               "matureSamples": 8,
               "lowDistributionSamples": 0,
-              "recencyWeight": 6.409,
+              "recencyWeight": 6.396,
               "confidence": 0.4,
               "averageScore": 51.13,
               "learnedScore": 50.45
@@ -41020,10 +41121,10 @@
               "viewsConfidence": 0,
               "matureSamples": 20,
               "lowDistributionSamples": 0,
-              "recencyWeight": 15.934,
+              "recencyWeight": 15.901,
               "confidence": 1,
-              "averageScore": 51.02,
-              "learnedScore": 51.02
+              "averageScore": 51.15,
+              "learnedScore": 51.15
             },
             "canal executivo": {
               "samples": 2,
@@ -41032,7 +41133,7 @@
               "viewsConfidence": 0,
               "matureSamples": 2,
               "lowDistributionSamples": 0,
-              "recencyWeight": 1.708,
+              "recencyWeight": 1.705,
               "confidence": 0.02,
               "averageScore": 34.56,
               "learnedScore": 49.69
@@ -41044,7 +41145,7 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.868,
+              "recencyWeight": 0.866,
               "confidence": 0.005,
               "averageScore": 41.23,
               "learnedScore": 49.96
@@ -41058,7 +41159,7 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.294,
+              "recencyWeight": 0.293,
               "confidence": 0.006,
               "averageScore": 38.95,
               "learnedScore": 49.93
@@ -41070,10 +41171,10 @@
               "viewsConfidence": 0,
               "matureSamples": 136,
               "lowDistributionSamples": 0,
-              "recencyWeight": 93.938,
+              "recencyWeight": 93.742,
               "confidence": 1,
-              "averageScore": 50.17,
-              "learnedScore": 50.17
+              "averageScore": 50.3,
+              "learnedScore": 50.3
             },
             "empresa": {
               "samples": 5,
@@ -41082,10 +41183,10 @@
               "viewsConfidence": 0,
               "matureSamples": 5,
               "lowDistributionSamples": 0,
-              "recencyWeight": 3.332,
+              "recencyWeight": 3.325,
               "confidence": 0.735,
-              "averageScore": 51.73,
-              "learnedScore": 51.27
+              "averageScore": 50.04,
+              "learnedScore": 50.03
             },
             "segurança": {
               "samples": 9,
@@ -41094,10 +41195,10 @@
               "viewsConfidence": 0,
               "matureSamples": 9,
               "lowDistributionSamples": 0,
-              "recencyWeight": 6.285,
+              "recencyWeight": 6.272,
               "confidence": 0.38,
-              "averageScore": 46.91,
-              "learnedScore": 48.83
+              "averageScore": 47.03,
+              "learnedScore": 48.87
             },
             "dados": {
               "samples": 3,
@@ -41106,10 +41207,10 @@
               "viewsConfidence": 0,
               "matureSamples": 3,
               "lowDistributionSamples": 0,
-              "recencyWeight": 2.255,
+              "recencyWeight": 2.251,
               "confidence": 0.066,
-              "averageScore": 38.67,
-              "learnedScore": 49.25
+              "averageScore": 38.89,
+              "learnedScore": 49.27
             },
             "agente": {
               "samples": 8,
@@ -41118,10 +41219,10 @@
               "viewsConfidence": 0,
               "matureSamples": 8,
               "lowDistributionSamples": 0,
-              "recencyWeight": 6.055,
+              "recencyWeight": 6.043,
               "confidence": 0.295,
-              "averageScore": 46.24,
-              "learnedScore": 48.89
+              "averageScore": 45.42,
+              "learnedScore": 48.65
             },
             "mercado": {
               "samples": 1,
@@ -41130,7 +41231,7 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.834,
+              "recencyWeight": 0.832,
               "confidence": 0.009,
               "averageScore": 41.65,
               "learnedScore": 49.92
@@ -41142,7 +41243,7 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.841,
+              "recencyWeight": 0.839,
               "confidence": 0.003,
               "averageScore": 31.05,
               "learnedScore": 49.94
@@ -41154,7 +41255,7 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.895,
+              "recencyWeight": 0.893,
               "confidence": 0.007,
               "averageScore": 34.12,
               "learnedScore": 49.89
@@ -41166,10 +41267,10 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.907,
+              "recencyWeight": 0.905,
               "confidence": 0.006,
-              "averageScore": 44.56,
-              "learnedScore": 49.97
+              "averageScore": 38.34,
+              "learnedScore": 49.93
             },
             "modelo": {
               "samples": 1,
@@ -41178,7 +41279,7 @@
               "viewsConfidence": 0,
               "matureSamples": 0,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.993,
+              "recencyWeight": 0.991,
               "confidence": 0.007,
               "averageScore": 55.94,
               "learnedScore": 50.04
@@ -41192,10 +41293,10 @@
               "viewsConfidence": 0,
               "matureSamples": 78,
               "lowDistributionSamples": 0,
-              "recencyWeight": 50.373,
+              "recencyWeight": 50.268,
               "confidence": 1,
-              "averageScore": 49.32,
-              "learnedScore": 49.32
+              "averageScore": 49.54,
+              "learnedScore": 49.54
             },
             "dado": {
               "samples": 36,
@@ -41204,10 +41305,10 @@
               "viewsConfidence": 0,
               "matureSamples": 35,
               "lowDistributionSamples": 0,
-              "recencyWeight": 25.944,
+              "recencyWeight": 25.89,
               "confidence": 1,
-              "averageScore": 50.35,
-              "learnedScore": 50.35
+              "averageScore": 50.45,
+              "learnedScore": 50.45
             },
             "pergunta": {
               "samples": 19,
@@ -41216,10 +41317,10 @@
               "viewsConfidence": 0,
               "matureSamples": 18,
               "lowDistributionSamples": 0,
-              "recencyWeight": 13.445,
+              "recencyWeight": 13.417,
               "confidence": 1,
-              "averageScore": 54.93,
-              "learnedScore": 54.93
+              "averageScore": 55.15,
+              "learnedScore": 55.15
             },
             "alerta": {
               "samples": 6,
@@ -41228,10 +41329,10 @@
               "viewsConfidence": 0,
               "matureSamples": 6,
               "lowDistributionSamples": 0,
-              "recencyWeight": 4.04,
+              "recencyWeight": 4.032,
               "confidence": 0.215,
-              "averageScore": 42.98,
-              "learnedScore": 48.49
+              "averageScore": 41.83,
+              "learnedScore": 48.24
             },
             "novidade": {
               "samples": 1,
@@ -41240,7 +41341,7 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.715,
+              "recencyWeight": 0.714,
               "confidence": 0.012,
               "averageScore": 53.62,
               "learnedScore": 50.04
@@ -41255,7 +41356,7 @@
             "viewsConfidence": 0,
             "matureSamples": 27,
             "lowDistributionSamples": 11,
-            "recencyWeight": 18.208,
+            "recencyWeight": 18.17,
             "confidence": 1,
             "averageScore": 23.69,
             "learnedScore": 23.69
@@ -41267,7 +41368,7 @@
             "viewsConfidence": 0,
             "matureSamples": 5,
             "lowDistributionSamples": 4,
-            "recencyWeight": 3.037,
+            "recencyWeight": 3.03,
             "confidence": 0.6,
             "averageScore": 24.17,
             "learnedScore": 34.5
@@ -41279,7 +41380,7 @@
             "viewsConfidence": 0,
             "matureSamples": 7,
             "lowDistributionSamples": 5,
-            "recencyWeight": 5.739,
+            "recencyWeight": 5.727,
             "confidence": 0.6,
             "averageScore": 25.53,
             "learnedScore": 35.32
@@ -41291,7 +41392,7 @@
             "viewsConfidence": 0,
             "matureSamples": 17,
             "lowDistributionSamples": 15,
-            "recencyWeight": 11.048,
+            "recencyWeight": 11.025,
             "confidence": 1,
             "averageScore": 16.79,
             "learnedScore": 16.79
@@ -41303,7 +41404,7 @@
             "viewsConfidence": 0,
             "matureSamples": 2,
             "lowDistributionSamples": 0,
-            "recencyWeight": 1.29,
+            "recencyWeight": 1.288,
             "confidence": 0.274,
             "averageScore": 30.01,
             "learnedScore": 44.52
@@ -41315,7 +41416,7 @@
             "viewsConfidence": 0,
             "matureSamples": 7,
             "lowDistributionSamples": 7,
-            "recencyWeight": 5.093,
+            "recencyWeight": 5.083,
             "confidence": 0.6,
             "averageScore": 16.01,
             "learnedScore": 29.61
@@ -41327,7 +41428,7 @@
             "viewsConfidence": 0,
             "matureSamples": 18,
             "lowDistributionSamples": 13,
-            "recencyWeight": 11.096,
+            "recencyWeight": 11.072,
             "confidence": 0.795,
             "averageScore": 17.78,
             "learnedScore": 24.38
@@ -41339,7 +41440,7 @@
             "viewsConfidence": 0,
             "matureSamples": 4,
             "lowDistributionSamples": 4,
-            "recencyWeight": 2.778,
+            "recencyWeight": 2.772,
             "confidence": 0.6,
             "averageScore": 10.86,
             "learnedScore": 26.52
@@ -41351,7 +41452,7 @@
             "viewsConfidence": 0,
             "matureSamples": 3,
             "lowDistributionSamples": 2,
-            "recencyWeight": 2.345,
+            "recencyWeight": 2.34,
             "confidence": 0.532,
             "averageScore": 11.61,
             "learnedScore": 29.57
@@ -41363,7 +41464,7 @@
             "viewsConfidence": 0,
             "matureSamples": 12,
             "lowDistributionSamples": 9,
-            "recencyWeight": 8.555,
+            "recencyWeight": 8.537,
             "confidence": 0.605,
             "averageScore": 16.14,
             "learnedScore": 29.52
@@ -41375,7 +41476,7 @@
             "viewsConfidence": 0,
             "matureSamples": 4,
             "lowDistributionSamples": 2,
-            "recencyWeight": 2.464,
+            "recencyWeight": 2.459,
             "confidence": 0.4,
             "averageScore": 20.74,
             "learnedScore": 38.3
@@ -41387,7 +41488,7 @@
             "viewsConfidence": 0,
             "matureSamples": 8,
             "lowDistributionSamples": 4,
-            "recencyWeight": 7.396,
+            "recencyWeight": 7.38,
             "confidence": 0.6,
             "averageScore": 22.57,
             "learnedScore": 33.54
@@ -41399,7 +41500,7 @@
             "viewsConfidence": 0,
             "matureSamples": 21,
             "lowDistributionSamples": 11,
-            "recencyWeight": 17.878,
+            "recencyWeight": 17.84,
             "confidence": 1,
             "averageScore": 19.99,
             "learnedScore": 19.99
@@ -41411,7 +41512,7 @@
             "viewsConfidence": 0,
             "matureSamples": 2,
             "lowDistributionSamples": 2,
-            "recencyWeight": 1.708,
+            "recencyWeight": 1.705,
             "confidence": 0.4,
             "averageScore": 11.2,
             "learnedScore": 34.48
@@ -41423,7 +41524,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 1,
-            "recencyWeight": 0.868,
+            "recencyWeight": 0.866,
             "confidence": 0.005,
             "averageScore": 7.43,
             "learnedScore": 49.79
@@ -41437,7 +41538,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 1,
-            "recencyWeight": 0.294,
+            "recencyWeight": 0.293,
             "confidence": 0.006,
             "averageScore": 8.14,
             "learnedScore": 49.75
@@ -41449,7 +41550,7 @@
             "viewsConfidence": 0,
             "matureSamples": 138,
             "lowDistributionSamples": 90,
-            "recencyWeight": 99.503,
+            "recencyWeight": 99.295,
             "confidence": 1,
             "averageScore": 19.61,
             "learnedScore": 19.61
@@ -41461,7 +41562,7 @@
             "viewsConfidence": 0,
             "matureSamples": 5,
             "lowDistributionSamples": 3,
-            "recencyWeight": 3.332,
+            "recencyWeight": 3.325,
             "confidence": 0.735,
             "averageScore": 14.74,
             "learnedScore": 24.08
@@ -41473,7 +41574,7 @@
             "viewsConfidence": 0,
             "matureSamples": 9,
             "lowDistributionSamples": 6,
-            "recencyWeight": 6.285,
+            "recencyWeight": 6.272,
             "confidence": 0.6,
             "averageScore": 16.49,
             "learnedScore": 29.9
@@ -41485,7 +41586,7 @@
             "viewsConfidence": 0,
             "matureSamples": 3,
             "lowDistributionSamples": 3,
-            "recencyWeight": 2.255,
+            "recencyWeight": 2.251,
             "confidence": 0.6,
             "averageScore": 11.44,
             "learnedScore": 26.86
@@ -41497,7 +41598,7 @@
             "viewsConfidence": 0,
             "matureSamples": 8,
             "lowDistributionSamples": 6,
-            "recencyWeight": 6.055,
+            "recencyWeight": 6.043,
             "confidence": 0.6,
             "averageScore": 19.02,
             "learnedScore": 31.41
@@ -41509,7 +41610,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 1,
-            "recencyWeight": 0.834,
+            "recencyWeight": 0.832,
             "confidence": 0.009,
             "averageScore": 18.81,
             "learnedScore": 49.72
@@ -41521,7 +41622,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 1,
-            "recencyWeight": 0.841,
+            "recencyWeight": 0.839,
             "confidence": 0.003,
             "averageScore": 5.52,
             "learnedScore": 49.87
@@ -41533,7 +41634,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 1,
-            "recencyWeight": 0.895,
+            "recencyWeight": 0.893,
             "confidence": 0.007,
             "averageScore": 15.37,
             "learnedScore": 49.76
@@ -41545,7 +41646,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 1,
-            "recencyWeight": 0.907,
+            "recencyWeight": 0.905,
             "confidence": 0.006,
             "averageScore": 9.22,
             "learnedScore": 49.76
@@ -41557,7 +41658,7 @@
             "viewsConfidence": 0,
             "matureSamples": 0,
             "lowDistributionSamples": 0,
-            "recencyWeight": 0.993,
+            "recencyWeight": 0.991,
             "confidence": 0.007,
             "averageScore": 10.44,
             "learnedScore": 49.72
@@ -41571,7 +41672,7 @@
             "viewsConfidence": 0,
             "matureSamples": 61,
             "lowDistributionSamples": 25,
-            "recencyWeight": 43.047,
+            "recencyWeight": 42.957,
             "confidence": 1,
             "averageScore": 28.26,
             "learnedScore": 28.26
@@ -41583,7 +41684,7 @@
             "viewsConfidence": 0,
             "matureSamples": 79,
             "lowDistributionSamples": 66,
-            "recencyWeight": 57.036,
+            "recencyWeight": 56.917,
             "confidence": 1,
             "averageScore": 13,
             "learnedScore": 13
@@ -41609,7 +41710,7 @@
             "viewsConfidence": 0,
             "matureSamples": 139,
             "lowDistributionSamples": 91,
-            "recencyWeight": 99.797,
+            "recencyWeight": 99.588,
             "confidence": 1,
             "averageScore": 19.57,
             "learnedScore": 19.57
@@ -41623,7 +41724,7 @@
             "viewsConfidence": 0,
             "matureSamples": 79,
             "lowDistributionSamples": 53,
-            "recencyWeight": 54.265,
+            "recencyWeight": 54.152,
             "confidence": 1,
             "averageScore": 18.68,
             "learnedScore": 18.68
@@ -41635,7 +41736,7 @@
             "viewsConfidence": 0,
             "matureSamples": 36,
             "lowDistributionSamples": 21,
-            "recencyWeight": 26.901,
+            "recencyWeight": 26.845,
             "confidence": 1,
             "averageScore": 20.53,
             "learnedScore": 20.53
@@ -41647,7 +41748,7 @@
             "viewsConfidence": 0,
             "matureSamples": 18,
             "lowDistributionSamples": 11,
-            "recencyWeight": 14.161,
+            "recencyWeight": 14.131,
             "confidence": 1,
             "averageScore": 22.82,
             "learnedScore": 22.82
@@ -41659,7 +41760,7 @@
             "viewsConfidence": 0,
             "matureSamples": 6,
             "lowDistributionSamples": 6,
-            "recencyWeight": 4.04,
+            "recencyWeight": 4.032,
             "confidence": 0.6,
             "averageScore": 11.03,
             "learnedScore": 26.62
@@ -41671,7 +41772,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 0,
-            "recencyWeight": 0.715,
+            "recencyWeight": 0.714,
             "confidence": 0.012,
             "averageScore": 34.33,
             "learnedScore": 49.81
@@ -41685,7 +41786,7 @@
             "viewsConfidence": 0,
             "matureSamples": 17,
             "lowDistributionSamples": 7,
-            "recencyWeight": 10.93,
+            "recencyWeight": 10.908,
             "confidence": 1,
             "averageScore": 0,
             "learnedScore": 0
@@ -41697,7 +41798,7 @@
             "viewsConfidence": 0,
             "matureSamples": 8,
             "lowDistributionSamples": 4,
-            "recencyWeight": 4.874,
+            "recencyWeight": 4.864,
             "confidence": 0.6,
             "averageScore": 91.45,
             "learnedScore": 74.87
@@ -41709,7 +41810,7 @@
             "viewsConfidence": 0,
             "matureSamples": 18,
             "lowDistributionSamples": 14,
-            "recencyWeight": 11.461,
+            "recencyWeight": 11.437,
             "confidence": 1,
             "averageScore": 0,
             "learnedScore": 0
@@ -41721,7 +41822,7 @@
             "viewsConfidence": 0,
             "matureSamples": 5,
             "lowDistributionSamples": 3,
-            "recencyWeight": 3.642,
+            "recencyWeight": 3.634,
             "confidence": 0.6,
             "averageScore": 99.6,
             "learnedScore": 79.76
@@ -41733,7 +41834,7 @@
             "viewsConfidence": 0,
             "matureSamples": 14,
             "lowDistributionSamples": 12,
-            "recencyWeight": 8.75,
+            "recencyWeight": 8.731,
             "confidence": 1,
             "averageScore": 82.48,
             "learnedScore": 82.48
@@ -41745,7 +41846,7 @@
             "viewsConfidence": 0,
             "matureSamples": 10,
             "lowDistributionSamples": 2,
-            "recencyWeight": 7.716,
+            "recencyWeight": 7.7,
             "confidence": 0.835,
             "averageScore": 0,
             "learnedScore": 8.25
@@ -41757,7 +41858,7 @@
             "viewsConfidence": 0,
             "matureSamples": 15,
             "lowDistributionSamples": 15,
-            "recencyWeight": 10.614,
+            "recencyWeight": 10.592,
             "confidence": 0.6,
             "averageScore": 0,
             "learnedScore": 20
@@ -41769,7 +41870,7 @@
             "viewsConfidence": 0,
             "matureSamples": 7,
             "lowDistributionSamples": 5,
-            "recencyWeight": 5.232,
+            "recencyWeight": 5.221,
             "confidence": 1,
             "averageScore": 78.42,
             "learnedScore": 78.42
@@ -41781,7 +41882,7 @@
             "viewsConfidence": 0,
             "matureSamples": 7,
             "lowDistributionSamples": 3,
-            "recencyWeight": 4.919,
+            "recencyWeight": 4.909,
             "confidence": 0.6,
             "averageScore": 0,
             "learnedScore": 20
@@ -41793,7 +41894,7 @@
             "viewsConfidence": 0,
             "matureSamples": 11,
             "lowDistributionSamples": 9,
-            "recencyWeight": 9.015,
+            "recencyWeight": 8.996,
             "confidence": 0.72,
             "averageScore": 0,
             "learnedScore": 14
@@ -41805,7 +41906,7 @@
             "viewsConfidence": 0,
             "matureSamples": 4,
             "lowDistributionSamples": 3,
-            "recencyWeight": 3.693,
+            "recencyWeight": 3.685,
             "confidence": 0.6,
             "averageScore": 100,
             "learnedScore": 80
@@ -41817,7 +41918,7 @@
             "viewsConfidence": 0,
             "matureSamples": 9,
             "lowDistributionSamples": 8,
-            "recencyWeight": 7.496,
+            "recencyWeight": 7.48,
             "confidence": 0.6,
             "averageScore": 6.72,
             "learnedScore": 24.03
@@ -41829,7 +41930,7 @@
             "viewsConfidence": 0,
             "matureSamples": 6,
             "lowDistributionSamples": 3,
-            "recencyWeight": 4.38,
+            "recencyWeight": 4.371,
             "confidence": 0.6,
             "averageScore": 0,
             "learnedScore": 20
@@ -41841,7 +41942,7 @@
             "viewsConfidence": 0,
             "matureSamples": 4,
             "lowDistributionSamples": 0,
-            "recencyWeight": 2.893,
+            "recencyWeight": 2.887,
             "confidence": 0.228,
             "averageScore": 85.52,
             "learnedScore": 58.1
@@ -41853,7 +41954,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 1,
-            "recencyWeight": 0.643,
+            "recencyWeight": 0.641,
             "confidence": 0.009,
             "averageScore": 69.33,
             "learnedScore": 50.17
@@ -41865,14 +41966,14 @@
             "viewsConfidence": 0,
             "matureSamples": 4,
             "lowDistributionSamples": 2,
-            "recencyWeight": 3.826,
+            "recencyWeight": 3.818,
             "confidence": 0.4,
             "averageScore": 100,
             "learnedScore": 70
           }
         }
       },
-      "updatedAt": "2026-12-13T23:49:45.809Z",
+      "updatedAt": "2026-12-14T01:20:57.445Z",
       "weeklyGrowth": {
         "current": {
           "posts": 45,
@@ -41902,14 +42003,14 @@
       "readiness": {
         "modelVersion": "nerion-adaptive-v1.4.0",
         "productStage": "stable",
-        "updatedAt": "2026-12-13T23:49:45.809Z",
+        "updatedAt": "2026-12-14T01:20:57.445Z",
         "ageHours": 0,
         "freshness": "current",
         "effectiveSamples": 146,
         "effectiveReach": 2053,
-        "controlledSamples": 130,
+        "controlledSamples": 131,
         "selectionModes": {
-          "exploit": 99,
+          "exploit": 100,
           "explore": 18,
           "experiment": 13
         },
@@ -42613,13 +42714,13 @@
             "date": "2026-12-13",
             "firstCollectedAt": "2026-12-13T04:18:01.493Z",
             "firstFollowers": 2892,
-            "collectedAt": "2026-12-13T23:49:34.243Z",
-            "followers": 2895
+            "collectedAt": "2026-12-14T01:20:56.361Z",
+            "followers": 2896
           }
         ],
         "status": "available",
         "lastError": null,
-        "lastAttemptAt": "2026-12-13T23:49:34.243Z",
+        "lastAttemptAt": "2026-12-14T01:20:56.361Z",
         "profileVisits": {
           "date": "2026-12-12",
           "value": 75,
@@ -42631,11 +42732,11 @@
       "followerGrowthSummary": {
         "status": "available",
         "lastError": null,
-        "followers": 2895,
-        "collectedAt": "2026-12-13T23:49:34.243Z",
-        "dailyDelta": 4,
+        "followers": 2896,
+        "collectedAt": "2026-12-14T01:20:56.361Z",
+        "dailyDelta": 5,
         "comparisonFrom": "2026-12-13T02:58:08.136Z",
-        "comparisonTo": "2026-12-13T23:49:34.243Z",
+        "comparisonTo": "2026-12-14T01:20:56.361Z",
         "observedDays": 97,
         "profileVisits": {
           "date": "2026-12-12",
@@ -43321,8 +43422,8 @@
             "date": "2026-12-13",
             "firstCollectedAt": "2026-12-13T04:18:01.493Z",
             "firstFollowers": 2892,
-            "collectedAt": "2026-12-13T23:49:34.243Z",
-            "followers": 2895
+            "collectedAt": "2026-12-14T01:20:56.361Z",
+            "followers": 2896
           }
         ],
         "attribution": "account-net-change-not-attributed-to-posts"
@@ -43461,6 +43562,6 @@
       }
     }
   },
-  "updatedAt": "2026-12-13T23:49:45.809Z",
+  "updatedAt": "2026-12-14T01:20:57.445Z",
   "modelVersion": "nerion-adaptive-v1.4.0"
 }
