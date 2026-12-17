@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   FOFINHA_ACK_TEXT,
   FOFINHA_DEFAULT_SENDER_ID,
+  FOFINHA_INTEROP_SENDER_ID,
   fofinhaAckEnabled,
   fofinhaAckEvent,
   fofinhaSenderId
@@ -40,6 +41,11 @@ test('text question from @chatfofinha is accepted', () => {
     sender: FOFINHA_DEFAULT_SENDER_ID,
     timestamp: NOW - 1000
   });
+});
+
+test('interop sender id from @chatfofinha is accepted', () => {
+  const interop = event({ sender: { id: FOFINHA_INTEROP_SENDER_ID } });
+  assert.equal(fofinhaAckEvent(interop, ACCOUNT_ID, {}, NOW)?.sender, FOFINHA_INTEROP_SENDER_ID);
 });
 
 test('audio attachment from @chatfofinha is accepted', () => {

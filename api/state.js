@@ -2389,6 +2389,7 @@ export async function handleInstagramWebhook(body, raw, signature, req) {
         const delivery = {
           inboundMessageId: inbound.id,
           inboundAt: inbound.timestamp,
+          senderId: inbound.sender,
           conversationKey: process.env.INSTAGRAM_APP_SECRET
             ? businessConversationKey(accountId, inbound.sender) : null,
           conversationStage: 'handoff',
