@@ -36,6 +36,7 @@ import { loadPerformanceInsights } from './private-metrics.js';
 import { educationLearningModel } from '../lib/education-learning.js';
 import { saveInstagramGithubSecrets } from '../lib/github-secrets.js';
 import { FACEBOOK_HISTORY_PATH, loadFacebookPublications } from '../lib/facebook-publication-history.js';
+import { FOFINHA_ACK_TEXT, fofinhaAckEnabled, fofinhaAckEvent } from '../lib/fofinha-ack.js';
 
 const ROOT = process.cwd();
 const CONTENT_PATH = join(ROOT, 'automation', 'instagram-template', 'config', 'content-packs.json');
@@ -2373,6 +2374,56 @@ export async function handleInstagramWebhook(body, raw, signature, req) {
     const token = String(process.env[messagingTokenEnv] || process.env[account.accessTokenEnv] || '').trim();
     if (!group || !token) continue;
     group.deliveries = retainedDirectDeliveries(group.deliveries);
+
+    // Feedback imediato só para a @chatfofinha, atrás de flag desligada
+    // por padrão (CLIENTE_X_INSTAGRAM_FOFINHA_ACK=true na Vercel).
+    // Roda antes do chatbot geral e registra a entrega com o mesmo
+    // inboundMessageId, então o chatbot não responde a mesma mensagem
+    // de novo e clientes/seguidores não recebem esta resposta.
+    if (account.account === 'cliente-x' && fofinhaAckEnabled()) {
+      const accountId = String(entry.id);
+      const events = Array.isArray(entry.messaging) ? entry.messaging : [];
+      for (const event of events) {
+        const inbound = fofinhaAckEvent(event, accountId);
+        if (!inbound || group.deliveries.some(item => item.inboundMessageId === inbound.id)) continue;
+        const delivery = {
+          inboundMessageId: inbound.id,
+          inboundAt: inbound.timestamp,
+          conversationKey: process.env.INSTAGRAM_APP_SECRET
+            ? businessConversationKey(accountId, inbound.sender) : null,
+          conversationStage: 'handoff',
+          replyFingerprint: process.env.INSTAGRAM_APP_SECRET
+            ? directReplyFingerprint(FOFINHA_ACK_TEXT) : null,
+          automationName: 'Feedback imediato Fofinha',
+          receivedAt: new Date().toISOString(),
+          status: 'pending',
+          attempts: 1
+        };
+        // Reserva antes de enviar: o SHA do GitHub é a trava contra
+        // entregas duplicadas do mesmo evento pelo webhook.
+        group.deliveries.push(delivery);
+        const reservation = await writeGithubConfig(DIRECT_AUTOMATIONS_FILE_PATH, automationsFile.data, automationsFile.sha, 'Reserve Fofinha immediate Direct feedback before sending');
+        automationsFile.sha = reservation.content.sha;
+        try {
+          const reply = await instagramRequest(`${encodeURIComponent(entry.id)}/messages`, token, {
+            recipient: { id: inbound.sender },
+            message: { text: FOFINHA_ACK_TEXT }
+          });
+          delivery.status = 'sent';
+          delivery.messageId = reply.message_id || null;
+          processed += 1;
+        } catch (error) {
+          delivery.status = 'failed';
+          delivery.error = 'A Meta não confirmou o envio do feedback imediato.';
+          delivery.errorCode = error.code || null;
+          delivery.errorSubcode = error.subcode || null;
+          delivery.httpStatus = error.httpStatus || null;
+        }
+        delivery.completedAt = new Date().toISOString();
+        group.deliveries = retainedDirectDeliveries(group.deliveries);
+        changed = true;
+      }
+    }
 
     const inboxSettings = businessInboxSettings(group);
     if (account.account === 'cliente-x' && inboxSettings.enabled) {
