@@ -39963,29 +39963,86 @@
                 "ig_reels_avg_watch_time": "(#100) The Media Insights API does not support the ig_reels_avg_watch_time metric for this media product type.",
                 "reels_skip_rate": "(#100) The Media Insights API does not support the reels_skip_rate metric for this media product type."
               }
+            },
+            {
+              "windowHours": 72,
+              "collectedAt": "2026-12-19T19:50:47.761Z",
+              "ageHours": 72.19,
+              "metrics": {
+                "reach": 6,
+                "saved": 0,
+                "shares": 0,
+                "totalInteractions": 2,
+                "views": 12,
+                "watchTime": null,
+                "durationSeconds": null,
+                "averageWatchTime": null,
+                "skipRate": null,
+                "reposts": 0,
+                "follows": 0,
+                "profileVisits": 0,
+                "likes": 0,
+                "comments": 2
+              },
+              "performance": {
+                "modelVersion": "nerion-adaptive-v1.4.0",
+                "score": 15.94,
+                "rates": {
+                  "share": 0,
+                  "save": 0,
+                  "comment": 0.33333,
+                  "like": 0,
+                  "interaction": 0.33333,
+                  "follow": 0,
+                  "repost": 0,
+                  "profileVisit": 0,
+                  "skip": null,
+                  "retention": null,
+                  "viewsPerReach": 2
+                },
+                "objectiveScores": {
+                  "discovery": 28.8,
+                  "utility": 0,
+                  "conversation": 100,
+                  "conversion": 100,
+                  "retention": null
+                },
+                "distribution": {
+                  "views": 12,
+                  "reach": 6,
+                  "confidence": 0.3,
+                  "low": true,
+                  "band": "critical"
+                }
+              },
+              "unavailableMetrics": {
+                "ig_reels_video_view_total_time": "(#100) The Media Insights API does not support the ig_reels_video_view_total_time metric for this media product type.",
+                "ig_reels_avg_watch_time": "(#100) The Media Insights API does not support the ig_reels_avg_watch_time metric for this media product type.",
+                "reels_skip_rate": "(#100) The Media Insights API does not support the reels_skip_rate metric for this media product type."
+              }
             }
           ],
           "claudeExperiment": null,
           "mediaType": "CAROUSEL_ALBUM",
           "mediaProductType": "FEED",
           "viewGrowth": {
-            "from": "2026-12-19T15:10:59.748Z",
-            "to": "2026-12-19T19:04:31.085Z",
+            "from": "2026-12-19T19:04:31.085Z",
+            "to": "2026-12-19T19:50:47.761Z",
             "previousViews": 10,
-            "currentViews": 10,
-            "delta": 0,
-            "percent": 0
+            "currentViews": 12,
+            "delta": 2,
+            "percent": 20
           },
           "latestObservation": {
-            "windowHours": null,
-            "collectedAt": "2026-12-19T19:04:31.085Z",
-            "ageHours": 71.41,
+            "windowHours": 72,
+            "collectedAt": "2026-12-19T19:50:47.761Z",
+            "ageHours": 72.19,
             "metrics": {
-              "reach": 5,
+              "reach": 6,
               "saved": 0,
               "shares": 0,
               "totalInteractions": 2,
-              "views": 10,
+              "views": 12,
               "watchTime": null,
               "durationSeconds": null,
               "averageWatchTime": null,
@@ -39998,13 +40055,13 @@
             },
             "performance": {
               "modelVersion": "nerion-adaptive-v1.4.0",
-              "score": 14.51,
+              "score": 15.94,
               "rates": {
                 "share": 0,
                 "save": 0,
-                "comment": 0.4,
+                "comment": 0.33333,
                 "like": 0,
-                "interaction": 0.4,
+                "interaction": 0.33333,
                 "follow": 0,
                 "repost": 0,
                 "profileVisit": 0,
@@ -40013,16 +40070,16 @@
                 "viewsPerReach": 2
               },
               "objectiveScores": {
-                "discovery": 26,
+                "discovery": 28.8,
                 "utility": 0,
                 "conversation": 100,
                 "conversion": 100,
                 "retention": null
               },
               "distribution": {
-                "views": 10,
-                "reach": 5,
-                "confidence": 0.25,
+                "views": 12,
+                "reach": 6,
+                "confidence": 0.3,
                 "low": true,
                 "band": "critical"
               }
@@ -40161,23 +40218,79 @@
                 "follows": "(#100) The Media Insights API does not support the follows metric for this media product type.",
                 "profile_visits": "(#100) The Media Insights API does not support the profile_visits metric for this media product type."
               }
+            },
+            {
+              "windowHours": 72,
+              "collectedAt": "2026-12-19T19:50:48.341Z",
+              "ageHours": 72.05,
+              "metrics": {
+                "reach": 210,
+                "saved": 0,
+                "shares": 4,
+                "totalInteractions": 12,
+                "views": 253,
+                "watchTime": 1224972,
+                "durationSeconds": 35.45,
+                "averageWatchTime": 5671,
+                "skipRate": 57.6,
+                "reposts": 1,
+                "follows": null,
+                "profileVisits": null,
+                "likes": 5,
+                "comments": 2
+              },
+              "performance": {
+                "modelVersion": "nerion-adaptive-v1.4.0",
+                "score": 66.7,
+                "rates": {
+                  "share": 0.01905,
+                  "save": 0,
+                  "comment": 0.00952,
+                  "like": 0.02381,
+                  "interaction": 0.05714,
+                  "follow": 0,
+                  "repost": 0.00476,
+                  "profileVisit": 0,
+                  "skip": 0.576,
+                  "retention": 0.15997,
+                  "viewsPerReach": 1.20476
+                },
+                "objectiveScores": {
+                  "discovery": 48.91,
+                  "utility": 40,
+                  "conversation": 45.71,
+                  "conversion": 11.43,
+                  "retention": 22.6
+                },
+                "distribution": {
+                  "views": 253,
+                  "reach": 210,
+                  "confidence": 1,
+                  "low": false,
+                  "band": "healthy"
+                }
+              },
+              "unavailableMetrics": {
+                "follows": "(#100) The Media Insights API does not support the follows metric for this media product type.",
+                "profile_visits": "(#100) The Media Insights API does not support the profile_visits metric for this media product type."
+              }
             }
           ],
           "claudeExperiment": null,
           "mediaType": "VIDEO",
           "mediaProductType": "REELS",
           "viewGrowth": {
-            "from": "2026-12-19T15:11:00.102Z",
-            "to": "2026-12-19T19:04:31.551Z",
+            "from": "2026-12-19T19:04:31.551Z",
+            "to": "2026-12-19T19:50:48.341Z",
             "previousViews": 253,
             "currentViews": 253,
             "delta": 0,
             "percent": 0
           },
           "latestObservation": {
-            "windowHours": null,
-            "collectedAt": "2026-12-19T19:04:31.551Z",
-            "ageHours": 71.28,
+            "windowHours": 72,
+            "collectedAt": "2026-12-19T19:50:48.341Z",
+            "ageHours": 72.05,
             "metrics": {
               "reach": 210,
               "saved": 0,
@@ -44188,9 +44301,9 @@
           "hooks": {
             "afirmação": {
               "samples": 2,
-              "totalReach": 211,
+              "totalReach": 251,
               "eligible": false,
-              "averageScore": 19.92546871878485,
+              "averageScore": 18.67287954606935,
               "learnedScore": 50,
               "confidence": 0
             },
@@ -44211,1001 +44324,1001 @@
               "score": 53.62,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18035059703681695": {
-              "score": 37.45,
+              "score": 38.79,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18134226685829700": {
               "score": 55.22,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18137305564741026": {
               "score": 25,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18100836743555723": {
               "score": 55.22,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18162569230501932": {
-              "score": 40.34,
+              "score": 41.68,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18120705149601921": {
               "score": 60.66,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18455167360125441": {
               "score": 53.62,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18362835652222459": {
               "score": 28.11,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18078038153586840": {
               "score": 58.11,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18125524630965778": {
-              "score": 35.85,
+              "score": 37.19,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18430204408159033": {
               "score": 47.94,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18123632786074203": {
               "score": 47.94,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17919227559555169": {
-              "score": 44.06,
+              "score": 45.4,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18115461193886617": {
               "score": 43.11,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18172240660415913": {
               "score": 52.77,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18132215464923529": {
               "score": 32.94,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17918430213355479": {
-              "score": 37.45,
+              "score": 38.79,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18362635129171363": {
               "score": 59.42,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18101201492128019": {
               "score": 58.11,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17918135652507414": {
-              "score": 45.17,
+              "score": 46.51,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18085255796414892": {
               "score": 32.94,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17889269052502878": {
-              "score": 37.45,
+              "score": 38.79,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18097287446323844": {
               "score": 59.42,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18131426011898292": {
-              "score": 40.34,
+              "score": 41.68,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18420202417089121": {
               "score": 50,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18107915276630059": {
               "score": 66.88,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18122789704978358": {
               "score": 63.99,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18122119315970659": {
               "score": 59.42,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18225884377344112": {
               "score": 60.05,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18049574309834013": {
               "score": 51.88,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18104361419071656": {
               "score": 61.83,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18123073723766934": {
               "score": 36.88,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17936097522429483": {
               "score": 52.77,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "17869606332677608": {
               "score": 50,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17975500890174703": {
               "score": 53.62,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18121557485323099": {
               "score": 75,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18112085444363805": {
               "score": 58.11,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18126851695726314": {
-              "score": 46.23,
+              "score": 47.57,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18143339494712228": {
               "score": 56.71,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17969528958233215": {
-              "score": 46.23,
+              "score": 47.57,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18472046983142914": {
               "score": 36.88,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18356140810282778": {
-              "score": 37.45,
+              "score": 38.79,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18083813708727286": {
               "score": 50,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18131621104881031": {
               "score": 47.94,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18441607669150382": {
-              "score": 45.17,
+              "score": 46.51,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18189777574422125": {
               "score": 65,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18579340045072739": {
               "score": 25,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "17972813565203296": {
               "score": 40.22,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18098946524153222": {
               "score": 61.25,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18349143991267737": {
               "score": 32.94,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18031720772923674": {
               "score": 55.22,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17917507041284300": {
               "score": 75,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18050683331838629": {
               "score": 53.62,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18113205539239911": {
               "score": 59.42,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "17968144263235479": {
               "score": 32.94,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18025358165943232": {
-              "score": 42.89,
+              "score": 44.23,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18133969495865362": {
               "score": 53.62,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17874472125625664": {
               "score": 55.22,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "17992853232120576": {
               "score": 55.22,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18114140438353435": {
               "score": 53.62,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18136762384839842": {
               "score": 50,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17927007489220961": {
               "score": 69.03,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18061736603569901": {
               "score": 53.62,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17868036327692304": {
               "score": 52.77,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18119751560594061": {
               "score": 73.77,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18090437303323386": {
               "score": 61.25,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18006521213808755": {
               "score": 40.22,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18102877406552605": {
               "score": 63.99,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18151708990575681": {
               "score": 75,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "17890645347691398": {
               "score": 75,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18211980871374976": {
               "score": 75,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18133384984872333": {
               "score": 32.94,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18116654776890717": {
               "score": 53.62,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18122257427276620": {
               "score": 62.94,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18474499255189183": {
               "score": 58.77,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "17998806000114723": {
               "score": 53.62,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17958852210037957": {
-              "score": 38.95,
+              "score": 40.28,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18446140972179366": {
               "score": 45.66,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18112801796260778": {
               "score": 61.25,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "17946971535377749": {
               "score": 50,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18152872801566144": {
               "score": 53.62,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18101494685691040": {
               "score": 32.94,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18105027221436202": {
               "score": 47.94,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17923673028578412": {
               "score": 55.98,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "17995507337860462": {
               "score": 60.66,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18121903807814761": {
-              "score": 41.65,
+              "score": 42.99,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "17992407293876502": {
               "score": 32.94,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17877165615695623": {
               "score": 66.88,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18098056331701843": {
               "score": 36.88,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18150919177580324": {
               "score": 55.22,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18114006631930739": {
               "score": 43.11,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17960863911329473": {
               "score": 51.88,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18112084826204956": {
-              "score": 42.89,
+              "score": 44.23,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18236573923329362": {
               "score": 50,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18041223407893152": {
-              "score": 34.12,
+              "score": 35.46,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18226861078344392": {
               "score": 40.22,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18083406392391042": {
-              "score": 46.23,
+              "score": 47.57,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18106821230042373": {
               "score": 43.11,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18035019743857461": {
               "score": 60.05,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18350587744269712": {
               "score": 50,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18121049759582211": {
               "score": 36.88,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17882098473567816": {
-              "score": 46.23,
+              "score": 47.57,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18082796474469407": {
               "score": 43.11,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18104922224421791": {
-              "score": 34.12,
+              "score": 35.46,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18136185659498317": {
               "score": 43.11,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18093285764271641": {
-              "score": 44.06,
+              "score": 45.4,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "17917797195282631": {
               "score": 40.22,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17900041287683327": {
               "score": 62.94,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18082124006444690": {
               "score": 50,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17981476839170711": {
               "score": 51.88,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18108225299553135": {
-              "score": 40.34,
+              "score": 41.68,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18221853496354949": {
               "score": 43.11,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18127001674943758": {
-              "score": 45.17,
+              "score": 46.51,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18165264643503756": {
               "score": 51.88,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17958528207333981": {
               "score": 45.66,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18165640132502988": {
               "score": 59.42,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18029551823933041": {
               "score": 62.39,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18347867653256596": {
               "score": 63.99,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18651073288020941": {
               "score": 74.1,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "17913521124598645": {
               "score": 65,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17914669629581335": {
               "score": 58.77,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18106326926402544": {
               "score": 60.66,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18660193309012160": {
               "score": 62.39,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18034561082939934": {
               "score": 43.11,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17950981443366996": {
-              "score": 34.12,
+              "score": 35.46,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18084376676720074": {
               "score": 51.88,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18187050124442035": {
               "score": 43.11,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17909143959672552": {
-              "score": 34.12,
+              "score": 35.46,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18036330461681551": {
               "score": 50,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18157650682556030": {
               "score": 70.22,
               "windowHours": 72,
               "medianViews": 21,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18118404956149416": {
               "score": 53.62,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17919216579518331": {
-              "score": 47.23,
+              "score": 48.57,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18166361287500002": {
               "score": 63.99,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18121832330591559": {
               "score": 43.11,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "18136998043761915": {
-              "score": 35.85,
+              "score": 37.19,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18363511783217216": {
               "score": 45.66,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17959461315332111": {
-              "score": 37.45,
+              "score": 38.79,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18179164456496919": {
               "score": 50,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17915336406310543": {
-              "score": 47.23,
+              "score": 48.57,
               "windowHours": 72,
-              "medianViews": 24,
-              "peers": 61,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18098717492492451": {
               "score": 75,
               "windowHours": 72,
               "medianViews": 10,
-              "peers": 78,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17882131161574000": {
-              "score": 40.58,
-              "windowHours": 24,
-              "medianViews": 16,
-              "peers": 66,
+              "score": 37.19,
+              "windowHours": 72,
+              "medianViews": 22.5,
+              "peers": 62,
               "maturityWeight": 1
             },
             "18105651461553808": {
               "score": 75,
-              "windowHours": 24,
-              "medianViews": 8,
-              "peers": 82,
+              "windowHours": 72,
+              "medianViews": 10,
+              "peers": 79,
               "maturityWeight": 1
             },
             "17883195480562422": {
@@ -45343,7 +45456,7 @@
               "viewsConfidence": 0,
               "matureSamples": 2,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.954,
+              "recencyWeight": 0.953,
               "confidence": 0.04,
               "averageScore": 52.65,
               "learnedScore": 50.11
@@ -45355,10 +45468,10 @@
               "viewsConfidence": 0,
               "matureSamples": 5,
               "lowDistributionSamples": 0,
-              "recencyWeight": 3.581,
+              "recencyWeight": 3.578,
               "confidence": 0.34,
-              "averageScore": 55.31,
-              "learnedScore": 51.81
+              "averageScore": 55.76,
+              "learnedScore": 51.96
             },
             "convergência digital": {
               "samples": 19,
@@ -45367,10 +45480,10 @@
               "viewsConfidence": 0,
               "matureSamples": 19,
               "lowDistributionSamples": 0,
-              "recencyWeight": 12.12,
+              "recencyWeight": 12.109,
               "confidence": 0.73,
-              "averageScore": 45.63,
-              "learnedScore": 46.81
+              "averageScore": 45.85,
+              "learnedScore": 46.97
             },
             "ti inside": {
               "samples": 12,
@@ -45379,10 +45492,10 @@
               "viewsConfidence": 0,
               "matureSamples": 12,
               "lowDistributionSamples": 0,
-              "recencyWeight": 7.063,
+              "recencyWeight": 7.056,
               "confidence": 0.605,
-              "averageScore": 49.7,
-              "learnedScore": 49.82
+              "averageScore": 49.83,
+              "learnedScore": 49.9
             },
             "olhar digital": {
               "samples": 10,
@@ -45391,10 +45504,10 @@
               "viewsConfidence": 0,
               "matureSamples": 10,
               "lowDistributionSamples": 0,
-              "recencyWeight": 7.071,
+              "recencyWeight": 7.065,
               "confidence": 0.535,
-              "averageScore": 47.91,
-              "learnedScore": 48.88
+              "averageScore": 48.26,
+              "learnedScore": 49.07
             },
             "canaltech": {
               "samples": 16,
@@ -45403,10 +45516,10 @@
               "viewsConfidence": 0,
               "matureSamples": 16,
               "lowDistributionSamples": 0,
-              "recencyWeight": 9.316,
+              "recencyWeight": 9.308,
               "confidence": 1,
-              "averageScore": 46.96,
-              "learnedScore": 46.96
+              "averageScore": 47.25,
+              "learnedScore": 47.25
             },
             "observador tecnologia": {
               "samples": 4,
@@ -45415,10 +45528,10 @@
               "viewsConfidence": 0,
               "matureSamples": 4,
               "lowDistributionSamples": 0,
-              "recencyWeight": 2.035,
+              "recencyWeight": 2.033,
               "confidence": 0.156,
-              "averageScore": 49.37,
-              "learnedScore": 49.9
+              "averageScore": 50.1,
+              "learnedScore": 50.02
             },
             "eco portugal": {
               "samples": 11,
@@ -45427,7 +45540,7 @@
               "viewsConfidence": 0,
               "matureSamples": 11,
               "lowDistributionSamples": 0,
-              "recencyWeight": 7.878,
+              "recencyWeight": 7.87,
               "confidence": 0.585,
               "averageScore": 53.51,
               "learnedScore": 52.05
@@ -45439,10 +45552,10 @@
               "viewsConfidence": 0,
               "matureSamples": 29,
               "lowDistributionSamples": 0,
-              "recencyWeight": 21.201,
+              "recencyWeight": 21.182,
               "confidence": 1,
-              "averageScore": 51.83,
-              "learnedScore": 51.83
+              "averageScore": 51.87,
+              "learnedScore": 51.87
             },
             "mit technology review brasil": {
               "samples": 6,
@@ -45451,22 +45564,22 @@
               "viewsConfidence": 0,
               "matureSamples": 6,
               "lowDistributionSamples": 0,
-              "recencyWeight": 3.819,
+              "recencyWeight": 3.815,
               "confidence": 0.23,
-              "averageScore": 45.44,
-              "learnedScore": 48.95
+              "averageScore": 46.04,
+              "learnedScore": 49.09
             },
             "g1 tecnologia": {
               "samples": 30,
-              "totalReach": 555,
+              "totalReach": 596,
               "viewsOnlySamples": 0,
               "viewsConfidence": 0,
               "matureSamples": 30,
               "lowDistributionSamples": 0,
-              "recencyWeight": 21.538,
+              "recencyWeight": 21.519,
               "confidence": 1,
-              "averageScore": 53.76,
-              "learnedScore": 53.76
+              "averageScore": 53.97,
+              "learnedScore": 53.97
             },
             "teletime": {
               "samples": 7,
@@ -45475,10 +45588,10 @@
               "viewsConfidence": 0,
               "matureSamples": 7,
               "lowDistributionSamples": 0,
-              "recencyWeight": 5.534,
+              "recencyWeight": 5.529,
               "confidence": 0.38,
-              "averageScore": 54.81,
-              "learnedScore": 51.83
+              "averageScore": 54.94,
+              "learnedScore": 51.88
             },
             "forbes tech brasil": {
               "samples": 2,
@@ -45487,7 +45600,7 @@
               "viewsConfidence": 0,
               "matureSamples": 2,
               "lowDistributionSamples": 0,
-              "recencyWeight": 1.545,
+              "recencyWeight": 1.543,
               "confidence": 0.038,
               "averageScore": 48.77,
               "learnedScore": 49.95
@@ -45499,10 +45612,10 @@
               "viewsConfidence": 0,
               "matureSamples": 2,
               "lowDistributionSamples": 0,
-              "recencyWeight": 1.41,
+              "recencyWeight": 1.409,
               "confidence": 0.02,
-              "averageScore": 35.49,
-              "learnedScore": 49.71
+              "averageScore": 36.16,
+              "learnedScore": 49.72
             },
             "tecnoblog": {
               "samples": 1,
@@ -45511,7 +45624,7 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.717,
+              "recencyWeight": 0.716,
               "confidence": 0.005,
               "averageScore": 43.11,
               "learnedScore": 49.97
@@ -45523,7 +45636,7 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.842,
+              "recencyWeight": 0.841,
               "confidence": 0.014,
               "averageScore": 62.39,
               "learnedScore": 50.17
@@ -45535,9 +45648,9 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.844,
+              "recencyWeight": 0.843,
               "confidence": 0.004,
-              "averageScore": 34.12,
+              "averageScore": 35.46,
               "learnedScore": 49.94
             },
             "maistecnologia": {
@@ -45547,7 +45660,7 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 1.929,
+              "recencyWeight": 1.927,
               "confidence": 0.012,
               "averageScore": 46.81,
               "learnedScore": 49.96
@@ -45561,22 +45674,22 @@
               "viewsConfidence": 0,
               "matureSamples": 3,
               "lowDistributionSamples": 0,
-              "recencyWeight": 1.862,
+              "recencyWeight": 1.86,
               "confidence": 0.066,
-              "averageScore": 39.63,
-              "learnedScore": 49.32
+              "averageScore": 40.14,
+              "learnedScore": 49.35
             },
             "vendas": {
               "samples": 161,
-              "totalReach": 1915,
+              "totalReach": 1956,
               "viewsOnlySamples": 0,
               "viewsConfidence": 0,
               "matureSamples": 159,
               "lowDistributionSamples": 0,
-              "recencyWeight": 109.396,
+              "recencyWeight": 109.297,
               "confidence": 1,
-              "averageScore": 50.39,
-              "learnedScore": 50.39
+              "averageScore": 50.59,
+              "learnedScore": 50.59
             },
             "agente": {
               "samples": 10,
@@ -45585,10 +45698,10 @@
               "viewsConfidence": 0,
               "matureSamples": 10,
               "lowDistributionSamples": 0,
-              "recencyWeight": 6.866,
+              "recencyWeight": 6.86,
               "confidence": 0.38,
-              "averageScore": 47.11,
-              "learnedScore": 48.9
+              "averageScore": 47.39,
+              "learnedScore": 49.01
             },
             "segurança": {
               "samples": 9,
@@ -45597,7 +45710,7 @@
               "viewsConfidence": 0,
               "matureSamples": 9,
               "lowDistributionSamples": 0,
-              "recencyWeight": 5.726,
+              "recencyWeight": 5.721,
               "confidence": 0.4,
               "averageScore": 50.87,
               "learnedScore": 50.35
@@ -45609,7 +45722,7 @@
               "viewsConfidence": 0,
               "matureSamples": 5,
               "lowDistributionSamples": 0,
-              "recencyWeight": 3.836,
+              "recencyWeight": 3.832,
               "confidence": 0.245,
               "averageScore": 50.72,
               "learnedScore": 50.18
@@ -45621,10 +45734,10 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.689,
+              "recencyWeight": 0.688,
               "confidence": 0.009,
-              "averageScore": 41.65,
-              "learnedScore": 49.92
+              "averageScore": 42.99,
+              "learnedScore": 49.94
             },
             "automação": {
               "samples": 1,
@@ -45633,7 +45746,7 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.694,
+              "recencyWeight": 0.693,
               "confidence": 0.003,
               "averageScore": 32.94,
               "learnedScore": 49.95
@@ -45645,10 +45758,10 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.739,
+              "recencyWeight": 0.738,
               "confidence": 0.007,
-              "averageScore": 34.12,
-              "learnedScore": 49.89
+              "averageScore": 35.46,
+              "learnedScore": 49.9
             },
             "custo": {
               "samples": 1,
@@ -45669,24 +45782,24 @@
               "viewsConfidence": 0,
               "matureSamples": 4,
               "lowDistributionSamples": 0,
-              "recencyWeight": 3.551,
+              "recencyWeight": 3.548,
               "confidence": 0.144,
-              "averageScore": 47.41,
-              "learnedScore": 49.63
+              "averageScore": 47.73,
+              "learnedScore": 49.67
             }
           },
           "hooks": {
             "afirmação": {
               "samples": 87,
-              "totalReach": 980,
+              "totalReach": 1021,
               "viewsOnlySamples": 0,
               "viewsConfidence": 0,
               "matureSamples": 86,
               "lowDistributionSamples": 0,
-              "recencyWeight": 58.048,
+              "recencyWeight": 57.995,
               "confidence": 1,
-              "averageScore": 49.96,
-              "learnedScore": 49.96
+              "averageScore": 50.09,
+              "learnedScore": 50.09
             },
             "dado": {
               "samples": 46,
@@ -45695,10 +45808,10 @@
               "viewsConfidence": 0,
               "matureSamples": 46,
               "lowDistributionSamples": 0,
-              "recencyWeight": 32.53,
+              "recencyWeight": 32.501,
               "confidence": 1,
-              "averageScore": 51.49,
-              "learnedScore": 51.49
+              "averageScore": 51.74,
+              "learnedScore": 51.74
             },
             "pergunta": {
               "samples": 20,
@@ -45707,10 +45820,10 @@
               "viewsConfidence": 0,
               "matureSamples": 19,
               "lowDistributionSamples": 0,
-              "recencyWeight": 13.561,
+              "recencyWeight": 13.549,
               "confidence": 1,
-              "averageScore": 50.47,
-              "learnedScore": 50.47
+              "averageScore": 50.96,
+              "learnedScore": 50.96
             },
             "alerta": {
               "samples": 6,
@@ -45719,7 +45832,7 @@
               "viewsConfidence": 0,
               "matureSamples": 6,
               "lowDistributionSamples": 0,
-              "recencyWeight": 3.795,
+              "recencyWeight": 3.791,
               "confidence": 0.215,
               "averageScore": 45.98,
               "learnedScore": 49.13
@@ -45731,7 +45844,7 @@
               "viewsConfidence": 0,
               "matureSamples": 2,
               "lowDistributionSamples": 0,
-              "recencyWeight": 1.462,
+              "recencyWeight": 1.461,
               "confidence": 0.05,
               "averageScore": 53.62,
               "learnedScore": 50.18
@@ -45746,7 +45859,7 @@
             "viewsConfidence": 0,
             "matureSamples": 2,
             "lowDistributionSamples": 2,
-            "recencyWeight": 1.544,
+            "recencyWeight": 1.543,
             "confidence": 0.4,
             "averageScore": 9.37,
             "learnedScore": 33.75
@@ -45758,7 +45871,7 @@
             "viewsConfidence": 0,
             "matureSamples": 5,
             "lowDistributionSamples": 3,
-            "recencyWeight": 3.581,
+            "recencyWeight": 3.578,
             "confidence": 0.6,
             "averageScore": 25.87,
             "learnedScore": 35.52
@@ -45770,7 +45883,7 @@
             "viewsConfidence": 0,
             "matureSamples": 19,
             "lowDistributionSamples": 16,
-            "recencyWeight": 12.12,
+            "recencyWeight": 12.109,
             "confidence": 0.73,
             "averageScore": 15.34,
             "learnedScore": 24.7
@@ -45782,7 +45895,7 @@
             "viewsConfidence": 0,
             "matureSamples": 12,
             "lowDistributionSamples": 9,
-            "recencyWeight": 7.063,
+            "recencyWeight": 7.056,
             "confidence": 0.605,
             "averageScore": 16.14,
             "learnedScore": 29.52
@@ -45794,7 +45907,7 @@
             "viewsConfidence": 0,
             "matureSamples": 10,
             "lowDistributionSamples": 7,
-            "recencyWeight": 7.071,
+            "recencyWeight": 7.065,
             "confidence": 0.6,
             "averageScore": 22.27,
             "learnedScore": 33.36
@@ -45806,7 +45919,7 @@
             "viewsConfidence": 0,
             "matureSamples": 16,
             "lowDistributionSamples": 13,
-            "recencyWeight": 9.316,
+            "recencyWeight": 9.308,
             "confidence": 1,
             "averageScore": 17.42,
             "learnedScore": 17.42
@@ -45818,7 +45931,7 @@
             "viewsConfidence": 0,
             "matureSamples": 4,
             "lowDistributionSamples": 2,
-            "recencyWeight": 2.035,
+            "recencyWeight": 2.033,
             "confidence": 0.4,
             "averageScore": 20.74,
             "learnedScore": 38.3
@@ -45830,7 +45943,7 @@
             "viewsConfidence": 0,
             "matureSamples": 11,
             "lowDistributionSamples": 5,
-            "recencyWeight": 7.878,
+            "recencyWeight": 7.87,
             "confidence": 0.6,
             "averageScore": 20.68,
             "learnedScore": 32.41
@@ -45842,7 +45955,7 @@
             "viewsConfidence": 0,
             "matureSamples": 29,
             "lowDistributionSamples": 17,
-            "recencyWeight": 21.201,
+            "recencyWeight": 21.182,
             "confidence": 1,
             "averageScore": 18.02,
             "learnedScore": 18.02
@@ -45854,22 +45967,22 @@
             "viewsConfidence": 0,
             "matureSamples": 6,
             "lowDistributionSamples": 6,
-            "recencyWeight": 3.819,
+            "recencyWeight": 3.815,
             "confidence": 0.6,
             "averageScore": 16.51,
             "learnedScore": 29.91
           },
           "g1 tecnologia": {
             "samples": 30,
-            "totalReach": 555,
+            "totalReach": 596,
             "viewsOnlySamples": 0,
             "viewsConfidence": 0,
             "matureSamples": 30,
             "lowDistributionSamples": 18,
-            "recencyWeight": 21.538,
+            "recencyWeight": 21.519,
             "confidence": 1,
-            "averageScore": 24.16,
-            "learnedScore": 24.16
+            "averageScore": 24.09,
+            "learnedScore": 24.09
           },
           "teletime": {
             "samples": 7,
@@ -45878,7 +45991,7 @@
             "viewsConfidence": 0,
             "matureSamples": 7,
             "lowDistributionSamples": 5,
-            "recencyWeight": 5.534,
+            "recencyWeight": 5.529,
             "confidence": 0.6,
             "averageScore": 21.34,
             "learnedScore": 32.8
@@ -45890,7 +46003,7 @@
             "viewsConfidence": 0,
             "matureSamples": 2,
             "lowDistributionSamples": 1,
-            "recencyWeight": 1.545,
+            "recencyWeight": 1.543,
             "confidence": 0.2,
             "averageScore": 22.08,
             "learnedScore": 44.42
@@ -45902,7 +46015,7 @@
             "viewsConfidence": 0,
             "matureSamples": 2,
             "lowDistributionSamples": 2,
-            "recencyWeight": 1.41,
+            "recencyWeight": 1.409,
             "confidence": 0.4,
             "averageScore": 11.2,
             "learnedScore": 34.48
@@ -45914,7 +46027,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 1,
-            "recencyWeight": 0.717,
+            "recencyWeight": 0.716,
             "confidence": 0.005,
             "averageScore": 7.43,
             "learnedScore": 49.79
@@ -45926,7 +46039,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 0,
-            "recencyWeight": 0.842,
+            "recencyWeight": 0.841,
             "confidence": 0.014,
             "averageScore": 37.47,
             "learnedScore": 49.82
@@ -45938,7 +46051,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 1,
-            "recencyWeight": 0.844,
+            "recencyWeight": 0.843,
             "confidence": 0.004,
             "averageScore": 15.23,
             "learnedScore": 49.86
@@ -45950,7 +46063,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 1,
-            "recencyWeight": 1.929,
+            "recencyWeight": 1.927,
             "confidence": 0.012,
             "averageScore": 17.07,
             "learnedScore": 49.6
@@ -45964,22 +46077,22 @@
             "viewsConfidence": 0,
             "matureSamples": 3,
             "lowDistributionSamples": 3,
-            "recencyWeight": 1.862,
+            "recencyWeight": 1.86,
             "confidence": 0.6,
             "averageScore": 11.44,
             "learnedScore": 26.86
           },
           "vendas": {
             "samples": 162,
-            "totalReach": 1917,
+            "totalReach": 1958,
             "viewsOnlySamples": 0,
             "viewsConfidence": 0,
             "matureSamples": 159,
             "lowDistributionSamples": 109,
-            "recencyWeight": 109.987,
+            "recencyWeight": 109.887,
             "confidence": 1,
-            "averageScore": 19.53,
-            "learnedScore": 19.53
+            "averageScore": 19.52,
+            "learnedScore": 19.52
           },
           "agente": {
             "samples": 10,
@@ -45988,7 +46101,7 @@
             "viewsConfidence": 0,
             "matureSamples": 10,
             "lowDistributionSamples": 8,
-            "recencyWeight": 6.866,
+            "recencyWeight": 6.86,
             "confidence": 0.6,
             "averageScore": 19.57,
             "learnedScore": 31.74
@@ -46000,7 +46113,7 @@
             "viewsConfidence": 0,
             "matureSamples": 9,
             "lowDistributionSamples": 7,
-            "recencyWeight": 5.726,
+            "recencyWeight": 5.721,
             "confidence": 0.6,
             "averageScore": 15.65,
             "learnedScore": 29.39
@@ -46012,7 +46125,7 @@
             "viewsConfidence": 0,
             "matureSamples": 5,
             "lowDistributionSamples": 4,
-            "recencyWeight": 3.836,
+            "recencyWeight": 3.832,
             "confidence": 0.6,
             "averageScore": 15.89,
             "learnedScore": 29.53
@@ -46024,7 +46137,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 1,
-            "recencyWeight": 0.689,
+            "recencyWeight": 0.688,
             "confidence": 0.009,
             "averageScore": 18.81,
             "learnedScore": 49.72
@@ -46036,7 +46149,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 1,
-            "recencyWeight": 0.694,
+            "recencyWeight": 0.693,
             "confidence": 0.003,
             "averageScore": 5.52,
             "learnedScore": 49.87
@@ -46048,7 +46161,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 1,
-            "recencyWeight": 0.739,
+            "recencyWeight": 0.738,
             "confidence": 0.007,
             "averageScore": 15.37,
             "learnedScore": 49.76
@@ -46072,7 +46185,7 @@
             "viewsConfidence": 0,
             "matureSamples": 4,
             "lowDistributionSamples": 3,
-            "recencyWeight": 3.551,
+            "recencyWeight": 3.548,
             "confidence": 0.6,
             "averageScore": 12.91,
             "learnedScore": 27.75
@@ -46081,55 +46194,55 @@
         "formats": {
           "REELS": {
             "samples": 91,
-            "totalReach": 1069,
+            "totalReach": 1109,
             "viewsOnlySamples": 0,
             "viewsConfidence": 0,
             "matureSamples": 89,
             "lowDistributionSamples": 78,
-            "recencyWeight": 61.758,
+            "recencyWeight": 61.702,
             "confidence": 1,
-            "averageScore": 13.87,
-            "learnedScore": 13.87
+            "averageScore": 13.82,
+            "learnedScore": 13.82
           },
           "FEED": {
             "samples": 71,
-            "totalReach": 848,
+            "totalReach": 849,
             "viewsOnlySamples": 0,
             "viewsConfidence": 0,
             "matureSamples": 70,
             "lowDistributionSamples": 31,
-            "recencyWeight": 48.229,
+            "recencyWeight": 48.185,
             "confidence": 1,
-            "averageScore": 26.78,
-            "learnedScore": 26.78
+            "averageScore": 26.81,
+            "learnedScore": 26.81
           }
         },
         "audiences": {
           "vendas": {
             "samples": 162,
-            "totalReach": 1917,
+            "totalReach": 1958,
             "viewsOnlySamples": 0,
             "viewsConfidence": 0,
             "matureSamples": 159,
             "lowDistributionSamples": 109,
-            "recencyWeight": 109.987,
+            "recencyWeight": 109.887,
             "confidence": 1,
-            "averageScore": 19.53,
-            "learnedScore": 19.53
+            "averageScore": 19.52,
+            "learnedScore": 19.52
           }
         },
         "hooks": {
           "afirmação": {
             "samples": 87,
-            "totalReach": 980,
+            "totalReach": 1021,
             "viewsOnlySamples": 0,
             "viewsConfidence": 0,
             "matureSamples": 86,
             "lowDistributionSamples": 60,
-            "recencyWeight": 58.048,
+            "recencyWeight": 57.995,
             "confidence": 1,
-            "averageScore": 18.59,
-            "learnedScore": 18.59
+            "averageScore": 18.56,
+            "learnedScore": 18.56
           },
           "dado": {
             "samples": 46,
@@ -46138,7 +46251,7 @@
             "viewsConfidence": 0,
             "matureSamples": 46,
             "lowDistributionSamples": 28,
-            "recencyWeight": 32.53,
+            "recencyWeight": 32.501,
             "confidence": 1,
             "averageScore": 20.2,
             "learnedScore": 20.2
@@ -46150,7 +46263,7 @@
             "viewsConfidence": 0,
             "matureSamples": 19,
             "lowDistributionSamples": 15,
-            "recencyWeight": 14.152,
+            "recencyWeight": 14.139,
             "confidence": 1,
             "averageScore": 22.39,
             "learnedScore": 22.39
@@ -46162,7 +46275,7 @@
             "viewsConfidence": 0,
             "matureSamples": 6,
             "lowDistributionSamples": 5,
-            "recencyWeight": 3.795,
+            "recencyWeight": 3.791,
             "confidence": 0.6,
             "averageScore": 16.53,
             "learnedScore": 29.92
@@ -46174,7 +46287,7 @@
             "viewsConfidence": 0,
             "matureSamples": 2,
             "lowDistributionSamples": 1,
-            "recencyWeight": 1.462,
+            "recencyWeight": 1.461,
             "confidence": 0.2,
             "averageScore": 22.07,
             "learnedScore": 44.41
@@ -46183,15 +46296,15 @@
         "contexts": {
           "REELS|afternoon|utility": {
             "samples": 16,
-            "totalReach": 281,
+            "totalReach": 321,
             "viewsOnlySamples": 0,
             "viewsConfidence": 0,
             "matureSamples": 14,
             "lowDistributionSamples": 12,
-            "recencyWeight": 11.095,
+            "recencyWeight": 11.085,
             "confidence": 1,
-            "averageScore": 4.04,
-            "learnedScore": 4.04
+            "averageScore": 3.27,
+            "learnedScore": 3.27
           },
           "FEED|afternoon|conversion": {
             "samples": 7,
@@ -46200,7 +46313,7 @@
             "viewsConfidence": 0,
             "matureSamples": 6,
             "lowDistributionSamples": 2,
-            "recencyWeight": 4.367,
+            "recencyWeight": 4.363,
             "confidence": 0.4,
             "averageScore": 97.68,
             "learnedScore": 69.07
@@ -46212,7 +46325,7 @@
             "viewsConfidence": 0,
             "matureSamples": 15,
             "lowDistributionSamples": 15,
-            "recencyWeight": 9.229,
+            "recencyWeight": 9.221,
             "confidence": 0.6,
             "averageScore": 0,
             "learnedScore": 20
@@ -46224,7 +46337,7 @@
             "viewsConfidence": 0,
             "matureSamples": 15,
             "lowDistributionSamples": 6,
-            "recencyWeight": 8.841,
+            "recencyWeight": 8.833,
             "confidence": 0.95,
             "averageScore": 0,
             "learnedScore": 2.5
@@ -46236,7 +46349,7 @@
             "viewsConfidence": 0,
             "matureSamples": 11,
             "lowDistributionSamples": 10,
-            "recencyWeight": 6.09,
+            "recencyWeight": 6.085,
             "confidence": 0.6,
             "averageScore": 86.53,
             "learnedScore": 71.92
@@ -46248,7 +46361,7 @@
             "viewsConfidence": 0,
             "matureSamples": 14,
             "lowDistributionSamples": 13,
-            "recencyWeight": 9.8,
+            "recencyWeight": 9.791,
             "confidence": 0.725,
             "averageScore": 12.5,
             "learnedScore": 22.82
@@ -46260,7 +46373,7 @@
             "viewsConfidence": 0,
             "matureSamples": 12,
             "lowDistributionSamples": 7,
-            "recencyWeight": 9.113,
+            "recencyWeight": 9.104,
             "confidence": 0.61,
             "averageScore": 0,
             "learnedScore": 19.5
@@ -46272,22 +46385,22 @@
             "viewsConfidence": 0,
             "matureSamples": 16,
             "lowDistributionSamples": 14,
-            "recencyWeight": 11.589,
+            "recencyWeight": 11.578,
             "confidence": 0.69,
             "averageScore": 0,
             "learnedScore": 15.5
           },
           "FEED|afternoon|utility": {
             "samples": 13,
-            "totalReach": 182,
+            "totalReach": 183,
             "viewsOnlySamples": 0,
             "viewsConfidence": 0,
             "matureSamples": 13,
             "lowDistributionSamples": 4,
-            "recencyWeight": 9.245,
-            "confidence": 0.91,
+            "recencyWeight": 9.237,
+            "confidence": 0.915,
             "averageScore": 0,
-            "learnedScore": 4.5
+            "learnedScore": 4.25
           },
           "FEED|evening|conversion": {
             "samples": 5,
@@ -46296,7 +46409,7 @@
             "viewsConfidence": 0,
             "matureSamples": 5,
             "lowDistributionSamples": 4,
-            "recencyWeight": 3.539,
+            "recencyWeight": 3.536,
             "confidence": 0.6,
             "averageScore": 100,
             "learnedScore": 80
@@ -46308,7 +46421,7 @@
             "viewsConfidence": 0,
             "matureSamples": 7,
             "lowDistributionSamples": 4,
-            "recencyWeight": 4.535,
+            "recencyWeight": 4.531,
             "confidence": 0.6,
             "averageScore": 0,
             "learnedScore": 20
@@ -46320,7 +46433,7 @@
             "viewsConfidence": 0,
             "matureSamples": 5,
             "lowDistributionSamples": 1,
-            "recencyWeight": 3.286,
+            "recencyWeight": 3.283,
             "confidence": 0.33,
             "averageScore": 89.48,
             "learnedScore": 63.03
@@ -46332,7 +46445,7 @@
             "viewsConfidence": 0,
             "matureSamples": 2,
             "lowDistributionSamples": 2,
-            "recencyWeight": 1.491,
+            "recencyWeight": 1.49,
             "confidence": 0.4,
             "averageScore": 89.08,
             "learnedScore": 65.63
@@ -46344,7 +46457,7 @@
             "viewsConfidence": 0,
             "matureSamples": 7,
             "lowDistributionSamples": 3,
-            "recencyWeight": 5.303,
+            "recencyWeight": 5.298,
             "confidence": 0.6,
             "averageScore": 100,
             "learnedScore": 80
@@ -46356,7 +46469,7 @@
             "viewsConfidence": 0,
             "matureSamples": 8,
             "lowDistributionSamples": 4,
-            "recencyWeight": 5.907,
+            "recencyWeight": 5.901,
             "confidence": 0.6,
             "averageScore": 99.39,
             "learnedScore": 79.63
@@ -46368,19 +46481,19 @@
             "viewsConfidence": 0,
             "matureSamples": 9,
             "lowDistributionSamples": 8,
-            "recencyWeight": 6.558,
+            "recencyWeight": 6.552,
             "confidence": 0.895,
             "averageScore": 91.11,
             "learnedScore": 86.8
           }
         }
       },
-      "updatedAt": "2026-12-19T19:11:11.275Z",
+      "updatedAt": "2026-12-19T19:50:48.373Z",
       "weeklyGrowth": {
         "current": {
           "posts": 45,
-          "reach": 597,
-          "interactions": 105,
+          "reach": 638,
+          "interactions": 106,
           "shares": 4,
           "saved": 3,
           "follows": 0,
@@ -46396,8 +46509,8 @@
           "profileVisits": 0
         },
         "change": {
-          "reach": 78.2,
-          "interactions": 23.5,
+          "reach": 90.4,
+          "interactions": 24.7,
           "follows": null,
           "profileVisits": null
         }
@@ -46405,11 +46518,11 @@
       "readiness": {
         "modelVersion": "nerion-adaptive-v1.4.0",
         "productStage": "stable",
-        "updatedAt": "2026-12-19T19:11:11.275Z",
+        "updatedAt": "2026-12-19T19:50:48.373Z",
         "ageHours": 0,
         "freshness": "current",
         "effectiveSamples": 162,
-        "effectiveReach": 1917,
+        "effectiveReach": 1958,
         "controlledSamples": 149,
         "selectionModes": {
           "exploit": 118,
@@ -47158,13 +47271,13 @@
             "date": "2026-12-19",
             "firstCollectedAt": "2026-12-19T05:15:32.958Z",
             "firstFollowers": 2920,
-            "collectedAt": "2026-12-19T19:11:09.941Z",
-            "followers": 2924
+            "collectedAt": "2026-12-19T19:50:46.564Z",
+            "followers": 2925
           }
         ],
         "status": "available",
         "lastError": null,
-        "lastAttemptAt": "2026-12-19T19:11:09.941Z",
+        "lastAttemptAt": "2026-12-19T19:50:46.564Z",
         "profileVisits": {
           "date": "2026-12-18",
           "value": 96,
@@ -47176,11 +47289,11 @@
       "followerGrowthSummary": {
         "status": "available",
         "lastError": null,
-        "followers": 2924,
-        "collectedAt": "2026-12-19T19:11:09.941Z",
-        "dailyDelta": 6,
+        "followers": 2925,
+        "collectedAt": "2026-12-19T19:50:46.564Z",
+        "dailyDelta": 7,
         "comparisonFrom": "2026-12-19T01:16:09.890Z",
-        "comparisonTo": "2026-12-19T19:11:09.941Z",
+        "comparisonTo": "2026-12-19T19:50:46.564Z",
         "observedDays": 103,
         "profileVisits": {
           "date": "2026-12-18",
@@ -47908,8 +48021,8 @@
             "date": "2026-12-19",
             "firstCollectedAt": "2026-12-19T05:15:32.958Z",
             "firstFollowers": 2920,
-            "collectedAt": "2026-12-19T19:11:09.941Z",
-            "followers": 2924
+            "collectedAt": "2026-12-19T19:50:46.564Z",
+            "followers": 2925
           }
         ],
         "attribution": "account-net-change-not-attributed-to-posts"
@@ -48048,6 +48161,6 @@
       }
     }
   },
-  "updatedAt": "2026-12-19T19:11:11.275Z",
+  "updatedAt": "2026-12-19T19:50:48.373Z",
   "modelVersion": "nerion-adaptive-v1.4.0"
 }
