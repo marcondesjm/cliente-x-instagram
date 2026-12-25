@@ -98,7 +98,8 @@ function showSlide(index) {
   masthead.className = 'artwork-masthead';
   const logo = document.createElement('img');
   logo.src = '/lib/assets/mjm-digital/logo.png';
-  logo.alt = '';
+  logo.alt = 'MJM Creative';
+  import('/lib/mjm-creative-assets.js').then(({ creativeLogo }) => { logo.src = creativeLogo; }).catch(() => {});
   masthead.append(logo);
   appendText(masthead, 'span', String(activeSlide + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0'));
   card.prepend(masthead);
