@@ -41794,8 +41794,124 @@
           "objective": "utility",
           "daypart": "afternoon",
           "durationSeconds": 26.75,
-          "observations": [],
-          "claudeExperiment": null
+          "observations": [
+            {
+              "windowHours": 2,
+              "collectedAt": "2026-12-30T21:28:31.572Z",
+              "ageHours": 2.02,
+              "metrics": {
+                "reach": 7,
+                "saved": 0,
+                "shares": 0,
+                "totalInteractions": 2,
+                "views": 11,
+                "watchTime": 24540,
+                "durationSeconds": 26.75,
+                "averageWatchTime": 3067,
+                "skipRate": 75,
+                "reposts": 0,
+                "follows": null,
+                "profileVisits": null,
+                "likes": 0,
+                "comments": 2
+              },
+              "performance": {
+                "modelVersion": "nerion-adaptive-v1.4.0",
+                "score": 9.33,
+                "rates": {
+                  "share": 0,
+                  "save": 0,
+                  "comment": 0.28571,
+                  "like": 0,
+                  "interaction": 0.28571,
+                  "follow": 0,
+                  "repost": 0,
+                  "profileVisit": 0,
+                  "skip": 0.75,
+                  "retention": 0.11465,
+                  "viewsPerReach": 1.57143
+                },
+                "objectiveScores": {
+                  "discovery": 22.95,
+                  "utility": 0,
+                  "conversation": 100,
+                  "conversion": 100,
+                  "retention": 14.85
+                },
+                "distribution": {
+                  "views": 11,
+                  "reach": 7,
+                  "confidence": 0.28,
+                  "low": true,
+                  "band": "critical"
+                }
+              },
+              "unavailableMetrics": {
+                "follows": "(#100) The Media Insights API does not support the follows metric for this media product type.",
+                "profile_visits": "(#100) The Media Insights API does not support the profile_visits metric for this media product type."
+              }
+            }
+          ],
+          "claudeExperiment": null,
+          "mediaType": "VIDEO",
+          "mediaProductType": "REELS",
+          "viewGrowth": null,
+          "latestObservation": {
+            "windowHours": 2,
+            "collectedAt": "2026-12-30T21:28:31.572Z",
+            "ageHours": 2.02,
+            "metrics": {
+              "reach": 7,
+              "saved": 0,
+              "shares": 0,
+              "totalInteractions": 2,
+              "views": 11,
+              "watchTime": 24540,
+              "durationSeconds": 26.75,
+              "averageWatchTime": 3067,
+              "skipRate": 75,
+              "reposts": 0,
+              "follows": null,
+              "profileVisits": null,
+              "likes": 0,
+              "comments": 2
+            },
+            "performance": {
+              "modelVersion": "nerion-adaptive-v1.4.0",
+              "score": 9.33,
+              "rates": {
+                "share": 0,
+                "save": 0,
+                "comment": 0.28571,
+                "like": 0,
+                "interaction": 0.28571,
+                "follow": 0,
+                "repost": 0,
+                "profileVisit": 0,
+                "skip": 0.75,
+                "retention": 0.11465,
+                "viewsPerReach": 1.57143
+              },
+              "objectiveScores": {
+                "discovery": 22.95,
+                "utility": 0,
+                "conversation": 100,
+                "conversion": 100,
+                "retention": 14.85
+              },
+              "distribution": {
+                "views": 11,
+                "reach": 7,
+                "confidence": 0.28,
+                "low": true,
+                "band": "critical"
+              }
+            },
+            "unavailableMetrics": {
+              "follows": "(#100) The Media Insights API does not support the follows metric for this media product type.",
+              "profile_visits": "(#100) The Media Insights API does not support the profile_visits metric for this media product type."
+            }
+          }
         },
         {
           "mediaId": "17939926068147776",
@@ -41851,8 +41967,8 @@
               "samples": 4,
               "totalReach": 193,
               "eligible": true,
-              "averageScore": 30.42318956419996,
-              "learnedScore": 40.55418896472648,
+              "averageScore": 30.42318956419997,
+              "learnedScore": 40.554188964726485,
               "confidence": 0.4825
             },
             "afirmação": {
@@ -42901,7 +43017,7 @@
               "score": 54.74,
               "windowHours": 2,
               "medianViews": 4,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 0.25
             },
             "18115247998909134": {
@@ -42915,7 +43031,7 @@
               "score": 54.74,
               "windowHours": 2,
               "medianViews": 4,
-              "peers": 61,
+              "peers": 62,
               "maturityWeight": 0.25
             },
             "18143647456642103": {
@@ -42924,20 +43040,27 @@
               "medianViews": 10,
               "peers": 51,
               "maturityWeight": 0.25
+            },
+            "18149891323608789": {
+              "score": 54.74,
+              "windowHours": 2,
+              "medianViews": 4,
+              "peers": 62,
+              "maturityWeight": 0.25
             }
           },
           "sources": {
             "ti inside": {
-              "samples": 12,
-              "totalReach": 148,
+              "samples": 13,
+              "totalReach": 155,
               "viewsOnlySamples": 0,
               "viewsConfidence": 0,
               "matureSamples": 12,
               "lowDistributionSamples": 0,
-              "recencyWeight": 7.675,
-              "confidence": 0.74,
-              "averageScore": 54.85,
-              "learnedScore": 53.59
+              "recencyWeight": 8.668,
+              "confidence": 0.775,
+              "averageScore": 54.84,
+              "learnedScore": 53.75
             },
             "g1 tecnologia": {
               "samples": 32,
@@ -42946,7 +43069,7 @@
               "viewsConfidence": 0,
               "matureSamples": 30,
               "lowDistributionSamples": 0,
-              "recencyWeight": 20.278,
+              "recencyWeight": 20.266,
               "confidence": 1,
               "averageScore": 52.77,
               "learnedScore": 52.77
@@ -42958,7 +43081,7 @@
               "viewsConfidence": 0,
               "matureSamples": 10,
               "lowDistributionSamples": 0,
-              "recencyWeight": 5.14,
+              "recencyWeight": 5.137,
               "confidence": 0.55,
               "averageScore": 52.03,
               "learnedScore": 51.12
@@ -42970,7 +43093,7 @@
               "viewsConfidence": 0,
               "matureSamples": 6,
               "lowDistributionSamples": 0,
-              "recencyWeight": 3.456,
+              "recencyWeight": 3.454,
               "confidence": 0.375,
               "averageScore": 54.8,
               "learnedScore": 51.8
@@ -42982,7 +43105,7 @@
               "viewsConfidence": 0,
               "matureSamples": 8,
               "lowDistributionSamples": 0,
-              "recencyWeight": 4.072,
+              "recencyWeight": 4.07,
               "confidence": 0.945,
               "averageScore": 49.22,
               "learnedScore": 49.26
@@ -42994,7 +43117,7 @@
               "viewsConfidence": 0,
               "matureSamples": 36,
               "lowDistributionSamples": 0,
-              "recencyWeight": 23.751,
+              "recencyWeight": 23.738,
               "confidence": 1,
               "averageScore": 54.63,
               "learnedScore": 54.63
@@ -43006,7 +43129,7 @@
               "viewsConfidence": 0,
               "matureSamples": 4,
               "lowDistributionSamples": 0,
-              "recencyWeight": 1.974,
+              "recencyWeight": 1.973,
               "confidence": 0.136,
               "averageScore": 46.53,
               "learnedScore": 49.53
@@ -43018,7 +43141,7 @@
               "viewsConfidence": 0,
               "matureSamples": 5,
               "lowDistributionSamples": 0,
-              "recencyWeight": 2.95,
+              "recencyWeight": 2.948,
               "confidence": 0.35,
               "averageScore": 56.66,
               "learnedScore": 52.33
@@ -43030,7 +43153,7 @@
               "viewsConfidence": 0,
               "matureSamples": 12,
               "lowDistributionSamples": 0,
-              "recencyWeight": 6.972,
+              "recencyWeight": 6.968,
               "confidence": 0.47,
               "averageScore": 47.05,
               "learnedScore": 48.61
@@ -43042,7 +43165,7 @@
               "viewsConfidence": 0,
               "matureSamples": 9,
               "lowDistributionSamples": 0,
-              "recencyWeight": 5.505,
+              "recencyWeight": 5.502,
               "confidence": 0.75,
               "averageScore": 48.66,
               "learnedScore": 48.99
@@ -43054,7 +43177,7 @@
               "viewsConfidence": 0,
               "matureSamples": 2,
               "lowDistributionSamples": 0,
-              "recencyWeight": 1.072,
+              "recencyWeight": 1.071,
               "confidence": 0.038,
               "averageScore": 46.64,
               "learnedScore": 49.87
@@ -43078,7 +43201,7 @@
               "viewsConfidence": 0,
               "matureSamples": 2,
               "lowDistributionSamples": 0,
-              "recencyWeight": 1.454,
+              "recencyWeight": 1.453,
               "confidence": 0.024,
               "averageScore": 47.32,
               "learnedScore": 49.94
@@ -43114,7 +43237,7 @@
               "viewsConfidence": 0,
               "matureSamples": 2,
               "lowDistributionSamples": 0,
-              "recencyWeight": 1.338,
+              "recencyWeight": 1.337,
               "confidence": 0.038,
               "averageScore": 51.33,
               "learnedScore": 50.05
@@ -43162,7 +43285,7 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 1.959,
+              "recencyWeight": 1.958,
               "confidence": 0.034,
               "averageScore": 58.68,
               "learnedScore": 50.3
@@ -43170,16 +43293,16 @@
           },
           "topics": {
             "vendas": {
-              "samples": 151,
-              "totalReach": 2052,
+              "samples": 152,
+              "totalReach": 2059,
               "viewsOnlySamples": 0,
               "viewsConfidence": 0,
               "matureSamples": 147,
               "lowDistributionSamples": 0,
-              "recencyWeight": 92.666,
+              "recencyWeight": 93.612,
               "confidence": 1,
-              "averageScore": 52.33,
-              "learnedScore": 52.33
+              "averageScore": 52.36,
+              "learnedScore": 52.36
             },
             "agente": {
               "samples": 14,
@@ -43188,7 +43311,7 @@
               "viewsConfidence": 0,
               "matureSamples": 14,
               "lowDistributionSamples": 0,
-              "recencyWeight": 8.664,
+              "recencyWeight": 8.66,
               "confidence": 0.655,
               "averageScore": 49.56,
               "learnedScore": 49.71
@@ -43200,7 +43323,7 @@
               "viewsConfidence": 0,
               "matureSamples": 7,
               "lowDistributionSamples": 0,
-              "recencyWeight": 3.666,
+              "recencyWeight": 3.664,
               "confidence": 0.32,
               "averageScore": 49.89,
               "learnedScore": 49.97
@@ -43212,7 +43335,7 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.478,
+              "recencyWeight": 0.477,
               "confidence": 0.009,
               "averageScore": 39.2,
               "learnedScore": 49.9
@@ -43236,7 +43359,7 @@
               "viewsConfidence": 0,
               "matureSamples": 6,
               "lowDistributionSamples": 0,
-              "recencyWeight": 5.232,
+              "recencyWeight": 5.229,
               "confidence": 0.365,
               "averageScore": 55.2,
               "learnedScore": 51.9
@@ -43248,7 +43371,7 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.513,
+              "recencyWeight": 0.512,
               "confidence": 0.007,
               "averageScore": 31.66,
               "learnedScore": 49.87
@@ -43260,7 +43383,7 @@
               "viewsConfidence": 0,
               "matureSamples": 2,
               "lowDistributionSamples": 0,
-              "recencyWeight": 1.476,
+              "recencyWeight": 1.475,
               "confidence": 0.026,
               "averageScore": 46.22,
               "learnedScore": 49.9
@@ -43272,7 +43395,7 @@
               "viewsConfidence": 0,
               "matureSamples": 5,
               "lowDistributionSamples": 0,
-              "recencyWeight": 3.079,
+              "recencyWeight": 3.078,
               "confidence": 0.245,
               "averageScore": 46.52,
               "learnedScore": 49.15
@@ -43284,7 +43407,7 @@
               "viewsConfidence": 0,
               "matureSamples": 6,
               "lowDistributionSamples": 0,
-              "recencyWeight": 5.002,
+              "recencyWeight": 4.999,
               "confidence": 0.295,
               "averageScore": 47.67,
               "learnedScore": 49.31
@@ -43308,7 +43431,7 @@
               "viewsConfidence": 0,
               "matureSamples": 1,
               "lowDistributionSamples": 0,
-              "recencyWeight": 0.959,
+              "recencyWeight": 0.958,
               "confidence": 0.012,
               "averageScore": 59.56,
               "learnedScore": 50.11
@@ -43322,22 +43445,22 @@
               "viewsConfidence": 0,
               "matureSamples": 22,
               "lowDistributionSamples": 0,
-              "recencyWeight": 13.372,
+              "recencyWeight": 13.365,
               "confidence": 1,
               "averageScore": 52.26,
               "learnedScore": 52.26
             },
             "afirmação": {
-              "samples": 73,
-              "totalReach": 983,
+              "samples": 74,
+              "totalReach": 990,
               "viewsOnlySamples": 0,
               "viewsConfidence": 0,
               "matureSamples": 70,
               "lowDistributionSamples": 0,
-              "recencyWeight": 44.534,
+              "recencyWeight": 45.506,
               "confidence": 1,
-              "averageScore": 51.24,
-              "learnedScore": 51.24
+              "averageScore": 51.32,
+              "learnedScore": 51.32
             },
             "dado": {
               "samples": 48,
@@ -43346,7 +43469,7 @@
               "viewsConfidence": 0,
               "matureSamples": 47,
               "lowDistributionSamples": 0,
-              "recencyWeight": 29.477,
+              "recencyWeight": 29.461,
               "confidence": 1,
               "averageScore": 53.77,
               "learnedScore": 53.77
@@ -43370,7 +43493,7 @@
               "viewsConfidence": 0,
               "matureSamples": 6,
               "lowDistributionSamples": 0,
-              "recencyWeight": 4.268,
+              "recencyWeight": 4.266,
               "confidence": 0.265,
               "averageScore": 54.18,
               "learnedScore": 51.11
@@ -43379,16 +43502,16 @@
         },
         "sources": {
           "ti inside": {
-            "samples": 12,
-            "totalReach": 148,
+            "samples": 13,
+            "totalReach": 155,
             "viewsOnlySamples": 0,
             "viewsConfidence": 0,
             "matureSamples": 12,
             "lowDistributionSamples": 6,
-            "recencyWeight": 7.675,
-            "confidence": 0.74,
-            "averageScore": 21.01,
-            "learnedScore": 28.55
+            "recencyWeight": 8.668,
+            "confidence": 0.775,
+            "averageScore": 19.67,
+            "learnedScore": 26.49
           },
           "g1 tecnologia": {
             "samples": 32,
@@ -43397,7 +43520,7 @@
             "viewsConfidence": 0,
             "matureSamples": 30,
             "lowDistributionSamples": 18,
-            "recencyWeight": 20.278,
+            "recencyWeight": 20.266,
             "confidence": 1,
             "averageScore": 21.26,
             "learnedScore": 21.26
@@ -43409,7 +43532,7 @@
             "viewsConfidence": 0,
             "matureSamples": 10,
             "lowDistributionSamples": 4,
-            "recencyWeight": 5.14,
+            "recencyWeight": 5.137,
             "confidence": 0.6,
             "averageScore": 20.94,
             "learnedScore": 32.56
@@ -43421,7 +43544,7 @@
             "viewsConfidence": 0,
             "matureSamples": 6,
             "lowDistributionSamples": 4,
-            "recencyWeight": 3.456,
+            "recencyWeight": 3.454,
             "confidence": 0.6,
             "averageScore": 23.49,
             "learnedScore": 34.1
@@ -43433,7 +43556,7 @@
             "viewsConfidence": 0,
             "matureSamples": 8,
             "lowDistributionSamples": 4,
-            "recencyWeight": 4.072,
+            "recencyWeight": 4.07,
             "confidence": 0.945,
             "averageScore": 19.7,
             "learnedScore": 21.37
@@ -43445,7 +43568,7 @@
             "viewsConfidence": 0,
             "matureSamples": 36,
             "lowDistributionSamples": 17,
-            "recencyWeight": 23.751,
+            "recencyWeight": 23.738,
             "confidence": 1,
             "averageScore": 20.26,
             "learnedScore": 20.26
@@ -43457,7 +43580,7 @@
             "viewsConfidence": 0,
             "matureSamples": 4,
             "lowDistributionSamples": 4,
-            "recencyWeight": 1.974,
+            "recencyWeight": 1.973,
             "confidence": 0.6,
             "averageScore": 16.22,
             "learnedScore": 29.73
@@ -43469,7 +43592,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 0,
-            "recencyWeight": 1.151,
+            "recencyWeight": 1.15,
             "confidence": 0.04,
             "averageScore": 16.04,
             "learnedScore": 48.64
@@ -43481,7 +43604,7 @@
             "viewsConfidence": 0,
             "matureSamples": 5,
             "lowDistributionSamples": 3,
-            "recencyWeight": 2.95,
+            "recencyWeight": 2.948,
             "confidence": 0.6,
             "averageScore": 22.55,
             "learnedScore": 33.53
@@ -43493,7 +43616,7 @@
             "viewsConfidence": 0,
             "matureSamples": 12,
             "lowDistributionSamples": 9,
-            "recencyWeight": 6.972,
+            "recencyWeight": 6.968,
             "confidence": 0.6,
             "averageScore": 15.98,
             "learnedScore": 29.59
@@ -43505,7 +43628,7 @@
             "viewsConfidence": 0,
             "matureSamples": 9,
             "lowDistributionSamples": 5,
-            "recencyWeight": 5.505,
+            "recencyWeight": 5.502,
             "confidence": 0.75,
             "averageScore": 22.84,
             "learnedScore": 29.63
@@ -43517,7 +43640,7 @@
             "viewsConfidence": 0,
             "matureSamples": 2,
             "lowDistributionSamples": 1,
-            "recencyWeight": 1.072,
+            "recencyWeight": 1.071,
             "confidence": 0.2,
             "averageScore": 22.08,
             "learnedScore": 44.42
@@ -43541,7 +43664,7 @@
             "viewsConfidence": 0,
             "matureSamples": 2,
             "lowDistributionSamples": 2,
-            "recencyWeight": 1.454,
+            "recencyWeight": 1.453,
             "confidence": 0.4,
             "averageScore": 7.6,
             "learnedScore": 33.04
@@ -43577,7 +43700,7 @@
             "viewsConfidence": 0,
             "matureSamples": 2,
             "lowDistributionSamples": 1,
-            "recencyWeight": 1.338,
+            "recencyWeight": 1.337,
             "confidence": 0.2,
             "averageScore": 38.57,
             "learnedScore": 47.71
@@ -43613,7 +43736,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 1,
-            "recencyWeight": 1.959,
+            "recencyWeight": 1.958,
             "confidence": 0.034,
             "averageScore": 17.99,
             "learnedScore": 48.91
@@ -43621,16 +43744,16 @@
         },
         "topics": {
           "vendas": {
-            "samples": 152,
-            "totalReach": 2054,
+            "samples": 153,
+            "totalReach": 2061,
             "viewsOnlySamples": 0,
             "viewsConfidence": 0,
             "matureSamples": 147,
             "lowDistributionSamples": 83,
-            "recencyWeight": 93.076,
+            "recencyWeight": 94.022,
             "confidence": 1,
-            "averageScore": 20.55,
-            "learnedScore": 20.55
+            "averageScore": 20.44,
+            "learnedScore": 20.44
           },
           "agente": {
             "samples": 14,
@@ -43639,7 +43762,7 @@
             "viewsConfidence": 0,
             "matureSamples": 14,
             "lowDistributionSamples": 9,
-            "recencyWeight": 8.664,
+            "recencyWeight": 8.66,
             "confidence": 0.655,
             "averageScore": 21.14,
             "learnedScore": 31.1
@@ -43651,7 +43774,7 @@
             "viewsConfidence": 0,
             "matureSamples": 7,
             "lowDistributionSamples": 7,
-            "recencyWeight": 3.666,
+            "recencyWeight": 3.664,
             "confidence": 0.6,
             "averageScore": 12.57,
             "learnedScore": 27.54
@@ -43663,7 +43786,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 1,
-            "recencyWeight": 0.478,
+            "recencyWeight": 0.477,
             "confidence": 0.009,
             "averageScore": 18.81,
             "learnedScore": 49.72
@@ -43687,7 +43810,7 @@
             "viewsConfidence": 0,
             "matureSamples": 6,
             "lowDistributionSamples": 3,
-            "recencyWeight": 5.232,
+            "recencyWeight": 5.229,
             "confidence": 0.6,
             "averageScore": 16.14,
             "learnedScore": 29.69
@@ -43699,7 +43822,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 1,
-            "recencyWeight": 0.513,
+            "recencyWeight": 0.512,
             "confidence": 0.007,
             "averageScore": 15.37,
             "learnedScore": 49.76
@@ -43711,7 +43834,7 @@
             "viewsConfidence": 0,
             "matureSamples": 2,
             "lowDistributionSamples": 2,
-            "recencyWeight": 1.476,
+            "recencyWeight": 1.475,
             "confidence": 0.4,
             "averageScore": 8.23,
             "learnedScore": 33.29
@@ -43723,7 +43846,7 @@
             "viewsConfidence": 0,
             "matureSamples": 5,
             "lowDistributionSamples": 3,
-            "recencyWeight": 3.079,
+            "recencyWeight": 3.078,
             "confidence": 0.6,
             "averageScore": 16.65,
             "learnedScore": 29.99
@@ -43735,7 +43858,7 @@
             "viewsConfidence": 0,
             "matureSamples": 6,
             "lowDistributionSamples": 5,
-            "recencyWeight": 5.002,
+            "recencyWeight": 4.999,
             "confidence": 0.6,
             "averageScore": 11.5,
             "learnedScore": 26.9
@@ -43759,7 +43882,7 @@
             "viewsConfidence": 0,
             "matureSamples": 1,
             "lowDistributionSamples": 1,
-            "recencyWeight": 0.959,
+            "recencyWeight": 0.958,
             "confidence": 0.012,
             "averageScore": 20.51,
             "learnedScore": 49.65
@@ -43773,36 +43896,36 @@
             "viewsConfidence": 0,
             "matureSamples": 66,
             "lowDistributionSamples": 17,
-            "recencyWeight": 41.605,
+            "recencyWeight": 41.582,
             "confidence": 1,
             "averageScore": 28.7,
             "learnedScore": 28.7
           },
           "REELS": {
-            "samples": 84,
-            "totalReach": 1083,
+            "samples": 85,
+            "totalReach": 1090,
             "viewsOnlySamples": 0,
             "viewsConfidence": 0,
             "matureSamples": 81,
             "lowDistributionSamples": 66,
-            "recencyWeight": 51.471,
+            "recencyWeight": 52.44,
             "confidence": 1,
-            "averageScore": 13.97,
-            "learnedScore": 13.97
+            "averageScore": 13.88,
+            "learnedScore": 13.88
           }
         },
         "audiences": {
           "vendas": {
-            "samples": 152,
-            "totalReach": 2054,
+            "samples": 153,
+            "totalReach": 2061,
             "viewsOnlySamples": 0,
             "viewsConfidence": 0,
             "matureSamples": 147,
             "lowDistributionSamples": 83,
-            "recencyWeight": 93.076,
+            "recencyWeight": 94.022,
             "confidence": 1,
-            "averageScore": 20.55,
-            "learnedScore": 20.55
+            "averageScore": 20.44,
+            "learnedScore": 20.44
           }
         },
         "hooks": {
@@ -43813,22 +43936,22 @@
             "viewsConfidence": 0,
             "matureSamples": 22,
             "lowDistributionSamples": 13,
-            "recencyWeight": 13.782,
+            "recencyWeight": 13.774,
             "confidence": 1,
             "averageScore": 24.16,
             "learnedScore": 24.16
           },
           "afirmação": {
-            "samples": 73,
-            "totalReach": 983,
+            "samples": 74,
+            "totalReach": 990,
             "viewsOnlySamples": 0,
             "viewsConfidence": 0,
             "matureSamples": 70,
             "lowDistributionSamples": 42,
-            "recencyWeight": 44.534,
+            "recencyWeight": 45.506,
             "confidence": 1,
-            "averageScore": 19.74,
-            "learnedScore": 19.74
+            "averageScore": 19.51,
+            "learnedScore": 19.51
           },
           "dado": {
             "samples": 48,
@@ -43837,7 +43960,7 @@
             "viewsConfidence": 0,
             "matureSamples": 47,
             "lowDistributionSamples": 24,
-            "recencyWeight": 29.477,
+            "recencyWeight": 29.461,
             "confidence": 1,
             "averageScore": 19.92,
             "learnedScore": 19.92
@@ -43861,7 +43984,7 @@
             "viewsConfidence": 0,
             "matureSamples": 6,
             "lowDistributionSamples": 3,
-            "recencyWeight": 4.268,
+            "recencyWeight": 4.266,
             "confidence": 0.6,
             "averageScore": 21.46,
             "learnedScore": 32.88
@@ -43875,7 +43998,7 @@
             "viewsConfidence": 0,
             "matureSamples": 9,
             "lowDistributionSamples": 1,
-            "recencyWeight": 4.571,
+            "recencyWeight": 4.568,
             "confidence": 0.675,
             "averageScore": 0,
             "learnedScore": 16.25
@@ -43887,7 +44010,7 @@
             "viewsConfidence": 0,
             "matureSamples": 14,
             "lowDistributionSamples": 11,
-            "recencyWeight": 8.737,
+            "recencyWeight": 8.732,
             "confidence": 0.72,
             "averageScore": 6.43,
             "learnedScore": 18.63
@@ -43899,7 +44022,7 @@
             "viewsConfidence": 0,
             "matureSamples": 6,
             "lowDistributionSamples": 3,
-            "recencyWeight": 3.221,
+            "recencyWeight": 3.219,
             "confidence": 0.6,
             "averageScore": 0,
             "learnedScore": 20
@@ -43911,7 +44034,7 @@
             "viewsConfidence": 0,
             "matureSamples": 10,
             "lowDistributionSamples": 9,
-            "recencyWeight": 5.897,
+            "recencyWeight": 5.894,
             "confidence": 0.93,
             "averageScore": 94.07,
             "learnedScore": 90.99
@@ -43923,7 +44046,7 @@
             "viewsConfidence": 0,
             "matureSamples": 12,
             "lowDistributionSamples": 5,
-            "recencyWeight": 7.73,
+            "recencyWeight": 7.726,
             "confidence": 0.675,
             "averageScore": 0,
             "learnedScore": 16.25
@@ -43935,7 +44058,7 @@
             "viewsConfidence": 0,
             "matureSamples": 17,
             "lowDistributionSamples": 14,
-            "recencyWeight": 12.047,
+            "recencyWeight": 12.041,
             "confidence": 0.89,
             "averageScore": 0,
             "learnedScore": 5.5
@@ -43947,22 +44070,22 @@
             "viewsConfidence": 0,
             "matureSamples": 9,
             "lowDistributionSamples": 0,
-            "recencyWeight": 5.741,
+            "recencyWeight": 5.738,
             "confidence": 0.745,
             "averageScore": 95.7,
             "learnedScore": 84.04
           },
           "REELS|afternoon|utility": {
-            "samples": 16,
-            "totalReach": 329,
+            "samples": 17,
+            "totalReach": 336,
             "viewsOnlySamples": 0,
             "viewsConfidence": 0,
             "matureSamples": 15,
             "lowDistributionSamples": 13,
-            "recencyWeight": 9.083,
+            "recencyWeight": 10.075,
             "confidence": 1,
-            "averageScore": 2.77,
-            "learnedScore": 2.77
+            "averageScore": 2.5,
+            "learnedScore": 2.5
           },
           "FEED|morning|conversion": {
             "samples": 4,
@@ -43971,7 +44094,7 @@
             "viewsConfidence": 0,
             "matureSamples": 4,
             "lowDistributionSamples": 1,
-            "recencyWeight": 2.303,
+            "recencyWeight": 2.302,
             "confidence": 0.204,
             "averageScore": 100,
             "learnedScore": 60.2
@@ -43983,7 +44106,7 @@
             "viewsConfidence": 0,
             "matureSamples": 14,
             "lowDistributionSamples": 2,
-            "recencyWeight": 10.631,
+            "recencyWeight": 10.625,
             "confidence": 1,
             "averageScore": 0,
             "learnedScore": 0
@@ -43995,7 +44118,7 @@
             "viewsConfidence": 0,
             "matureSamples": 9,
             "lowDistributionSamples": 3,
-            "recencyWeight": 6.87,
+            "recencyWeight": 6.867,
             "confidence": 0.705,
             "averageScore": 99.54,
             "learnedScore": 84.93
@@ -44007,7 +44130,7 @@
             "viewsConfidence": 0,
             "matureSamples": 5,
             "lowDistributionSamples": 3,
-            "recencyWeight": 2.862,
+            "recencyWeight": 2.861,
             "confidence": 0.6,
             "averageScore": 100,
             "learnedScore": 80
@@ -44019,7 +44142,7 @@
             "viewsConfidence": 0,
             "matureSamples": 11,
             "lowDistributionSamples": 11,
-            "recencyWeight": 6.225,
+            "recencyWeight": 6.221,
             "confidence": 0.6,
             "averageScore": 0,
             "learnedScore": 20
@@ -44031,7 +44154,7 @@
             "viewsConfidence": 0,
             "matureSamples": 4,
             "lowDistributionSamples": 4,
-            "recencyWeight": 1.946,
+            "recencyWeight": 1.944,
             "confidence": 0.6,
             "averageScore": 100,
             "learnedScore": 80
@@ -44043,7 +44166,7 @@
             "viewsConfidence": 0,
             "matureSamples": 7,
             "lowDistributionSamples": 2,
-            "recencyWeight": 4.546,
+            "recencyWeight": 4.543,
             "confidence": 0.455,
             "averageScore": 100,
             "learnedScore": 72.75
@@ -44062,12 +44185,12 @@
           }
         }
       },
-      "updatedAt": "2026-12-30T21:04:23.371Z",
+      "updatedAt": "2026-12-30T21:28:31.594Z",
       "weeklyGrowth": {
         "current": {
-          "posts": 20,
-          "reach": 300,
-          "interactions": 42,
+          "posts": 21,
+          "reach": 307,
+          "interactions": 44,
           "shares": 0,
           "saved": 0,
           "follows": 1,
@@ -44083,8 +44206,8 @@
           "profileVisits": 1
         },
         "change": {
-          "reach": -28.6,
-          "interactions": -46.8,
+          "reach": -26.9,
+          "interactions": -44.3,
           "follows": 0,
           "profileVisits": -100
         }
@@ -44092,11 +44215,11 @@
       "readiness": {
         "modelVersion": "nerion-adaptive-v1.4.0",
         "productStage": "stable",
-        "updatedAt": "2026-12-30T21:04:23.371Z",
+        "updatedAt": "2026-12-30T21:28:31.594Z",
         "ageHours": 0,
         "freshness": "current",
-        "effectiveSamples": 152,
-        "effectiveReach": 2054,
+        "effectiveSamples": 153,
+        "effectiveReach": 2061,
         "controlledSamples": 148,
         "selectionModes": {
           "exploit": 111,
@@ -44922,13 +45045,13 @@
             "date": "2026-12-30",
             "firstCollectedAt": "2026-12-30T07:50:55.772Z",
             "firstFollowers": 3013,
-            "collectedAt": "2026-12-30T21:04:21.514Z",
+            "collectedAt": "2026-12-30T21:28:30.612Z",
             "followers": 3015
           }
         ],
         "status": "available",
         "lastError": null,
-        "lastAttemptAt": "2026-12-30T21:04:21.514Z",
+        "lastAttemptAt": "2026-12-30T21:28:30.612Z",
         "profileVisits": {
           "date": "2026-12-29",
           "value": 44,
@@ -44941,10 +45064,10 @@
         "status": "available",
         "lastError": null,
         "followers": 3015,
-        "collectedAt": "2026-12-30T21:04:21.514Z",
+        "collectedAt": "2026-12-30T21:28:30.612Z",
         "dailyDelta": 2,
         "comparisonFrom": "2026-12-30T02:44:15.977Z",
-        "comparisonTo": "2026-12-30T21:04:21.514Z",
+        "comparisonTo": "2026-12-30T21:28:30.612Z",
         "observedDays": 114,
         "profileVisits": {
           "date": "2026-12-29",
@@ -45749,7 +45872,7 @@
             "date": "2026-12-30",
             "firstCollectedAt": "2026-12-30T07:50:55.772Z",
             "firstFollowers": 3013,
-            "collectedAt": "2026-12-30T21:04:21.514Z",
+            "collectedAt": "2026-12-30T21:28:30.612Z",
             "followers": 3015
           }
         ],
@@ -45889,6 +46012,6 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T21:04:23.371Z",
+  "updatedAt": "2026-12-30T21:28:31.594Z",
   "modelVersion": "nerion-adaptive-v1.4.0"
 }
